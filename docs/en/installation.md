@@ -173,7 +173,7 @@ Encrypting and opening an archive briefly needs a lot of memory (on the test mac
 
 ### Restoring by hand
 
-Stop the service, unpack the archive into the data folder, start the service (decrypt an encrypted archive first as above). The archive overwrites the database, `ssh/` and `config.yaml` there. **Restore only archives you created yourself:** The bundled SQLite has a known weakness (RUSTSEC-2026-0459) that can be triggered only with a prepared database file. The fix comes with a new sqlx release (see `docs/entwicklung.md`, German).
+Stop the service, unpack the archive into the data folder, start the service (decrypt an encrypted archive first as above). The archive overwrites the database, `ssh/` and `config.yaml` there. **Restore only archives you created yourself:** Restoring opens a foreign database file, and a prepared file can exploit flaws in SQLite (see [Security](security.md)).
 
 **Docker** (archive in the current folder, adjust the file name):
 

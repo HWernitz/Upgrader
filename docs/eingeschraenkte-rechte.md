@@ -72,4 +72,4 @@ Was auch ohne sudo geht: die Prüfung auf Neustart und die Boot-ID (nur Lesen), 
 - Auf dem Upgrader-Server den Schlüssel regelmäßig erneuern: unter „Verwaltung → SSH-Schlüssel“ neu erzeugen, neu verteilen, den alten Eintrag aus `authorized_keys` löschen.
 - Prüfe in `/var/log/auth.log` des Hosts, dass nur die erwarteten Befehle laufen.
 
-Stand: nicht auf einem echten Host getestet. Probiere die Regeln zuerst an einem Testhost aus, und ändere eine Regel immer mit `visudo`, nie in einem Editor ohne Syntaxprüfung.
+Stand: Die `apt`-Regeln, die Prüfung auf neue Updates und das Lesen der Boot-ID sind auf einem echten Debian-13-Host mit deutscher Sprache getestet (9. Dezember 2026). Die Regeln für `reboot`, Docker und Mailcow sind noch nicht auf einem echten Host getestet. Probiere die Regeln zuerst an einem Testhost aus, und ändere eine Regel immer mit `visudo`, nie in einem Editor ohne Syntaxprüfung.

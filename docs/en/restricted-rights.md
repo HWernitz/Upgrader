@@ -74,4 +74,4 @@ What works even without sudo: the check for a reboot and the boot ID (read only)
 - Renew the key on the Upgrader server regularly: generate a new one under "Administration → SSH key", distribute it, delete the old entry from `authorized_keys`.
 - Check in the host's `/var/log/auth.log` that only the expected commands run.
 
-Status: not tested on a real host. Try the rules on a test host first, and always change a rule with `visudo`, never in an editor without a syntax check.
+Status: The `apt` rules, the check for new updates and reading the boot ID have been tested on a real Debian 13 host with a German locale (9 December 2026). The rules for `reboot`, Docker and Mailcow have not yet been tested on a real host. Try the rules on a test host first, and always change a rule with `visudo`, never in an editor without a syntax check.

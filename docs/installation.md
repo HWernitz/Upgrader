@@ -171,7 +171,7 @@ Das Verschlüsseln und das Öffnen eines Archivs braucht kurzzeitig viel Arbeits
 
 ### Wiederherstellen von Hand
 
-Dienst stoppen, Archiv in den Datenordner auspacken, Dienst starten (ein verschlüsseltes Archiv zuerst wie oben entschlüsseln). Das Archiv überschreibt Datenbank, `ssh/` und `config.yaml` dort. **Spiele nur Archive ein, die du selbst erstellt hast:** Die mitgelieferte SQLite hat eine bekannte Schwachstelle (RUSTSEC-2026-0459), die sich nur mit einer präparierten Datenbankdatei auslösen lässt. Die Behebung kommt mit einem neuen sqlx-Release (siehe `docs/entwicklung.md`).
+Dienst stoppen, Archiv in den Datenordner auspacken, Dienst starten (ein verschlüsseltes Archiv zuerst wie oben entschlüsseln). Das Archiv überschreibt Datenbank, `ssh/` und `config.yaml` dort. **Spiele nur Archive ein, die du selbst erstellt hast:** Beim Einspielen wird eine fremde Datenbankdatei geöffnet, und eine präparierte Datei kann Fehler in SQLite ausnutzen (siehe [Sicherheit](sicherheit.md)).
 
 **Docker** (Archiv im aktuellen Ordner, Dateiname anpassen):
 
