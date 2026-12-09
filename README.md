@@ -25,6 +25,14 @@ unter `deploy/` (systemd-Dienst, Caddyfile) und die Lizenztexte. Die Prüfsumme 
 
     sha256sum -c server-upgrader-vX.Y.Z-linux-x86_64.tar.gz.sha256
 
+## Dokumentation
+
+Die vollständige Anleitung liegt im Ordner [`docs/`](docs/README.md):
+[Benutzerhandbuch](docs/benutzerhandbuch.md), [Installation und Betrieb](docs/installation.md),
+[Konfiguration](docs/konfiguration.md), [REST-API](docs/api.md), [Sicherheit](docs/sicherheit.md) und
+[Eingeschränkte Rechte](docs/eingeschraenkte-rechte.md). Eine englische Fassung steht unter
+[`docs/en/`](docs/en/README.md).
+
 ## Installation mit systemd
 
     tar -xzf server-upgrader-vX.Y.Z-linux-x86_64.tar.gz
@@ -52,7 +60,8 @@ oder `server-upgrader ssh-key`). Die Seite zeigt auch den Befehl, den du einmal 
 ## Installation mit Docker
 
 Das Image gibt es für `linux/amd64` und `linux/arm64`: `ghcr.io/hwernitz/server-upgrader` mit den Tags `X.Y.Z`,
-`X.Y` und `latest`. Eine einfache `docker-compose.yml`:
+`X.Y` und `latest`. Die vollständige [`docker-compose.yml`](docker-compose.yml) (mit optionalem Caddy für HTTPS) liegt in
+diesem Repository. Eine einfache Fassung:
 
 ```yaml
 services:

@@ -1,0 +1,314 @@
+# User guide
+
+*English translation of [benutzerhandbuch.md](../benutzerhandbuch.md). If the two differ, the German version is authoritative. Names of buttons and menu items are given as they appear in the English web UI.*
+
+## Signing in
+
+Sign-in uses a user name or email address and a password.
+
+- User names may contain upper and lower case letters and keep their spelling. For sign-in and uniqueness, case does not matter: "Anna", "anna" and "ANNA" are the same account. The password, in contrast, is strictly case-sensitive.
+- The email address is optional. Everyone enters it themselves under "My account", administrators also when creating or editing a user. It is unique. As long as the mail server has not been tested (see "Confirm the email address and forgot password"), it counts as before and no confirmation emails go out. Once it is tested, an address counts as a sign-in name and for alerts only when the user has confirmed it (green tick "✓ verified").
+- The sign-in page shows "Forgot password?" as soon as the mail server is tested. A link arrives by email (valid for one hour, only once) with which you set a new password. This works for all roles, but only with a confirmed address. Two-factor sign-in stays in place: it can never be reset by email (an administrator can do that, or you use a recovery code).
+- After 5 failed attempts for an account (name and email count together) or 20 per IP address, sign-in is locked for 10 minutes.
+- The sign-in page appears in the language of your browser (header `Accept-Language`) if it exists, otherwise in German. After signing in, the language from "My account" applies, see "Languages".
+- If the account has two-factor enabled, entering the code follows after the password (see below).
+
+## Overview
+
+The start page shows tiles at the top: Hosts, Last run successful, With error, Running now, Not reachable, Updates (Linux updates on top, Docker updates below) and Reboot required. Below is one card per host. The page refreshes automatically as long as the tab is visible (every 5 seconds). The server sends new cards only when something has changed.
+
+A host card shows:
+
+- the status of the last run and the reachability ("Reachable since …", red on an outage),
+- the update kinds with schedule ("Linux update" for apt, "Docker Compose update", "Mailcow update"). Compose and Mailcow appear only if they exist on the host and are enabled,
+- the pending apt updates, see below,
+- buttons: **Start Linux updates** (only if apt updates are pending), **Start Docker updates** (only if images with a new version were found), **Start Mailcow updates** (only if Mailcow has an update, with confirmation), **Info**, **Check**, **Reboot** (green, with confirmation), **Pause** (depending on role). The update buttons start the respective run immediately and take you back to the filtered dashboard. They appear only for operators and administrators and only for hosts that are not paused.
+
+### Groups
+
+Hosts can be organized into groups (e.g. "Hetzner", "Home network"). A host is in at most one group, otherwise it is under "No group". You create groups under "Administration → Groups", rename them, order them with the arrows ▲ ▼ (the order applies in the host list, overview and selection fields; new groups go to the end) or delete them (the hosts are kept). As long as there is no group, nothing changes in the views.
+
+- **Host list:** The table is divided by groups. You put a host into a group by dragging the row onto another group or via the selection field in the row (the selection field also works on touch devices). In the host form there is the field "Group".
+- **Overview:** The host cards are below the group names. A click on the arrow collapses or expands a group (the browser remembers this). The bar "Group" filters to one group and can be combined with tag and state (`/?group=3`, 0 stands for "No group"). Arranging by dragging applies within a group. Whoever may edit hosts also drags a card onto another group and thereby puts the host there; as long as no filter applies, empty groups also stay visible for that ("No group" takes the host out of its group again). The number next to the group name updates immediately, the order of the cards in the target group is saved for you.
+- Above the host list and the overview there are "Collapse all" and "Expand all".
+- Groups may be edited by everyone with the role Administrator or editor, as with hosts (whoever may change hosts).
+
+### Tags, filters and your own order
+
+- **Tags:** In the host form (section "Connection") you enter any number of tags, separated by commas, for example "Production, Customer A, Mail". At most 12 per host are allowed, each at most 30 characters of letters, digits, spaces and `- _ . / + :`. Case does not matter, duplicates are dropped.
+- **Filter:** Above the host cards there is a bar with all tags and the number of hosts. A click shows only these hosts, the tiles at the top then also count only them. "All" removes the filter. A click on a tag of a card or in the host list filters likewise.
+- **Filter by state:** The tiles at the top are filters. A click on "Linux updates" or "Docker updates" (both in one tile), "Not reachable", "With error", "Running now", "Last run successful" or "Reboot required" shows only the matching hosts, a second click on the same tile (or on "Hosts") removes it. The filter can be combined with a tag: the tiles then count within the tag, the tag bar counts within the state. Both are in the address (`/?tag=Mail&status=pending`), so the view can be bookmarked. The filter applies only to the display, automatic refresh keeps it.
+- **Arranging:** Host cards can be dragged with the mouse (by the handle ⋮⋮ or anywhere on the card) and placed somewhere else. The order is saved immediately and applies **only to you**, every user has their own. New hosts appear at the end. With a filter set, you rearrange only the visible hosts, the others keep their places. While dragging, the automatic refresh pauses briefly.
+- On touch devices (phone, tablet) each card shows two buttons "◀ Forward" and "Back ▶" and the handle ⋮⋮ is omitted. A tap moves the card by one place within its group, it is saved immediately. On the computer the buttons do not appear, there dragging with the mouse applies.
+
+### From the dashboard to the host
+
+The host name on the card is a link to the host list. It jumps to the host's row, expands its group and briefly highlights the row. The link exists from the role Operator on (whoever may start runs), for all others the name is plain text.
+
+### Pending updates
+
+The line "Updates: 3 available, of which 1 security" shows how many apt updates are ready. Yellow means there are some, green: all up to date. A click on the line (or on **Info**) opens a list of all packages with old and new version, security updates are on top and marked (at most 200 packages per host are stored). If you hover over the line, you see the time of the check and the first 15 package names. If the line is missing, the host has not been checked yet.
+
+**Docker images:** Hosts with Docker and Compose get the line "Images: 2 with a new version" below it (without the Mailcow containers, which count for the Mailcow update). For every running Compose container the tool compares the digest (the checksum) of the local image with the one the registry reports for the same tag (for Docker Hub with a HEAD request using curl, otherwise `docker buildx imagetools inspect`). Nothing is pulled and nothing is changed. A click on the line shows the affected images with their project, the info window also lists the images that could not be compared, with the reason (pinned to a digest, built locally or without a registry digest, registry did not answer). It is checked together with the apt updates (every 6 hours, setting "Interval of the update check"), after every Compose and Mailcow run (so that "1 with a new version" does not stay after the images have been pulled) and with the button "Check". Prerequisite: `curl` on the host (for Docker Hub) and Docker's buildx plugin (`docker buildx version`, for other registries). A Docker account is not needed: Docker Hub does not count HEAD requests towards the rate limit (anonymously about 100 queries per 6 hours and IP address), so the check stays under the limit even with many images and an often pressed "Check". If a registry still reports the limit, it appears in the info window, the next regular check (default every 6 hours) makes up for it. Limit: a container that still runs with an old image although the tag has already been pulled anew locally shows "up to date".
+
+The check is read only (`apt list --upgradable`), nothing is installed:
+
+- regularly for every active host with apt, by default every 6 hours (changeable under "Administration → Settings → Check for updates", 0 turns the regular check off),
+- after every Linux update,
+- immediately with the button **Check** (from the role Operator on).
+
+If `sudo` is set up for the host, the package lists are refreshed first. Without sudo the state of the last update applies, which Debian and Ubuntu usually renew themselves daily. Docker images are not checked here.
+
+### Info window
+
+If a Linux update aborts for a known reason (packages would be downgraded, apt locked, dpkg interrupted, no disk space, dependencies not met), a red notice with the next step appears at the top of the window. The same sentence is at the start of the error notification.
+
+The button **Info** shows a summary of the last finished run each of apt, Docker Compose and Mailcow. It is calculated from the stored log when opened, so it also works for older runs.
+
+- **apt:** updated packages with old and new version, newly installed, removed and skipped packages with the reason (held back or phased rollout).
+- **Docker Compose:** updated and unchanged projects, skipped projects with the reason (Mailcow, excluded, no Compose file), removed old images and freed space, errors, and per project the images that changed ("Rollback help", see below).
+- **Mailcow:** whether the Mailcow code was current, newly pulled images and how many were already current, started containers, warnings from Docker Compose, errors.
+- **Reboot:** the last lines of the log.
+
+From there a link leads to the full log.
+
+### History
+
+On each host card a small line next to "Updates" shows how the number of open updates developed over the last 14 days (yellow: updates open, green: all up to date). Below it says for how many days updates have been open without a break and whether the trend is rising or falling; the line only appears while the host has open updates right now (if security updates are open, it is about those). For reachability, a bar with one field per day shows whether the host was reachable (green), had an outage (red) or has no measurement (gray). A click on the line opens the page **History** for this host.
+
+The page "History" (menu at the top, for all roles) shows for 7 days, 30 days or 1 year, for all hosts or one:
+
+- **Open updates** per host as lines (for a single host additionally the security updates; with more than five hosts the charts "Open updates" and "Response time" show only the five with the highest values, a notice names the number of hidden ones, a single host can be chosen at the top),
+- **Reachability** as a daily bar with a percentage,
+- **Duration of the Linux updates** as columns; runs that took more than twice as long as usual are yellow.
+
+Further down are the statistics:
+
+- **Success rate of the runs** per week, plus a table per host (runs, successful, failed, not reachable, rate).
+- **Why runs fail:** the most frequent causes, recognized from the stored log. "Other error" means: no known cause.
+- **Updated packages** and **Docker images pulled** per week (since recording began).
+- **Most frequently updated Linux packages:** the 10 packages that were updated in the most Linux updates in the selected period, with bars, number of hosts (for "All hosts"), last update and last version change. Newly installed packages do not count. The numbers come from the stored logs of the runs and therefore reach back only as far as the runs are kept (setting "Keep runs", default 90 days).
+- **Time to patch:** per host, since when security updates have currently been open, how many were applied in the period and how long that took on average and at most. It is measured between two update checks, so the accuracy corresponds to the check interval.
+- **Reboot backlog:** how long a host showed "Reboot required" until it was rebooted.
+- **Response time** of the reachability check (duration of the SSH sign-in), daily average per host.
+
+The measurements arise during the update check (default every 6 hours), the image check and the reachability check and are kept for a year. They begin with the version that introduces them, there is nothing earlier. Only the run duration and the ranking of updated packages come from the stored runs and reach back as far as these are kept.
+
+## Hosts
+
+Under "Hosts" are all hosts with schedules, last run and actions. The actions are arranged in two rows: at the top the runs ("Linux update now", "Docker Compose update now", "Mailcow update now", "Reboot"), below the management ("Pause", "Edit", "Delete").
+
+### Create or edit a host
+
+Administrators create hosts on the page "Hosts" via "+ New host" (the dashboard no longer has a button for that). The form has these sections:
+
+- **Connection:** name, address, port, SSH user, optionally key file (empty = the server's key), "Use sudo" (commands run with `sudo -n`).
+- **apt:** on/off, schedule, `full-upgrade` instead of `upgrade` (may remove packages), `autoremove`, take the new version for changed configuration files instead of the existing one (default: keep the existing one). **Allow downgrades** appends `--allow-downgrades` to `upgrade`/`full-upgrade`. Without the option apt aborts if a package source offers an older version (message "Packages were downgraded"). Turn on only if the downgrade is wanted, for example after a change of package source. The button **Check host** in the Connection section is highlighted because you need it first when creating.
+- **Language of the apt output:** The program always starts `apt-get` with `LC_ALL=C`, so the log is in English on every host, even if the host is set to German. Only then can the Info window read the packages, the count line and the hints for aborted runs. The variable is placed in front of `sudo`, so the sudoers rules for restricted rights stay unchanged. German logs from before are still evaluated (packages, count line, the statistic "Most updated packages"); the hints for aborted runs and the failure causes in the history only know the English messages there. A successful run whose log is in another language (for example French from before the change, or because `sudo` on the host does not pass `LC_ALL` on) shows the notice "The log is not in English, so the summary cannot read it" in the Info window instead of "No package changes, everything was up to date". The packages are then listed in the full log. For failed runs the notice does not appear, the status shows the cause there.
+- **Docker Compose:** on/off, schedule, exclude projects (as a selection with ticks that "Check host" loads), remove old images, container check after the update (see below).
+- **Mailcow:** on/off, schedule, installation path.
+
+The button **"Check host"** in the Connection section checks in one go whether the host is reachable, whether Docker is installed, which Compose projects exist and whether Mailcow runs on it (Docker project with "mailcow" in its name or `/opt/mailcow-dockerized`). The projects appear as a selection under "Exclude projects": tick = is updated, no tick = excluded, applied with "Save". Mailcow's projects cannot be selected, they run via the Mailcow updater. The sections Docker Compose and Mailcow appear only if what was found matches. If no Docker is found, both stay hidden and Compose is switched off. A Mailcow path that was found is entered if the field is empty.
+
+### Runs by schedule only when there are updates
+
+A run by schedule starts only if there is something to do. When it is its turn (after the maintenance window, the free host and the limit on simultaneous runs), the service checks afresh via SSH shortly before, like the button "Check":
+
+- **Linux update:** at least one package can be updated. Before the check the package lists are refreshed, with sudo as before, without sudo as root (otherwise the state of the last update applies).
+- **Docker Compose update:** at least one image of a project that is not excluded has a newer version at the provider. Images pinned to a digest and locally built images do not count, because a `pull` never brings anything new there. If the registry did not answer for an image, the run happens anyway.
+- **Mailcow update:** `./update.sh --check` reports an update, or an image of the Mailcow containers is newer (as with the button "Start Mailcow updates").
+
+If there is nothing to do, **no run** is created: it appears neither under "Runs" nor in the summary, and there is no notification. The host card on the dashboard does show the result of the check (e.g. "All up to date", the time is in the tooltip), and the service writes "Run by schedule skipped" in its log. If it cannot be checked unambiguously (host not reachable, check failed), the run starts as before so that an error is reported and no update stays pending. Runs by hand ("Run now", the buttons on the dashboard), via the REST API and the reboot always start.
+
+### Maintenance window and order
+
+In the host form under "Maintenance window and order" you set when the host may be updated **automatically**: start and end (e.g. 02:00 to 05:00) and the weekdays (none ticked = every day). If the end is before the start (22:00 to 02:00), the window extends past midnight, the weekday belongs to the start. Both times empty = any time.
+
+- If a schedule becomes due outside the window, the run waits and starts as soon as the window begins. It waits at most 8 days, after that it is discarded. Waiting runs are lost if the service restarts.
+- **Only one run at a time runs on a host.** If another job is running (for example the Linux update while Docker Compose becomes due), the second waits until the host is free. If several wait, the order is **Linux update, then Docker Compose update, then Mailcow update**: if all three are set to the same time, the Linux update starts first, then (as soon as it is finished, even with an error) the Compose update, lastly Mailcow. A run by hand ("Run now", "Start Linux updates" and so on) does not queue: if something is already running on the host, the message "A run is already in progress on this host." appears, and the regular checks skip a host with a running job.
+- **Priority** (1 to 999, default 100): If several runs wait, the smaller number comes first, with the same number by host name. Under "Settings → Automatic runs" "Simultaneous runs" limits how many hosts work at the same time. With 1 the hosts take their turn one after the other, for example first the database server (priority 10), then the application servers (priority 20). Default 0 = unlimited as before.
+- "Run now" by hand ignores window and limit and does not count towards the limit. The priority does not wait for the outcome of another host: if a run fails, the others follow anyway.
+- The host list shows the window next to the schedules that are set. On the host cards of the dashboard, in contrast, the time at which the run really starts is shown: if a schedule becomes due outside the window, the card shows the start of the window ("Mondays at 02:00" instead of "Sundays at 03:00"), with changing times the "Next start". The tooltip names the schedule that is set.
+
+You choose schedules conveniently (daily, weekly, monthly, never or your own cron expression with 5 fields). They apply in the time of the machine the service runs on. Missed runs (service was off) are not made up, runs outside the maintenance window, on the other hand, wait for the window.
+
+### Container check after the update
+
+If "check the containers after Compose and Mailcow updates" is ticked in the host form (default), the service waits 10 seconds after each Compose project and after the Mailcow update and then checks all containers of the project. Counted as errors are:
+
+- containers in a restart loop or with state `dead`,
+- containers with state `unhealthy` (if the image has a health check),
+- finished containers with an exit code other than 0 (containers that finish with exit code 0, such as one-off tasks, are fine).
+
+In the log the step appears as "Check containers (after 10 seconds)" and ends on success with "All containers fine.". If the check finds something, there is one line "Error: container …" per problem in the log and in the info window, the run counts as failed, and the usual error notification goes out. The check is a snapshot: a container that crashes only after minutes or whose health check fails only later is not noticed. Very old Compose versions that do not know the output format are skipped without an error.
+
+### Rollback help
+
+Compose updates have no automatic rollback and there is no button for it: if a new image has converted data (for example a database), rolling back only does damage. So that you do not have to search in an emergency, the run writes down what has changed. Before and after the update of each project it reads which images run in the project. If one has changed, the run's log contains a section "Rollback help for project …" with:
+
+- each changed image as "name old number → new number",
+- the commands with which you go back by hand: make the old image available under its name again (`docker tag …` if it is still on the host, otherwise `docker pull …@sha256:…` and `docker tag …`) and start the project without pulling anew (`docker compose … up -d --pull never`),
+- two notes: if "Remove old images" is on, the old image is deleted after the run, then only the digest from the registry helps. And: rollback works only as long as the new image has not converted any data, otherwise a backup of the data is needed.
+
+The tool never runs these commands itself. In the host's info window, the last Compose run shows the list of changed images, with a link to the full log. The project in which server-upgrader itself runs is excluded. Locally built images have no digest, for them there is only the way via the old image on the host. Runs from before version 0.4.0 have no section.
+
+### The server on which server-upgrader itself runs
+
+If the tool runs as a Compose project on one of the hosts, it must not restart itself in the middle of a run during a Compose update. For that, enter the tool's Compose project name in the host form (section Docker Compose update) at **"server-upgrader runs here"** (usually the folder name, e.g. `server-upgrader`, visible with `docker compose ls`). For this project the following then applies: it is processed last, the new image is pulled (an image that is in no registry because it was built locally or loaded with `docker load` is not an error, then the existing one applies), and the run ends successfully with the note "server-upgrader restarts in 20 seconds". Afterwards the tool restarts itself with a detached command (`docker compose up -d`) and is briefly unreachable. The version that performs the update triggers the restart: if it still has the bug in which the restart silently did not happen (fixed after 0.3.2, see the change log), restart the project by hand on the host this one time (`docker compose -f <Compose file> up -d`, the new image is already pulled). There is no container check for this project, you see on the page whether it is up again. There can be only one own server: if a host is set that way, the field disappears on all other hosts (and saving with a project name is rejected). If another host is to become the own server, first empty the field on the previous one. **Reboot of the own server:** The confirmation warns that the tool restarts with it. Beforehand the service remembers the boot ID and the kernel. After the start it compares them, closes the run as successful with "Reboot confirmed" and resets the reboot notice. If the machine has no new boot ID (for example only the container was ended), the run remains an abort. If the service does not run via Docker on the same host, this does not apply.
+
+### Mailcow
+
+Mailcow is its own kind of update with its own schedule and its own button. The Mailcow project is skipped by the normal Compose updates and runs via `./update.sh --force`. According to the Mailcow documentation, `--force` is "unattended, but unsupported": prompts, also for major updates, are omitted. A backup should run before automatic Mailcow updates.
+
+**Button only with an update:** On the dashboard cards "Start Mailcow updates" appears only if Mailcow has an update. Two things count as an update: `./update.sh --check` reports a new Mailcow version (read only: it asks GitHub for the latest state and compares it with the installed one, it changes nothing), or at least one image of the Mailcow containers has a newer version at the provider. The check runs at the interval of the update check (default 6 hours), after every Mailcow run and with the button "Check" of the host card. The state is on the card in the line "Mailcow: …" ("Update available", with new images with a number like "Update available (2 new images)", "Up to date", "Not checked yet"). A click on the line shows the affected images in the info window. If the check fails (for example GitHub not reachable or `update.sh` without rights), "Check failed" appears there, the reason appears when hovering and in the service log, and the button stays away. The images of the Mailcow containers count only here, not under "Docker updates": the Docker run skips the Mailcow project, the new images are pulled only by the Mailcow update. Which containers belong to Mailcow is decided by the project name (contains "mailcow"), and only if a Mailcow path is entered for the host. Mailcow images that could not be compared appear nowhere; there `update.sh --check` decides. This does not change the schedule for Mailcow updates and "Mailcow now" in the host list.
+
+### Reboot
+
+Operators and administrators see the button "Reboot" (with confirmation). **As long as a run is in progress on the host** (Linux update, Docker Compose update, Mailcow update or another reboot), the button is gray and locked; the tooltip says what is running ("Locked: Linux update running."). The dashboard reloads every 5 seconds, the button becomes free again by itself as soon as the run is finished. The same applies to "Start Linux updates", "Start Docker updates", "Start Mailcow updates" and "Check" on the dashboard and to "Linux update now", "Docker Compose update now" and "Mailcow update now" on the page "Hosts". So a reboot is never queued or delayed, so that it does not trigger unnoticed at another time. The server additionally refuses a reboot during a run itself ("A run is already in progress on this host."), in case someone has an older page open. The reboot runs as its own run and appears in the log. The command is simply `reboot` (with `sudo -n` if "Run commands with sudo" is on, beforehand a test checks whether sudo works without a password). That the host drops the SSH connection is normal and not an error. The run reads the host's boot ID beforehand (`/proc/sys/kernel/random/boot_id`, it changes with every start) and after triggering waits until the host answers again. The run counts as successful only if the host is back with a **new boot ID**; the log says "Reboot confirmed" with the waiting time and kernel (with a kernel change also the old one). If the host is still running with the same boot ID after four minutes, the run ends with an error ("The reboot did not take place"), then usually rights are missing (sudo, user). If it does not come back after ten minutes, it also ends with an error. "Reboot required" is reset only after a confirmed reboot. The monitor does not report the host as down during the waiting time. Who triggered the reboot is in the service log.
+
+### Reboot notice
+
+After a successful Linux update it is checked whether a reboot is needed: Ubuntu creates `/var/run/reboot-required` for that, Debian does not. So a newer installed kernel in `/boot` also counts as a reason for a reboot (comparison with `uname -r`). If a reboot is needed, the host shows "Reboot required", and a notification goes out once (not again with every run). If you restarted the server directly at the device or via the console, you delete the notice by hand: on the host card in the overview and in the host list with "Done" or in the host form (edit host) with "Reset reboot notice". Nothing is executed on the server, the action appears in the audit log. After a reboot via the button it is reset automatically, or the next apt run resets it.
+
+### Pause
+
+Administrators can pause a host. It then gets no scheduled updates, is not checked for reachability (no alert), and manual runs and reboots are locked. It appears dimmed with "Paused", its settings are kept.
+
+## Runs
+
+The page "Runs" lists the runs, newest first, 50 per page. With "Older →" and "← Newer" you page, with the selection fields at the top you filter by host, status, kind and trigger. The column "Triggered" shows whether the run came from the schedule ("Schedule"), was started by a user in the web UI ("by hand · name") or from the command line. Runs from before version 0.4.0 show "unknown". The same is on the page of the single run. The list refreshes automatically and keeps filter and page. A click on the number opens the full log, live for running runs. The stored log is cleaned up: color codes, progress bars, the spinner lines of Docker Compose, layer progress when pulling and repeated status lines are dropped. Old runs are deleted by the service itself (see [Configuration](configuration.md#retention-of-runs)).
+
+## Roles
+
+| Role | May |
+|---|---|
+| Viewer | view overview, hosts and runs |
+| Operator | like Viewer, plus start updates immediately, check for updates, reboot, mark reboot notices as done, create a backup ("Administration → Backup", only the button "Back up now") and view the page "About" |
+| Administrator | everything, also create/change/delete/pause hosts, manage users, generate SSH keys, change settings |
+
+The accesses of the [REST API](api.md) have the same rights: "Read only" like the Viewer, "Operator" like the Operator. The rights are checked on the server with every request, not only by hidden buttons. A change of role applies immediately. The last administrator can neither be deleted nor demoted, and nobody deletes themselves.
+
+## Users (administrators)
+
+Under "Administration → Users" you create users (name, optionally email, password, role), change roles and email addresses (the list shows "✓ verified" or "not confirmed" next to the address, for an unconfirmed address there is the button "Send confirmation"), set passwords (the user is signed out everywhere), reset two-factor and delete users. User names contain only letters, digits and `.`, `_` and `-`, at most 32 characters, no "@".
+
+## API access (administrators)
+
+Under "Administration → API access" you create accesses for the [REST API](api.md). Give a name, the role ("Read only" or "Operator", who, like an Operator in the web UI, may start runs, check for updates, reboot, reset reboot notices, trigger a backup and read the system information; only an administrator can restore in the web UI) and the validity (30 days, 90 days, 1 year, unlimited) and click "Create". The **token is shown only once** on the page afterwards: copy it immediately, it is not shown again (only a hash is stored). If it is lost, you revoke the access and create a new one. The list shows for each access role, creation, expiry ("expired" is marked) and last use; "Revoke" deletes the access immediately. Creating and revoking appears in the audit log, runs started by the API show "API · name" in "Triggered". If the module "REST API" is off, a notice appears at the top (turn it on under "Settings → Modules").
+
+## About (operators and administrators)
+
+Under "Administration → About" you see which versions are in use, useful for error reports and for looking up what the running program was built with:
+
+- **Program:** the version and the license (Apache-2.0) of server-upgrader, the **Rust version** it was built with (there is no Rust on the server, so the program records it when building), target platform and build type (`release` or `debug`), the built-in version of htmx and the time since which the service has been running.
+- **Runtime environment:** operating system and kernel, the version of SQLite (the database) and of `ssh` and `curl` (plus one line "Debian package" each with the package version from Debian, e.g. `8.14.1-2+deb13u7`: Debian fixes security holes in the old program version, so the state of the fixes is in the package version and not in curl's version number). This is the machine the program runs on. With Docker, the rows "Linux system of the server" (e.g. Ubuntu 24.04), "Operating system in the container" (the Debian of the image) and the kernel, which in every case is the server's, appear there. The program cannot see the server's Linux from inside the container itself. It asks for it via SSH through the host whose field "server-upgrader runs here" is filled in (only `cat /etc/os-release`), with every check of this host, so regularly, with the button "Check" and after an apt run. The row "Queried" names host and time. Until the first query or without this host, a notice appears there. If a query fails, the last value stays. The hosts it otherwise manages are not meant here. If a value cannot be determined, "not determined" appears.
+- **Libraries:** the Rust libraries that the program includes directly, with their version and their **license**, and the total number of all packages. The license is the library's own statement, the program reads it from their sources when building ("not determined" means: nothing was stated there or the sources were elsewhere when building). The license texts of all packages are in the Docker image under `/usr/share/doc/server-upgrader/` (`THIRD-PARTY-LICENSES.html`, `THIRD-PARTY-NOTICES.md`, `LICENSE`, `NOTICE`) and are included in every release archive.
+- **Release notes:** the entries of the version that is currently running, from the change log (German) that is built into the program, plus, if present, what has been added since the last release ("Not yet released, included in the program", as is the case with an image built from the main branch). Each section is collapsed. The change log is written in detail for developers. It needs no network and always matches the state of the program.
+
+## Audit log (administrators)
+
+Under "Administration → Audit log" you see who did what and when, newest entries first. Each entry is a sentence, for example "Docker Compose started on web1" or "Host web1 changed: Port: 22 → 2222". The search covers user, action, target and details; with "from" and "to" you narrow to a period (whole days). Recorded are:
+
+- backups (created, failed, downloaded, uploaded, restore prepared, restored, failed) and deleted archives: when a cleanup deletes archives, there is a single entry, local or at the SFTP target, with the retention rule as the reason and all deleted names,
+- sign-ins, sign-outs, failed sign-ins and wrong two-factor codes (the sign-ins with the address of the requester),
+- creating, changing (with "old → new" for each detail), deleting, pausing and reactivating hosts, creating, renaming and deleting groups and moving hosts into groups,
+- runs started by hand with the host (not those from the schedule, which are under "Runs"),
+- creating, changing and deleting users, password changes, turning two-factor on and off, resetting and new recovery codes,
+- saving or resetting settings and generating the SSH key,
+- the export of the audit log itself.
+
+**Download as CSV** fetches all hits of the current search and period (at most 100,000) as a file that Excel opens directly (semicolon as separator, columns time, user, action, target, description). The export is also in the log.
+
+Passwords, codes and addresses of notifications never end up in the log; for passwords and addresses it says only that they were set, changed or removed. Entries cannot be changed or deleted and disappear by themselves after 365 days. For a failed sign-in, the entered user name is in the log, even if it does not exist.
+
+## Backup (administrators, operators only "Back up now")
+
+**Operators** see only the button "Back up now" under "Administration → Backup" (and their API access can do the same). At least 5 minutes must pass between two backups by operators, and no old archives are deleted in the process. Everything else below (archives, download, upload, restore, settings) is reserved for administrators.
+
+Under "Administration → Backup" are the service's archives. The service backs up automatically (default: every 24 hours; retention is tiered: the 7 newest, plus the last archive of the last 4 weeks and the last 6 months), with "Back up now" you create one immediately (it is uploaded via SFTP like with the automatic backup if the upload is on), and "Download" fetches an archive to your computer. If the upload (SFTP or WebDAV) is set up, "Query target" (next to "Back up now") queries the target folder: the list gets a column "Location" ("local only", "local and at the target", "only at the target"). Archives that are only at the target (already cleaned up locally) appear as rows of their own without size and without buttons, because the file is not on this server; "Upload" exists only for archives that are not yet at the target. The query runs only on a button press so that the page stays fast and does not hang if the target is not reachable; the location applies to the moment of the query. Other files in the target folder are not shown. Interval and the three retention numbers are set under "Settings → Backup" (see [Configuration](configuration.md#retention-of-the-archives-tiered)). In the column "Keep as" the marks **D** (daily), **W** (weekly) and **M** (monthly) show why an archive stays; the same marks are next to the three numbers in the settings. "–" means: the archive is deleted at the next cleanup.
+
+An archive contains the database (hosts, schedules, users, two-factor, settings, runs, audit log), the server's SSH folder and the configuration file.
+
+**Upload to another server:** Under "Settings → Backup → Upload to another server" you choose the **kind of target**. With **SFTP** you enter server, user, target folder and password (or the server's SSH key) and fetch the server's fingerprint with "Get fingerprint from server". With **WebDAV** (for example Nextcloud) you enter the https address of the target folder, the user and a password, with Nextcloud an app password; the folder must already exist. Then you set the tick. After that, every new, encrypted archive is uploaded; with "Test SFTP access" or "Test WebDAV access" you check the details, in the list "Upload" uploads a single archive. With the tick "Delete old archives at the target" the service cleans up there after every upload by the same rules so that the storage at the target does not fill up (default off, own numbers). More in [Configuration](configuration.md#upload-of-the-backup-sftp-or-webdav).
+
+**Encrypt:** Under "Settings → Backup" you set a backup password (at least 12 characters, enter twice). After that, new archives are encrypted with [age](https://age-encryption.org) and are called `….tar.gz.age`. Old archives stay as they are. Remember the password securely: it is also in the database, but without the database (server gone) you need it to open an archive. Without server-upgrader you open an archive with `age -d -o archive.tar.gz upgrader-backup-….tar.gz.age` and `tar xzf archive.tar.gz`. With the tick "Turn encryption off" new archives are unencrypted again. "Reset to file values" does not change the password.
+
+**Restore by button:** In the list "Restore" opens a small form. You confirm with your password, for encrypted archives you enter the archive's password (empty = the backup password from the settings), and you can have the configuration file replaced too (without the tick it stays). For an archive from another server there is "Upload, restore and restart" below it. The service checks the archive (only database, SSH folder and configuration, no links, database fine), prepares it and restarts. At start it replaces the files, afterwards you sign in again. The previous data stays as a folder `vor-wiederherstellung-…` ("before restore") in the archive folder (the last three). For that the service must start again after ending: Docker `restart: unless-stopped` (in the supplied `docker-compose.yml`), systemd `Restart=on-failure`. If it runs with `cargo run` or without a restart rule, it ends and stays off. The steps by hand are in the [Installation](installation.md#backup). The archive is on the same machine as the service: download it regularly or copy it elsewhere, otherwise it is lost with the machine. It contains secrets (private SSH key, two-factor secrets), keep it safe. Every download is in the audit log. If a backup fails, there is a notification.
+
+## My account and two-factor
+
+Under the name at the top right ("My account") you change your password, enter your email address, set which emails you receive, and manage two-factor (TOTP).
+
+**Email address:** Under "Email address" you enter your address yourself, change or remove it. For that the page asks for your current password (the address decides about "Forgot password"). A new address is at first "not confirmed". Once the mail server is tested, an email with a link goes to the address immediately; only when you open it and click "Confirm address" does the green tick "✓ verified" appear there. If no email arrived, there is "Resend confirmation email" (the old link then no longer applies). Does another user already have the address? Then it cannot be entered; an administrator can remove it there.
+
+**Emails:** If your account has an email address, you set two ticks under "Emails": "Alerts" (errors, required reboot, outages, failed backup) and "Summary" (report on all hosts, schedule set by an administrator). Emails are sent only if an SMTP server is entered under "Settings → Email". Once the mail server is tested, alerts and summary go only to confirmed addresses. **Notice on address change:** If the address of your account is changed or removed (by you or an administrator), the previous address gets a short email about it so that you notice a change made by someone else. This applies only if the previous address was confirmed. If the mailbox no longer exists, the mail server rejects the email: that has no consequences, the change still applies and you see no error (the audit log says "Notice to previous address failed").
+
+**Language:** Under "Language" you choose the language of the web UI (German, English, French, Spanish and others if an administrator has added language files). It applies immediately, on every device, and also determines the language of the emails to you, see "Languages".
+
+### Confirm the email address and forgot password (set up by an administrator)
+
+These functions run only once the mail server demonstrably works. Until then nothing changes: alerts go to all entered addresses, there are no confirmation emails and no "Forgot password".
+
+1. Under "Settings → Email" enter SMTP server and sender. Your own account needs an email address.
+2. In the same section at "Address of this web UI" enter the address under which you open this page from outside, e.g. `https://upgrader.example.org` (only scheme, host name and port, without a path). It appears in the links of the emails. Then save; the change applies immediately, no restart is needed.
+3. In the Email section at the entry "Mail server" click "Test mail server" (the button appears as soon as SMTP server and sender are saved). A test email with a link goes to your address; open the link and confirm. With that the mail server counts as tested ("✓ tested" in the settings, the button disappears), and your own address is confirmed. If the link reaches you and can be opened, the entered address of the web UI is also correct.
+4. All other users with an entered address now automatically get a confirmation email (the link is valid for 24 hours). Until they have confirmed, no alerts and no summary go to them, and their address does not count as a sign-in name.
+5. If SMTP server, port, encryption, user, password, sender or the address of the web UI change later, the check no longer applies, and everything runs as before until you click "Test mail server" again (the button is then back).
+
+Setting up two-factor:
+
+1. "Set up": scan the QR code with an authenticator app (Google Authenticator, Aegis, 2FAS, 1Password, Bitwarden …).
+2. Confirm the 6-digit code.
+3. Store the 8 recovery codes safely. They are shown only once, each is valid once.
+
+When signing in, a second step follows after the password (valid for 5 minutes, 5 entries, counts towards the lockout). A code cannot be used twice. Turning it off and new recovery codes require the password. If the phone is lost, an administrator resets two-factor under "Users → Edit", with a single administrator on the server with `server-upgrader user reset-2fa --name NAME`.
+
+## SSH key (administration)
+
+The service signs in to the hosts without a password. Under "Administration → SSH key" an administrator generates the key (ed25519, without a passphrase). The page shows the public key, the checksum and a ready-made command that you run once on each host. An existing key is never overwritten. Details on the location are under [Installation](installation.md#the-services-ssh-key).
+
+## Settings (administrators)
+
+Under "Administration → Settings" are the values that change during operation, on four tabs (Modules, Monitoring and runs, Notification and email, Backup; the tab is kept when saving and can be opened via an address like `/settings#sicherung`): Modules (reachability check, Docker Compose updates, Mailcow updates, notifications, two-factor sign-in, REST API and backup; on and off, takes effect immediately), Notification (ntfy, webhook, button "Send test message"), Email (SMTP server, sender, summary with weekdays and time, button "Send summary now"), interval of the reachability check and retention of runs. Changes apply immediately. Changed values are marked "changed", "Reset to file values" discards all changes. Addresses are shown only shortened: an empty field leaves the value unchanged, a tick removes the channel. More in the [Configuration](configuration.md).
+
+**Invalid input:** The server checks every value itself, the limits in the browser (`min`, `max`, `maxlength`) are only a convenience. Numbers have fixed ranges (for example update check 10 to 10080 minutes, parallel runs 1 to 50, retention 1 to 3650 days), ports 1 to 65535; text, negative and too large numbers are rejected. On an error the page stays open, names the value and **keeps everything you typed** (including the tab and the ticks). Only passwords and the passphrase of the backup have to be entered again, they never go back into the page. The host form behaves the same way. There, the key file (absolute path or `~/…`, at most 200 characters, without `..`) and the list of excluded Compose projects (at most 200 names of 100 characters each) are limited; new passwords may have at most 256 characters.
+
+## Notifications
+
+If a channel (ntfy, webhook or email) is entered, a message goes out on a failed run, on a reboot that becomes necessary for the first time, when a host is no longer reachable and when it is reachable again. There is no message on success. An administrator sets the language of the messages via ntfy and webhook under "Settings → Notification", emails come in the language of the respective recipient (see "Languages"). By email there is also, on request, a summary (on freely chosen weekdays and times) with the state of all hosts, on request with a weekly report (choice "On, with weekly report"; it is attached to the email of the first selected weekday and summarizes the last 7 days), see "My account" and the [Configuration](configuration.md#email).
+
+## Appearance
+
+You switch two things independently of each other:
+
+- **Colors** (footer, on every page): "Auto" (follows the system), "Light" or "Dark". The choice is stored in the browser, per device.
+- **View** (head of the overview, to the right of the heading): "Cards" or "List". The switch is only there because it affects only the hosts on the dashboard: in the list each host is in a narrow row with four columns (on the left name, state, reachability and tags, then pending updates, last run and the buttons). Long names, many tags and many buttons wrap, nothing is cut off or covered. Schedules, the 14-day strip of reachability and the history appear only in the card view and under "Hosts", a colored strip on the left shows the state of the last run. That way more hosts fit on the screen. On narrow screens everything of a host is stacked in the list. The other pages are already tables and do not change. The choice is stored in your account and applies on every device on which you sign in. Each user sets it for themselves.
+
+On the left in the footer is the program version.
+
+## Languages
+
+The web UI is available in German (default), English, French (Français) and Spanish (Español). An administrator adds further languages via language files (see [Configuration](configuration.md#languages-and-language-files)); they appear in the selection by themselves. A text without a translation appears in German.
+
+- **Per user:** Under "My account → Language" everyone chooses their language. It is stored in the account and applies on every device. New accounts start with German.
+- **Before signing in:** The sign-in page and the pages behind the links in emails (confirm address, reset password, test mail server) appear in the language of the browser (header `Accept-Language`), in German if nothing matches.
+- **Emails to users** (alerts, summary, weekly report, confirmation, reset password, notice on address change) come in the recipient's language as set in their account. With several recipients, each gets their own language.
+- **ntfy and webhook** go to no particular user. An administrator sets their language under "Settings → Notification → Language of the notifications" (default German).
+- **Audit log:** The entries appear and are exported (CSV) in the language of the viewer, the old ones too. What is stored is the content without a language, plus the German text. The search runs over the stored data (user, action identifier, target and the German text of the details), not over the display in your language.
+- **REST API:** The text `message` in errors comes in the language from the request's `Accept-Language` header, otherwise in German. The identifiers (`error`) and all other fields stay the same.
+- **Numbers:** The decimal mark depends on the language (comma for German, French and Spanish, period for English; with your own language file it is in its header).
+- **Stays German:** the service log, the output of the commands in the runs, the command line, the metrics for Prometheus, the change log including the release notes on the page "About" and a few messages stored in the database (such as the error message of the last Mailcow query, in the language in which it arose). The documentation is available in German and in English ([docs/en](README.md)).
+
+## Command line
+
+    server-upgrader                      # start web UI and scheduler (like "serve")
+    server-upgrader host add --name web1 --address 10.0.0.5 --apt-schedule "0 3 * * 0" --compose-schedule "0 4 * * 0"
+    server-upgrader host list
+    server-upgrader upgrade --host 10.0.0.5 --user root --dry-run
+    server-upgrader compose --host 10.0.0.5 --user root --exclude supabase
+    server-upgrader notify-test
+    server-upgrader ssh-key              # show or generate the SSH key
+    server-upgrader user add --name NAME [--role admin|operator|viewer]
+    server-upgrader user list | passwd | role | remove | reset-2fa
+
+With `--config PATH` you give the configuration file. `server-upgrader --help` shows all options. Hosts are usually more convenient to manage in the web UI.

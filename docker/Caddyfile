@@ -1,0 +1,5 @@
+# Ersetze den Namen durch deine Domain. Caddy holt das HTTPS-Zertifikat selbst.
+# Der Dienst heißt im Compose-Netz "upgrader".
+upgrader.example.org {
+    reverse_proxy upgrader:8080
+}

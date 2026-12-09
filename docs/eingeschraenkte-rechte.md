@@ -1,0 +1,75 @@
+# Eingeschränkte Rechte auf den Hosts
+
+Statt als `root` anzumelden, bekommt server-upgrader auf jedem Host einen eigenen Benutzer, der nur die Befehle mit `sudo` ausführen darf, die er braucht. Diese Anleitung zeigt, wie das geht und wo die Grenzen liegen.
+
+## Was das bringt und was nicht
+
+- **Das bringt es:** Der Schlüssel öffnet keine Root-Shell. Es gibt keinen Login als `root`, jeder Befehl läuft über `sudo` und steht im Protokoll des Hosts (`/var/log/auth.log` oder `journalctl`). Mit `from=` im Schlüssel funktioniert er nur von der Adresse des Upgrader-Servers aus.
+- **Das bringt es nicht:** Eine Absicherung gegen jemanden, der den privaten Schlüssel des Upgrader-Servers in die Hände bekommt. `apt-get` mit beliebigen Optionen und `docker` sind in der Praxis Root-Rechte (mit `docker run -v /:/host …` liest und schreibt man das ganze Dateisystem). Die Einschränkung verhindert Versehen und erschwert Missbrauch, sie macht den Schlüssel nicht harmlos. Schütze deshalb auch den Upgrader-Server selbst (siehe [Sicherheit](sicherheit.md)).
+
+## 1. Benutzer anlegen (auf dem Host)
+
+```
+sudo adduser --disabled-password --gecos "" upgrader-remote
+sudo install -d -m 700 -o upgrader-remote -g upgrader-remote /home/upgrader-remote/.ssh
+```
+
+Der Name ist frei wählbar. Trage ihn später im Hostformular im Feld „Benutzer“ ein und setze den Haken „sudo“.
+
+## 2. Schlüssel eintragen, nur von der Upgrader-Adresse
+
+Den öffentlichen Schlüssel zeigt „Verwaltung → SSH-Schlüssel“. Trage ihn so ein (eine Zeile, `203.0.113.10` ist die öffentliche Adresse des Upgrader-Servers, bei Docker die des Docker-Hosts):
+
+```
+from="203.0.113.10",no-agent-forwarding,no-port-forwarding,no-X11-forwarding ssh-ed25519 AAAA… upgrader
+```
+
+in die Datei `/home/upgrader-remote/.ssh/authorized_keys` (Rechte `600`, Besitzer `upgrader-remote`).
+
+Wichtig: Nicht `no-pty` und nicht `command="…"` setzen. server-upgrader verbindet sich mit `ssh -tt` (Pseudo-Terminal) und führt viele verschiedene Befehle aus, beides würde alle Läufe scheitern lassen.
+
+## 3. sudo-Regeln
+
+Lege die Datei `/etc/sudoers.d/upgrader-remote` mit `sudo visudo -f /etc/sudoers.d/upgrader-remote` an. Das Programm ruft die Befehle immer als `sudo -n …` auf (`-n` heißt: nie nach einem Passwort fragen):
+
+```
+# server-upgrader: nur diese Befehle, ohne Passwort
+Cmnd_Alias UPG_APT    = /usr/bin/env DEBIAN_FRONTEND\=noninteractive NEEDRESTART_MODE\=a APT_LISTCHANGES_FRONTEND\=none apt-get *, \
+                        /usr/bin/apt-get -qq -o DPkg\:\:Lock\:\:Timeout\=60 update
+Cmnd_Alias UPG_DOCKER = /usr/bin/docker *
+Cmnd_Alias UPG_BOOT   = /usr/sbin/reboot, /sbin/reboot
+Cmnd_Alias UPG_MAIL   = /opt/mailcow-dockerized/update.sh --force, /opt/mailcow-dockerized/update.sh --check
+
+upgrader-remote ALL=(root) NOPASSWD: UPG_APT, UPG_DOCKER, UPG_BOOT, UPG_MAIL
+```
+
+Passe an, was du auf dem Host nicht brauchst:
+
+| Host hat … | behalten | weglassen |
+|---|---|---|
+| nur apt | `UPG_APT`, `UPG_BOOT` | `UPG_DOCKER`, `UPG_MAIL` |
+| apt und Docker Compose | `UPG_APT`, `UPG_DOCKER`, `UPG_BOOT` | `UPG_MAIL` |
+| Mailcow | alle vier (Pfad in `UPG_MAIL` anpassen) | nichts |
+
+Hinweise zur Schreibweise: In `sudoers` müssen die Zeichen `=`, `:` und `,` in Befehlsargumenten mit `\` geschützt werden, daher `DEBIAN_FRONTEND\=noninteractive` und `DPkg\:\:Lock…`. Prüfe die Datei mit `sudo visudo -cf /etc/sudoers.d/upgrader-remote` und setze die Rechte auf `440` (`visudo` tut das selbst).
+
+Welchen Pfad `reboot` hat, zeigt `command -v reboot`. Auf aktuellen Systemen ist `/sbin` ein Link auf `/usr/sbin`, dann reicht ein Eintrag.
+
+## 4. Testen (auf dem Upgrader-Server)
+
+```
+ssh -i <schlüssel> upgrader-remote@HOST 'sudo -n -l'
+```
+
+zeigt die erlaubten Befehle. Dann im Web-UI beim Host „Prüfen“ drücken und danach „Linux-Updates starten“. Scheitert ein Befehl, steht im Lauf `sudo: a password is required` oder `command not allowed`. Dann passt eine Zeile in `sudoers` nicht zu dem Befehl, der im Lauf nach `=== $ …` steht. Kopiere ihn dort heraus und gleiche die Regel an.
+
+Was auch ohne sudo geht: die Prüfung auf Neustart und die Boot-ID (nur Lesen), `apt list --upgradable` (mit dem Stand der letzten Paketlistenaktualisierung). Ohne sudo scheitern Upgrades, Docker-Updates (außer der Benutzer ist in der Gruppe `docker`, was ebenfalls Root-Rechte bedeutet) und der Neustart.
+
+## 5. Weitere Härtung
+
+- Auf dem Host die SSH-Anmeldung per Passwort ausschalten (`PasswordAuthentication no`) und `PermitRootLogin no` setzen, wenn der Upgrader-Server nicht mehr als `root` verbindet.
+- Die Firewall des Hosts so einstellen, dass Port 22 nur von der Adresse des Upgrader-Servers (und deiner eigenen) erreichbar ist.
+- Auf dem Upgrader-Server den Schlüssel regelmäßig erneuern: unter „Verwaltung → SSH-Schlüssel“ neu erzeugen, neu verteilen, den alten Eintrag aus `authorized_keys` löschen.
+- Prüfe in `/var/log/auth.log` des Hosts, dass nur die erwarteten Befehle laufen.
+
+Stand: nicht auf einem echten Host getestet. Probiere die Regeln zuerst an einem Testhost aus, und ändere eine Regel immer mit `visudo`, nie in einem Editor ohne Syntaxprüfung.

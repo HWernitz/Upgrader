@@ -1,0 +1,77 @@
+# Restricted rights on the hosts
+
+Instead of signing in as `root`, server-upgrader gets its own user on each host that may run only the commands it needs with `sudo`. This guide shows how to set that up and where the limits are.
+
+*English translation of [eingeschraenkte-rechte.md](../eingeschraenkte-rechte.md). If the two differ, the German version is authoritative.*
+
+## What this gives you and what it does not
+
+- **What it gives you:** The key does not open a root shell. There is no login as `root`, every command runs through `sudo` and appears in the host's log (`/var/log/auth.log` or `journalctl`). With `from=` in the key, it works only from the address of the Upgrader server.
+- **What it does not give you:** Protection against someone who gets hold of the Upgrader server's private key. `apt-get` with arbitrary options and `docker` are root rights in practice (with `docker run -v /:/host …` you can read and write the whole file system). The restriction prevents mistakes and makes abuse harder, it does not make the key harmless. So protect the Upgrader server itself too (see [Security](security.md)).
+
+## 1. Create the user (on the host)
+
+```
+sudo adduser --disabled-password --gecos "" upgrader-remote
+sudo install -d -m 700 -o upgrader-remote -g upgrader-remote /home/upgrader-remote/.ssh
+```
+
+The name is up to you. Later enter it in the host form in the "User" field and tick "sudo".
+
+## 2. Add the key, only from the Upgrader address
+
+The public key is shown under "Administration → SSH key". Add it like this (one line; `203.0.113.10` is the public address of the Upgrader server, with Docker that of the Docker host):
+
+```
+from="203.0.113.10",no-agent-forwarding,no-port-forwarding,no-X11-forwarding ssh-ed25519 AAAA… upgrader
+```
+
+to the file `/home/upgrader-remote/.ssh/authorized_keys` (mode `600`, owner `upgrader-remote`).
+
+Important: do not set `no-pty` and do not set `command="…"`. server-upgrader connects with `ssh -tt` (pseudo-terminal) and runs many different commands; either option would make every run fail.
+
+## 3. sudo rules
+
+Create the file `/etc/sudoers.d/upgrader-remote` with `sudo visudo -f /etc/sudoers.d/upgrader-remote`. The program always calls the commands as `sudo -n …` (`-n` means: never ask for a password):
+
+```
+# server-upgrader: only these commands, without a password
+Cmnd_Alias UPG_APT    = /usr/bin/env DEBIAN_FRONTEND\=noninteractive NEEDRESTART_MODE\=a APT_LISTCHANGES_FRONTEND\=none apt-get *, \
+                        /usr/bin/apt-get -qq -o DPkg\:\:Lock\:\:Timeout\=60 update
+Cmnd_Alias UPG_DOCKER = /usr/bin/docker *
+Cmnd_Alias UPG_BOOT   = /usr/sbin/reboot, /sbin/reboot
+Cmnd_Alias UPG_MAIL   = /opt/mailcow-dockerized/update.sh --force, /opt/mailcow-dockerized/update.sh --check
+
+upgrader-remote ALL=(root) NOPASSWD: UPG_APT, UPG_DOCKER, UPG_BOOT, UPG_MAIL
+```
+
+Adjust it to what you do not need on the host:
+
+| Host has … | keep | leave out |
+|---|---|---|
+| only apt | `UPG_APT`, `UPG_BOOT` | `UPG_DOCKER`, `UPG_MAIL` |
+| apt and Docker Compose | `UPG_APT`, `UPG_DOCKER`, `UPG_BOOT` | `UPG_MAIL` |
+| Mailcow | all four (adjust the path in `UPG_MAIL`) | nothing |
+
+Notes on the syntax: in `sudoers` the characters `=`, `:` and `,` in command arguments must be protected with `\`, hence `DEBIAN_FRONTEND\=noninteractive` and `DPkg\:\:Lock…`. Check the file with `sudo visudo -cf /etc/sudoers.d/upgrader-remote` and set the mode to `440` (`visudo` does that itself).
+
+`command -v reboot` shows the path of `reboot`. On current systems `/sbin` is a link to `/usr/sbin`, then one entry is enough.
+
+## 4. Test (on the Upgrader server)
+
+```
+ssh -i <key> upgrader-remote@HOST 'sudo -n -l'
+```
+
+shows the allowed commands. Then press "Check" for the host in the web UI and afterwards "Start Linux updates". If a command fails, the run shows `sudo: a password is required` or `command not allowed`. Then a line in `sudoers` does not match the command that appears after `=== $ …` in the run. Copy it from there and adjust the rule.
+
+What works even without sudo: the check for a reboot and the boot ID (read only), `apt list --upgradable` (with the state of the last package list update). Without sudo, upgrades, Docker updates (unless the user is in the `docker` group, which also means root rights) and the reboot fail.
+
+## 5. Further hardening
+
+- On the host, turn off SSH sign-in with a password (`PasswordAuthentication no`) and set `PermitRootLogin no` once the Upgrader server no longer connects as `root`.
+- Set up the host's firewall so that port 22 can be reached only from the address of the Upgrader server (and your own).
+- Renew the key on the Upgrader server regularly: generate a new one under "Administration → SSH key", distribute it, delete the old entry from `authorized_keys`.
+- Check in the host's `/var/log/auth.log` that only the expected commands run.
+
+Status: not tested on a real host. Try the rules on a test host first, and always change a rule with `visudo`, never in an editor without a syntax check.

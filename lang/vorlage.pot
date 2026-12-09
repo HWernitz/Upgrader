@@ -1,0 +1,4274 @@
+# Vorlage für eine neue Sprache (PO-Format)
+#
+# So fügst du eine Sprache hinzu: Kopiere diese Datei nach <Code>.po (z. B. it.po oder pt-br.po) in den Ordner
+# "lang" neben der Datenbank (Einstellung lang_dir), trage unten "Language" und "Language-Name" ein und
+# übersetze die msgstr-Zeilen. msgid ist der deutsche Originaltext (nicht ändern). Werte wie {0} und {1} und
+# HTML-Auszeichnungen müssen in der Übersetzung wieder vorkommen. Nicht übersetzte Einträge zeigen den deutschen
+# Text. Nach einem Neustart steht die Sprache in der Auswahl.
+# "Decimal-Separator" ist das Dezimalzeichen der Sprache ("." oder ",").
+msgid ""
+msgstr ""
+"Language: \n"
+"Language-Name: \n"
+"Decimal-Separator: .\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Mein Konto – Server Upgrader"
+msgstr ""
+
+msgid "Mein Konto"
+msgstr ""
+
+msgid "Angemeldet als <strong>{0}</strong> · {1}"
+msgstr ""
+
+msgid "Passwort ändern"
+msgstr ""
+
+msgid "Aktuelles Passwort"
+msgstr ""
+
+msgid "Neues Passwort"
+msgstr ""
+
+msgid "Mindestens 10 Zeichen"
+msgstr ""
+
+msgid "Wiederholen"
+msgstr ""
+
+msgid "Danach wirst du abgemeldet und meldest dich mit dem neuen Passwort wieder an."
+msgstr ""
+
+msgid "Sprache"
+msgstr ""
+
+msgid "Sprache der Oberfläche und der E-Mails an dich"
+msgstr ""
+
+msgid "Sprache speichern"
+msgstr ""
+
+msgid "E-Mail-Adresse"
+msgstr ""
+
+msgid "Adresse"
+msgstr ""
+
+msgid "Du hast die Adresse über den Link in der Bestätigungsmail bestätigt."
+msgstr ""
+
+msgid "✓ verifiziert"
+msgstr ""
+
+msgid "nicht bestätigt"
+msgstr ""
+
+msgid "Leer lassen, um keine zu hinterlegen. Die Adresse dient als zweiter Anmeldename, für „Passwort vergessen“ und für E-Mails von Server Upgrader. Ist der Mailserver geprüft, geht nach dem Speichern eine Mail mit einem Link an die Adresse; erst wenn du ihn öffnest, ist sie bestätigt."
+msgstr ""
+
+msgid "Zur Sicherheit, wenn du die Adresse änderst."
+msgstr ""
+
+msgid "Adresse speichern"
+msgstr ""
+
+msgid "Die Adresse ist noch nicht bestätigt: Meldungen und Zusammenfassungen gehen erst nach der Bestätigung dorthin, und die Adresse gilt erst dann zur Anmeldung und für „Passwort vergessen“. Öffne dazu den Link in der Bestätigungsmail."
+msgstr ""
+
+msgid "Bestätigungsmail erneut senden"
+msgstr ""
+
+msgid "Sobald ein Administrator den Mailserver geprüft hat, bekommst du eine Mail mit einem Link, um die Adresse zu bestätigen."
+msgstr ""
+
+msgid "E-Mails"
+msgstr ""
+
+msgid "Für dein Konto ist keine E-Mail-Adresse hinterlegt. Trage oben eine ein, danach kannst du hier einstellen, welche E-Mails du bekommst."
+msgstr ""
+
+msgid "Adresse: <span class=\"mono\">{0}</span>"
+msgstr ""
+
+msgid "Meldungen: Fehler, nötiger Neustart"
+msgstr ""
+
+msgid ", Ausfälle"
+msgstr ""
+
+msgid ", Datensicherung"
+msgstr ""
+
+msgid "Zusammenfassung (Zeitplan stellt ein Administrator ein)"
+msgstr ""
+
+msgid "Speichern"
+msgstr ""
+
+msgid "Gesendet wird nur, wenn ein Administrator unter „Einstellungen → E-Mail“ einen SMTP-Server eingetragen hat."
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung"
+msgstr ""
+
+msgid "<span class=\"pill success\">Eingeschaltet</span> Beim Anmelden wird zusätzlich ein Code aus deiner Authenticator-App verlangt."
+msgstr ""
+
+msgid "Noch {0} Wiederherstellungscodes übrig."
+msgstr ""
+
+msgid "Passwort"
+msgstr ""
+
+msgid "Neue Wiederherstellungscodes erzeugen"
+msgstr ""
+
+msgid "Die alten Codes werden damit ungültig."
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung wirklich ausschalten?"
+msgstr ""
+
+msgid "Ausschalten"
+msgstr ""
+
+msgid "Schützt dein Konto auch dann, wenn jemand dein Passwort kennt. Du brauchst eine Authenticator-App (z. B. Google Authenticator, Aegis, 2FAS oder 1Password)."
+msgstr ""
+
+msgid "Einrichten"
+msgstr ""
+
+msgid "API-Zugänge – Server Upgrader"
+msgstr ""
+
+msgid "API-Zugänge"
+msgstr ""
+
+msgid "Mit einem Zugang können Skripte und andere Programme über die REST-API (<span class=\"mono\">/api/v1</span>) den Stand der Hosts abfragen und, je nach Rolle, Läufe starten und auf Updates prüfen. Das Token steht nur einmal nach dem Anlegen auf dieser Seite, danach nicht mehr: gespeichert wird nur ein Hash. Ein Zugang kann weder Hosts noch Einstellungen, Benutzer oder Datensicherungen ändern und keinen Neustart auslösen."
+msgstr ""
+
+msgid "Das Modul „REST-API“ ist ausgeschaltet: Die API antwortet auf jede Anfrage mit „ausgeschaltet“. Die Zugänge bleiben gespeichert. Einschalten unter „Einstellungen → Module“."
+msgstr ""
+
+msgid "Zugang „{0}“ angelegt"
+msgstr ""
+
+msgid "Kopiere das Token jetzt und bewahre es sicher auf (zum Beispiel in einem Passwortmanager). Es wird nicht noch einmal angezeigt. Geht es verloren, widerrufst du den Zugang und legst einen neuen an."
+msgstr ""
+
+msgid "Neues Token"
+msgstr ""
+
+msgid "Beispiel: <span class=\"mono\">curl -H \"Authorization: Bearer {0}\" https://DEIN-SERVER/api/v1/hosts</span>"
+msgstr ""
+
+msgid "Neuer Zugang"
+msgstr ""
+
+msgid "z. B. Monitoring, Deploy-Skript"
+msgstr ""
+
+msgid "Name des Zugangs"
+msgstr ""
+
+msgid "Rolle"
+msgstr ""
+
+msgid "Nur lesen"
+msgstr ""
+
+msgid "Operator: wie der Operator im Web-UI (Läufe, Neustart, Prüfen, Sichern)"
+msgstr ""
+
+msgid "Gültigkeit"
+msgstr ""
+
+msgid "Anlegen"
+msgstr ""
+
+msgid "Noch keine Zugänge"
+msgstr ""
+
+msgid "Solange es keinen gibt, lehnt die API jede Anfrage ab."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Angelegt"
+msgstr ""
+
+msgid "Läuft ab"
+msgstr ""
+
+msgid "Zuletzt benutzt"
+msgstr ""
+
+msgid "Aktionen"
+msgstr ""
+
+msgid "abgelaufen"
+msgstr ""
+
+msgid "Zugang widerrufen? Programme, die dieses Token nutzen, bekommen danach keine Antwort mehr."
+msgstr ""
+
+msgid "Widerrufen"
+msgstr ""
+
+msgid "Audit-Log – Server Upgrader"
+msgstr ""
+
+msgid "Audit-Log"
+msgstr ""
+
+msgid "Wer hat wann was getan: Anmeldungen und Abmeldungen, Änderungen an Hosts, Benutzern und Einstellungen, von Hand gestartete Läufe und gelöschte Datensicherungen. Läufe nach Zeitplan stehen unter „Läufe“. Einträge bleiben {0} Tage erhalten."
+msgstr ""
+
+msgid "Suchen: Benutzer, Host, Aktion …"
+msgstr ""
+
+msgid "Suchen"
+msgstr ""
+
+msgid "von"
+msgstr ""
+
+msgid "Von Datum"
+msgstr ""
+
+msgid "bis"
+msgstr ""
+
+msgid "Bis Datum"
+msgstr ""
+
+msgid "Zurücksetzen"
+msgstr ""
+
+msgid "Alle Treffer von Suche und Zeitraum als CSV-Datei für Excel"
+msgstr ""
+
+msgid "Als CSV laden"
+msgstr ""
+
+msgid "Keine Einträge"
+msgstr ""
+
+msgid "Sobald sich jemand anmeldet oder etwas ändert, erscheint es hier."
+msgstr ""
+
+msgid "Zu dieser Suche gibt es nichts."
+msgstr ""
+
+msgid "Zeit"
+msgstr ""
+
+msgid "Benutzer"
+msgstr ""
+
+msgid "Aktion"
+msgstr ""
+
+msgid "Was geschah"
+msgstr ""
+
+msgid "← Neuere"
+msgstr ""
+
+msgid "Seite {0} von {1} · {2} Einträge"
+msgstr ""
+
+msgid "Ältere →"
+msgstr ""
+
+msgid "Datensicherung – Server Upgrader"
+msgstr ""
+
+msgid "Datensicherung"
+msgstr ""
+
+msgid "Ein Archiv enthält die Datenbank (Hosts, Benutzer, Einstellungen, Läufe, Audit-Log), den SSH-Ordner des Servers und die Konfigurationsdatei."
+msgstr ""
+
+msgid "Fragt das {0}-Ziel ab und zeigt in der Liste, welche Archive lokal und welche am Ziel liegen"
+msgstr ""
+
+msgid "Ziel abfragen"
+msgstr ""
+
+msgid "Jetzt sichern"
+msgstr ""
+
+msgid "Das Modul „Datensicherung“ ist ausgeschaltet: Es wird nichts gesichert und nichts hochgeladen. Herunterladen und Wiederherstellen vorhandener Archive gehen weiter. Einschalten unter „Einstellungen → Module“."
+msgstr ""
+
+msgid "Das Modul „Datensicherung“ ist ausgeschaltet: Es wird nichts gesichert."
+msgstr ""
+
+msgid "Die Wiederherstellung ist vorbereitet. server-upgrader startet gleich neu, diese Seite lädt automatisch neu, danach musst du dich anmelden."
+msgstr ""
+
+msgid "Sicherung anlegen"
+msgstr ""
+
+msgid "Als Operator darfst du eine Sicherung anlegen. Ist der Upload eingeschaltet, wird sie danach hochgeladen. Zwischen zwei Sicherungen von Operatoren (hier und über die REST-API) müssen mindestens 5 Minuten liegen, und alte Archive werden dabei nicht gelöscht."
+msgstr ""
+
+msgid "Herunterladen, Hochladen, Wiederherstellen und Löschen von Archiven und die Einstellungen sind Administratoren vorbehalten."
+msgstr ""
+
+msgid "Einstellung"
+msgstr ""
+
+msgid "Die Datensicherung ist <strong>ausgeschaltet</strong>."
+msgstr ""
+
+msgid "Die automatische Sicherung ist <strong>aus</strong>."
+msgstr ""
+
+msgid "Es wird automatisch alle <strong>{0} Stunden</strong> gesichert. Es bleiben die neuesten <strong>{1}</strong> Archive"
+msgstr ""
+
+msgid ", dazu je eines der letzten <strong>{0}</strong> Wochen"
+msgstr ""
+
+msgid "und"
+msgstr ""
+
+msgid "dazu je eines der letzten <strong>{0}</strong> Monate"
+msgstr ""
+
+msgid "Abstand und Anzahl stehen unter <a href=\"/settings\">Einstellungen</a>."
+msgstr ""
+
+msgid "Neue Archive werden <strong>verschlüsselt</strong> (age, Endung <span class=\"mono\">.tar.gz.age</span>)."
+msgstr ""
+
+msgid "Neue Archive sind <strong>nicht verschlüsselt</strong> und enthalten den privaten SSH-Schlüssel im Klartext. Ein Passwort setzt du unter <a href=\"/settings\">Einstellungen</a>."
+msgstr ""
+
+msgid "Nach jeder Sicherung, auch mit „Jetzt sichern“, wird das Archiv per <strong>{0}</strong> hochgeladen"
+msgstr ""
+
+msgid ", <strong>aber die Einrichtung ist unvollständig</strong>"
+msgstr ""
+
+msgid "Der Upload auf einen anderen Server ist <strong>aus</strong>."
+msgstr ""
+
+msgid "Alte Archive am Ziel werden <strong>gelöscht</strong>: es bleiben die neuesten <strong>{0}</strong>"
+msgstr ""
+
+msgid ", dazu je eines der letzten <strong>{0}</strong> Monate"
+msgstr ""
+
+msgid "Alte Archive am Ziel werden nicht gelöscht."
+msgstr ""
+
+msgid "Zugang unter <a href=\"/settings#sicherung\">Einstellungen</a>."
+msgstr ""
+
+msgid "Ordner: <span class=\"mono\">{0}</span>"
+msgstr ""
+
+msgid "Noch keine Sicherung"
+msgstr ""
+
+msgid "Die erste automatische Sicherung kommt kurz nach dem Start, oder du sicherst jetzt von Hand."
+msgstr ""
+
+msgid "Größe"
+msgstr ""
+
+msgid "Datei"
+msgstr ""
+
+msgid "Behalten als"
+msgstr ""
+
+msgid "Ort"
+msgstr ""
+
+msgid "verschlüsselt"
+msgstr ""
+
+msgid "Am Ziel wird nichts gelöscht, das Archiv bleibt dort"
+msgstr ""
+
+msgid "bleibt"
+msgstr ""
+
+msgid "Täglich: gehört zu den neuesten Archiven"
+msgstr ""
+
+msgid "Wöchentlich: das neueste Archiv einer der letzten Wochen"
+msgstr ""
+
+msgid "Monatlich: das neueste Archiv eines der letzten Monate"
+msgstr ""
+
+msgid "Gehört zu keiner Gruppe der Aufbewahrung und wird beim nächsten Aufräumen gelöscht"
+msgstr ""
+
+msgid "liegt nur am Ziel"
+msgstr ""
+
+msgid "Herunterladen"
+msgstr ""
+
+msgid "Dieses Archiv jetzt per {0} hochladen?"
+msgstr ""
+
+msgid "Hochladen"
+msgstr ""
+
+msgid "Wiederherstellen"
+msgstr ""
+
+msgid "Jetzt wiederherstellen? Datenbank und SSH-Schlüssel werden durch den Stand der Datei ersetzt, server-upgrader startet neu und du musst dich neu anmelden. Der bisherige Stand bleibt als Sicherheitskopie im Archivordner."
+msgstr ""
+
+msgid "Dein Passwort (zur Bestätigung)"
+msgstr ""
+
+msgid "Passwort des Archivs"
+msgstr ""
+
+msgid "leer = Backup-Passwort aus den Einstellungen"
+msgstr ""
+
+msgid "Auch die Konfigurationsdatei ersetzen"
+msgstr ""
+
+msgid "Wiederherstellen und neu starten"
+msgstr ""
+
+msgid "<span class=\"role t\">T</span> täglich (gehört zu den neuesten Archiven), <span class=\"role w\">W</span> wöchentlich (das neueste einer der letzten Wochen), <span class=\"role m\">M</span> monatlich (das neueste eines der letzten Monate). Ein Archiv kann mehrere Kennzeichen haben. „–“ bedeutet: es gehört zu keiner Gruppe und wird beim nächsten Aufräumen gelöscht. Lokale Archive zählen nach den lokalen Zahlen, Archive nur am Ziel nach den Zahlen des Ziels."
+msgstr ""
+
+msgid "Pro Archiv in der Liste gibt es den Knopf „Wiederherstellen“. Für ein Archiv von einem anderen Server (oder nach einem Neuanfang) lädst du die Datei hier hoch:"
+msgstr ""
+
+msgid "Passwort des Archivs (nur bei .tar.gz.age)"
+msgstr ""
+
+msgid "Archivdatei"
+msgstr ""
+
+msgid "Hochladen, wiederherstellen und neu starten"
+msgstr ""
+
+msgid "Ablauf: Das Archiv wird geprüft (nur Datenbank, SSH-Ordner und Konfiguration, keine Links, Datenbank in Ordnung) und vorbereitet. Dann startet server-upgrader neu und tauscht die Dateien beim Start aus. Damit er wieder hochkommt, braucht er einen Neustart durch Docker (<span class=\"mono\">restart: unless-stopped</span>) oder systemd (<span class=\"mono\">Restart=on-failure</span>). Die Konfigurationsdatei bleibt ohne Haken unberührt. Das Archiv enthält den privaten SSH-Schlüssel und die Zwei-Faktor-Geheimnisse, spiele nur Archive ein, die du selbst erstellt hast (bekannte Schwachstelle in der mitgelieferten SQLite, siehe <span class=\"mono\">docs/sicherheit.md</span>)."
+msgstr ""
+
+msgid "Die bisherigen Daten bleiben als Ordner <span class=\"mono\">vor-wiederherstellung-…</span> im Archivordner erhalten (die letzten drei). Ein verschlüsseltes Archiv öffnest du notfalls auch ohne server-upgrader: <span class=\"mono\">age -d -o archiv.tar.gz upgrader-backup-….tar.gz.age</span>, danach <span class=\"mono\">tar xzf archiv.tar.gz</span>."
+msgstr ""
+
+msgid "Übersicht"
+msgstr ""
+
+msgid "Hosts"
+msgstr ""
+
+msgid "Läufe"
+msgstr ""
+
+msgid "Verlauf"
+msgstr ""
+
+msgid "Verwaltung"
+msgstr ""
+
+msgid "Gruppen"
+msgstr ""
+
+msgid "SSH-Schlüssel"
+msgstr ""
+
+msgid "Einstellungen"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Abmelden"
+msgstr ""
+
+msgid "Programmversion"
+msgstr ""
+
+msgid "Farben"
+msgstr ""
+
+msgid "Automatisch (Systemeinstellung)"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Hell"
+msgstr ""
+
+msgid "Dunkel"
+msgstr ""
+
+msgid "Ansicht der Hosts im Dashboard"
+msgstr ""
+
+msgid "Hosts im Dashboard als Karten"
+msgstr ""
+
+msgid "Karten"
+msgstr ""
+
+msgid "Hosts im Dashboard als Liste, eine Zeile je Host"
+msgstr ""
+
+msgid "Liste"
+msgstr ""
+
+msgid "Übersicht – Server Upgrader"
+msgstr ""
+
+msgid "Status aller Hosts, aktualisiert sich automatisch. Ein Klick auf eine Kachel zeigt nur die passenden Hosts, ein zweiter hebt das auf. Die Karten lassen sich per Ziehen anordnen, die Reihenfolge gilt nur für dich."
+msgstr ""
+
+msgid "Schließen"
+msgstr ""
+
+msgid "Auf dem Host wurden keine Compose-Projekte gefunden."
+msgstr ""
+
+msgid "Haken = wird aktualisiert. Ohne Haken wird das Projekt ausgeschlossen. Mit „Speichern\" wird die Auswahl übernommen."
+msgstr ""
+
+msgid "{0} <span class=\"pill info\">über Mailcow-Updater</span>"
+msgstr ""
+
+msgid "Passwort vergessen – Server Upgrader"
+msgstr ""
+
+msgid "Passwort vergessen"
+msgstr ""
+
+msgid "Wenn es zu dieser Angabe ein Konto mit bestätigter E-Mail-Adresse gibt, ist eine Mail mit einem Link unterwegs. Der Link gilt eine Stunde. Kommt nach einigen Minuten nichts an, sieh im Spam-Ordner nach oder versuche es später noch einmal."
+msgstr ""
+
+msgid "Gib deinen Benutzernamen oder deine E-Mail-Adresse ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst. Das geht nur mit einer bestätigten Adresse. Die Zwei-Faktor-Anmeldung bleibt bestehen."
+msgstr ""
+
+msgid "Benutzername oder E-Mail"
+msgstr ""
+
+msgid "Link senden"
+msgstr ""
+
+msgid "Zur Anmeldung"
+msgstr ""
+
+msgid "Gruppen – Server Upgrader"
+msgstr ""
+
+msgid "Gruppen gliedern die Hostliste und die Übersicht. Ein Host liegt in höchstens einer Gruppe. In der Hostliste und in der Übersicht lässt sich ein Host per Ziehen in eine andere Gruppe legen, in der Hostliste und im Host-Formular auch per Auswahlfeld. Die Reihenfolge der Gruppen legst du hier mit den Pfeilen fest, sie gilt überall."
+msgstr ""
+
+msgid "Zur Hostliste"
+msgstr ""
+
+msgid "Neue Gruppe"
+msgstr ""
+
+msgid "z. B. Hetzner, Heimnetz, Kunde A"
+msgstr ""
+
+msgid "Name der neuen Gruppe"
+msgstr ""
+
+msgid "Noch keine Gruppen"
+msgstr ""
+
+msgid "Solange es keine gibt, bleibt die Hostliste ungeteilt."
+msgstr ""
+
+msgid "Reihenfolge"
+msgstr ""
+
+msgid "Gruppe"
+msgstr ""
+
+msgid "Nach oben"
+msgstr ""
+
+msgid "Gruppe {0} nach oben"
+msgstr ""
+
+msgid "Nach unten"
+msgstr ""
+
+msgid "Gruppe {0} nach unten"
+msgstr ""
+
+msgid "Name der Gruppe"
+msgstr ""
+
+msgid "Umbenennen"
+msgstr ""
+
+msgid "Gruppe löschen? Die Hosts bleiben erhalten und stehen danach ohne Gruppe da."
+msgstr ""
+
+msgid "Löschen"
+msgstr ""
+
+msgid "Ohne Gruppe"
+msgstr ""
+
+msgid "Verlauf – Server Upgrader"
+msgstr ""
+
+msgid "Offene Updates"
+msgstr ""
+
+msgid ", Erreichbarkeit"
+msgstr ""
+
+msgid "und Dauer der Läufe. Die Aufzeichnung beginnt mit dem ersten Messwert, Werte bleiben ein Jahr erhalten."
+msgstr ""
+
+msgid "Host"
+msgstr ""
+
+msgid "Alle Hosts"
+msgstr ""
+
+msgid "Anzeigen"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen bei der Update-Prüfung (alle paar Stunden und mit dem Knopf „Prüfen“)."
+msgstr ""
+
+msgid "Erreichbarkeit"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen durch die Erreichbarkeitsprüfung (Einstellungen → Überwachung)."
+msgstr ""
+
+msgid "Ein Feld = ein Tag, die letzten {0} Tage. Grün erreichbar, rot mindestens ein Ausfall, grau ohne Messung."
+msgstr ""
+
+msgid "Dauer der Linux-Updates (Sekunden)"
+msgstr ""
+
+msgid "Im gewählten Zeitraum gab es kein beendetes Linux-Update."
+msgstr ""
+
+msgid "Erfolgsquote der Läufe (Prozent je Woche)"
+msgstr ""
+
+msgid "Im gewählten Zeitraum gab es keine beendeten Läufe."
+msgstr ""
+
+msgid "Anteil der erfolgreichen Läufe (Linux-Update"
+msgstr ""
+
+msgid ", Docker-Compose-Update"
+msgstr ""
+
+msgid ", Mailcow-Update"
+msgstr ""
+
+msgid ") je Woche."
+msgstr ""
+
+msgid "Antwortzeit der Erreichbarkeitsprüfung (Millisekunden)"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen bei der Erreichbarkeitsprüfung, höchstens alle 15 Minuten je Host."
+msgstr ""
+
+msgid "Dauer der SSH-Anmeldung bis zur Antwort, Tagesdurchschnitt. Ein langsamer Anstieg deutet auf Netz- oder Lastprobleme."
+msgstr ""
+
+msgid "Läufe je Host"
+msgstr ""
+
+msgid "Erfolgreich"
+msgstr ""
+
+msgid "Fehlgeschlagen"
+msgstr ""
+
+msgid "Nicht erreichbar"
+msgstr ""
+
+msgid "Quote"
+msgstr ""
+
+msgid "Warum Läufe scheitern"
+msgstr ""
+
+msgid "Im gewählten Zeitraum ist kein Lauf gescheitert."
+msgstr ""
+
+msgid "Die Ursache wird aus dem gespeicherten Log erkannt, „Sonstiger Fehler“ heißt: keine bekannte Ursache."
+msgstr ""
+
+msgid "Aktualisierte Pakete je Woche"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen bei jedem Linux-Update aus dem Log."
+msgstr ""
+
+msgid "Am häufigsten aktualisierte Linux-Pakete"
+msgstr ""
+
+msgid "Im gewählten Zeitraum hat kein Linux-Update Pakete aktualisiert (oder die Logs sind schon aufgeräumt)."
+msgstr ""
+
+msgid "Paket"
+msgstr ""
+
+msgid "Läufe mit Update"
+msgstr ""
+
+msgid "Zuletzt"
+msgstr ""
+
+msgid "Letzte Änderung"
+msgstr ""
+
+msgid "Geladene Docker-Images je Woche"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen bei jedem Docker-Compose-Update aus dem Log."
+msgstr ""
+
+msgid "Zeit bis zum Patch (Sicherheitsupdates)"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen bei der Update-Prüfung."
+msgstr ""
+
+msgid "Aktuell offen seit"
+msgstr ""
+
+msgid "Behoben im Zeitraum"
+msgstr ""
+
+msgid "Im Mittel bis zum Einspielen"
+msgstr ""
+
+msgid "Am längsten"
+msgstr ""
+
+msgid "Gemessen ab der ersten Prüfung, bei der Sicherheitsupdates anstanden, bis zur ersten Prüfung ohne. Die Genauigkeit entspricht dem Prüfabstand."
+msgstr ""
+
+msgid "Neustart-Rückstand"
+msgstr ""
+
+msgid "Noch keine Messwerte. Sie entstehen, sobald ein Host „Neustart erforderlich“ meldet."
+msgstr ""
+
+msgid "Neustart aktuell nötig seit"
+msgstr ""
+
+msgid "Neustarts im Zeitraum"
+msgstr ""
+
+msgid "Im Mittel bis zum Neustart"
+msgstr ""
+
+msgid "{0} – Server Upgrader"
+msgstr ""
+
+msgid "← Alle Hosts"
+msgstr ""
+
+msgid "Verbindung"
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid "SSH-Benutzer"
+msgstr ""
+
+msgid "Schlagwörter"
+msgstr ""
+
+msgid "z. B. Produktion, Kunde A, Mail"
+msgstr ""
+
+msgid "Mehrere mit Komma trennen (höchstens 12, je 30 Zeichen). Im Dashboard lässt sich danach filtern."
+msgstr ""
+
+msgid "Gliedert die Hostliste und die Übersicht. Gruppen legst du unter <a href=\"/groups\">Verwaltung → Gruppen</a> an."
+msgstr ""
+
+msgid "Schlüsseldatei"
+msgstr ""
+
+msgid "Leer lassen: der <a href=\"/ssh-key\">SSH-Schlüssel des Servers</a> wird benutzt (falls erzeugt), sonst ssh-Agent bzw. ~/.ssh/config"
+msgstr ""
+
+msgid "Befehle mit sudo ausführen"
+msgstr ""
+
+msgid "Host aktiv (pausiert: keine Updates"
+msgstr ""
+
+msgid ", keine Erreichbarkeitsprüfung"
+msgstr ""
+
+msgid "Neustart erforderlich"
+msgstr ""
+
+msgid "Setzt nur den Hinweis zurück, die Eingaben in diesem Formular werden nicht gespeichert"
+msgstr ""
+
+msgid "Neustart-Hinweis zurücksetzen"
+msgstr ""
+
+msgid "Für den Fall, dass du den Server direkt (am Gerät oder per Konsole) neu gestartet hast. Beim nächsten Linux-Update wird der Zustand ohnehin neu geprüft."
+msgstr ""
+
+msgid "Prüft die Verbindung und sucht Docker, Compose-Projekte und Mailcow auf dem Host"
+msgstr ""
+
+msgid "Host prüfen"
+msgstr ""
+
+msgid "Prüfung läuft …"
+msgstr ""
+
+msgid "Wartungsfenster und Reihenfolge"
+msgstr ""
+
+msgid "Gilt nur für automatische Läufe. „Jetzt ausführen“ von Hand startet immer."
+msgstr ""
+
+msgid "Fenster von"
+msgstr ""
+
+msgid "Beide leer = jederzeit. Liegt das Ende vor dem Beginn (22:00 bis 02:00), reicht das Fenster über Mitternacht. Uhr des Rechners, auf dem der Dienst läuft."
+msgstr ""
+
+msgid "Wochentage"
+msgstr ""
+
+msgid "Mo"
+msgstr ""
+
+msgid "Di"
+msgstr ""
+
+msgid "Mi"
+msgstr ""
+
+msgid "Do"
+msgstr ""
+
+msgid "Fr"
+msgstr ""
+
+msgid "Sa"
+msgstr ""
+
+msgid "So"
+msgstr ""
+
+msgid "Keiner angehakt = jeder Tag. Fällt ein Zeitplan nicht ins Fenster, startet der Lauf, sobald das Fenster beginnt (längstens 8 Tage Wartezeit)."
+msgstr ""
+
+msgid "Priorität"
+msgstr ""
+
+msgid "Wenn mehrere Läufe warten, kommt die kleinere Zahl zuerst (Standard 100). Zusammen mit „Gleichzeitige Läufe“ unter Einstellungen werden so die Hosts nacheinander aktualisiert, z. B. erst der Datenbankserver, dann die Anwendungen."
+msgstr ""
+
+msgid "Linux-Update"
+msgstr ""
+
+msgid "System-Pakete des Hosts aktualisieren."
+msgstr ""
+
+msgid "Linux-Update für diesen Host"
+msgstr ""
+
+msgid "Zeitplan"
+msgstr ""
+
+msgid "Nie automatisch"
+msgstr ""
+
+msgid "Täglich"
+msgstr ""
+
+msgid "Wöchentlich"
+msgstr ""
+
+msgid "Monatlich"
+msgstr ""
+
+msgid "Benutzerdefiniert (Cron)"
+msgstr ""
+
+msgid "Der Lauf startet nur, wenn Updates da sind (kurz vorher wird geprüft)."
+msgstr ""
+
+msgid "Wochentag"
+msgstr ""
+
+msgid "Montag"
+msgstr ""
+
+msgid "Dienstag"
+msgstr ""
+
+msgid "Mittwoch"
+msgstr ""
+
+msgid "Donnerstag"
+msgstr ""
+
+msgid "Freitag"
+msgstr ""
+
+msgid "Samstag"
+msgstr ""
+
+msgid "Sonntag"
+msgstr ""
+
+msgid "Tag im Monat (1 bis 28)"
+msgstr ""
+
+msgid "Uhrzeit"
+msgstr ""
+
+msgid "Uhr des Rechners, auf dem der Dienst läuft"
+msgstr ""
+
+msgid "Cron-Ausdruck"
+msgstr ""
+
+msgid "Minute Stunde Tag Monat Wochentag"
+msgstr ""
+
+msgid "full-upgrade statt upgrade"
+msgstr ""
+
+msgid "danach autoremove"
+msgstr ""
+
+msgid "bei geänderten Konfigdateien die neue Version übernehmen"
+msgstr ""
+
+msgid "Downgrades erlauben (<code>--allow-downgrades</code>, nur wenn nötig)"
+msgstr ""
+
+msgid "Docker-Compose-Update"
+msgstr ""
+
+msgid "Images aktualisieren und Container neu starten."
+msgstr ""
+
+msgid "Docker-Compose-Update für diesen Host"
+msgstr ""
+
+msgid "Projekte ausschließen"
+msgstr ""
+
+msgid "Projektnamen, durch Komma getrennt, oder per Auswahl: „Host prüfen“ (im Bereich Verbindung) lädt die Projekte des Hosts."
+msgstr ""
+
+msgid "Hier läuft server-upgrader"
+msgstr ""
+
+msgid "server-upgrader"
+msgstr ""
+
+msgid "Nur ausfüllen, wenn das Tool auf diesem Host selbst läuft: der Compose-Projektname von server-upgrader (meist der Ordnername). Dieses Projekt wird als letztes geladen und startet sich nach dem Lauf selbst neu, ohne Container-Prüfung. Leer lassen für alle anderen Hosts. Es kann nur einen eigenen Server geben, danach verschwindet das Feld bei allen anderen Hosts."
+msgstr ""
+
+msgid "danach ungenutzte Images entfernen"
+msgstr ""
+
+msgid "nach Compose- und Mailcow-Updates die Container prüfen"
+msgstr ""
+
+msgid "Mailcow-Update"
+msgstr ""
+
+msgid "Update über das eigene update.sh von Mailcow, getrennt von den übrigen Compose-Projekten."
+msgstr ""
+
+msgid "Mailcow-Update für diesen Host"
+msgstr ""
+
+msgid "Mailcow-Pfad"
+msgstr ""
+
+msgid "Pfad leeren und speichern, um Mailcow für diesen Host wieder auszublenden."
+msgstr ""
+
+msgid "Das Update läuft mit <span class=\"mono\">./update.sh --force</span>, also ohne Rückfragen. Laut Mailcow-Doku ist das „unattended, but unsupported\". Vor automatischen Updates sollte ein Backup laufen."
+msgstr ""
+
+msgid "Abbrechen"
+msgstr ""
+
+msgid "Docker gefunden"
+msgstr ""
+
+msgid "({0} Compose-Projekte)"
+msgstr ""
+
+msgid "Mailcow gefunden unter <span class=\"mono\">{0}</span>."
+msgstr ""
+
+msgid "Kein Mailcow gefunden."
+msgstr ""
+
+msgid "Die passenden Einstellungen sind eingeblendet."
+msgstr ""
+
+msgid "Auf diesem Host wurde kein Docker gefunden. Compose und Mailcow bleiben ausgeblendet."
+msgstr ""
+
+msgid "Anstehende Linux-Updates"
+msgstr ""
+
+msgid ", davon {0} Sicherheit"
+msgstr ""
+
+msgid "geprüft {0}"
+msgstr ""
+
+msgid "Sicherheit"
+msgstr ""
+
+msgid "… und {0} weitere (es werden höchstens 200 Pakete gespeichert)."
+msgstr ""
+
+msgid "Docker-Images mit neuer Version"
+msgstr ""
+
+msgid "Docker-Images"
+msgstr ""
+
+msgid "Der Anbieter hat für diese Tags einen anderen Stand als lokal. Beim nächsten Docker-Compose-Update werden sie geladen."
+msgstr ""
+
+msgid "Alle Images, die sich vergleichen ließen, sind aktuell."
+msgstr ""
+
+msgid "Nicht vergleichbar ({0}):"
+msgstr ""
+
+msgid "{0} Image(s) ließen sich nicht vergleichen. Die Liste erscheint nach der nächsten Prüfung."
+msgstr ""
+
+msgid "Mailcow: Images mit neuer Version"
+msgstr ""
+
+msgid "Diese Images lädt das Mailcow-Update (update.sh), nicht das Docker-Compose-Update."
+msgstr ""
+
+msgid "Noch kein beendeter Lauf, es gibt nichts zusammenzufassen."
+msgstr ""
+
+msgid "Vollständiges Log →"
+msgstr ""
+
+msgid "Keine Paketänderungen, alles war aktuell."
+msgstr ""
+
+msgid "Das Log ist nicht englisch, die Zusammenfassung kann es nicht lesen. Die Pakete stehen im vollständigen Log. Neue Läufe starten apt mit LC_ALL=C; erscheint der Hinweis trotzdem, gibt sudo auf dem Host diese Variable nicht weiter."
+msgstr ""
+
+msgid "Aktualisiert ({0})"
+msgstr ""
+
+msgid "Neu installiert ({0})"
+msgstr ""
+
+msgid "Entfernt ({0})"
+msgstr ""
+
+msgid "Übersprungen: zurückgehalten ({0})"
+msgstr ""
+
+msgid "Für das Update wären neue Pakete oder das Entfernen anderer Pakete nötig, oder das Paket steht auf „hold“. „full-upgrade“ im Host-Formular löst das, wenn es gewünscht ist."
+msgstr ""
+
+msgid "Übersprungen: stufenweise Verteilung ({0})"
+msgstr ""
+
+msgid "Die Distribution gibt diese Updates schrittweise frei („Phased Updates“). Sie werden bei einem späteren Lauf installiert."
+msgstr ""
+
+msgid "Keine Compose-Projekte gefunden."
+msgstr ""
+
+msgid "Projekte"
+msgstr ""
+
+msgid "Übersprungen"
+msgstr ""
+
+msgid "Neue Images geladen"
+msgstr ""
+
+msgid "Alte Images entfernt"
+msgstr ""
+
+msgid "({0} frei)"
+msgstr ""
+
+msgid "Geänderte Images (Rollback-Hilfe)"
+msgstr ""
+
+msgid "Wie man von Hand auf den alten Stand zurückgeht, steht im <a href=\"/runs/{0}\">vollständigen Log</a> unter „Rollback-Hilfe“. Automatisch geht nichts zurück."
+msgstr ""
+
+msgid "Fehler"
+msgstr ""
+
+msgid "Neue Images geladen ({0})"
+msgstr ""
+
+msgid "Keine neuen Images."
+msgstr ""
+
+msgid "{0} Images waren bereits aktuell."
+msgstr ""
+
+msgid "Container gestartet ({0})"
+msgstr ""
+
+msgid "Warnungen von Docker Compose"
+msgstr ""
+
+msgid "Letzte Zeilen"
+msgstr ""
+
+msgid "Hosts – Server Upgrader"
+msgstr ""
+
+msgid "Verbindung, Zeitpläne und Update-Arten verwalten."
+msgstr ""
+
+msgid "Gruppen verwalten"
+msgstr ""
+
+msgid "+ Neuer Host"
+msgstr ""
+
+msgid "Noch keine Hosts"
+msgstr ""
+
+msgid "Lege den ersten Host an."
+msgstr ""
+
+msgid "Alle einklappen"
+msgstr ""
+
+msgid "Alle ausklappen"
+msgstr ""
+
+msgid "Zeitpläne"
+msgstr ""
+
+msgid "Letzter Lauf"
+msgstr ""
+
+msgid "Gruppe ein- oder ausklappen"
+msgstr ""
+
+msgid "Leer."
+msgstr ""
+
+msgid "Hosts hierher ziehen."
+msgstr ""
+
+msgid "Gruppe von {0}"
+msgstr ""
+
+msgid "Pausiert"
+msgstr ""
+
+msgid "Neustart wurde durchgeführt"
+msgstr ""
+
+msgid "Erledigt"
+msgstr ""
+
+msgid "Nur manuell"
+msgstr ""
+
+msgid "Aus"
+msgstr ""
+
+msgid "Fenster"
+msgstr ""
+
+msgid "Linux-Update jetzt starten?"
+msgstr ""
+
+msgid "Linux-Update jetzt"
+msgstr ""
+
+msgid "Gesperrt: {0} läuft. Wieder möglich, sobald der Lauf fertig ist."
+msgstr ""
+
+msgid "Docker-Compose-Update jetzt starten?"
+msgstr ""
+
+msgid "Docker-Compose-Update jetzt"
+msgstr ""
+
+msgid "Mailcow-Update jetzt starten? Es läuft ohne Rückfragen."
+msgstr ""
+
+msgid "Mailcow-Update jetzt"
+msgstr ""
+
+msgid "Das ist der Server, auf dem server-upgrader selbst läuft. Das Tool startet mit neu und ist einige Minuten nicht erreichbar. Der Lauf wird nach dem Start bestätigt. Jetzt neu starten?"
+msgstr ""
+
+msgid "Server jetzt neu starten? Laufende Dienste sind kurz nicht erreichbar."
+msgstr ""
+
+msgid "Neustart"
+msgstr ""
+
+msgid "Gesperrt: {0} läuft. Der Neustart ist wieder möglich, sobald der Lauf fertig ist."
+msgstr ""
+
+msgid "Host pausieren? Es laufen dann keine Updates"
+msgstr ""
+
+msgid "und keine Erreichbarkeitsprüfung"
+msgstr ""
+
+msgid "Pausieren"
+msgstr ""
+
+msgid "Aktivieren"
+msgstr ""
+
+msgid "Bearbeiten"
+msgstr ""
+
+msgid "Host samt Läufen wirklich löschen?"
+msgstr ""
+
+msgid "Letzter Lauf erfolgreich"
+msgstr ""
+
+msgid "Mit Fehler"
+msgstr ""
+
+msgid "Läuft gerade"
+msgstr ""
+
+msgid "Linux-Updates"
+msgstr ""
+
+msgid "Docker-Updates"
+msgstr ""
+
+msgid "Neustart nötig"
+msgstr ""
+
+msgid "Alle <span>{0}</span>"
+msgstr ""
+
+msgid "Unter „Hosts“ (Menü oben) lässt sich der erste Host anlegen, um Updates zu planen."
+msgstr ""
+
+msgid "Kein Host für diesen Filter"
+msgstr ""
+
+msgid "Filter aufheben"
+msgstr ""
+
+msgid "Keine Hosts in dieser Gruppe. Eine Karte hierher ziehen, um einen Host zu verschieben."
+msgstr ""
+
+msgid "Zum Anordnen ziehen"
+msgstr ""
+
+msgid "In der Hostliste öffnen"
+msgstr ""
+
+msgid "Reihenfolge ändern"
+msgstr ""
+
+msgid "Nach vorn"
+msgstr ""
+
+msgid "◀ Vor"
+msgstr ""
+
+msgid "Nach hinten"
+msgstr ""
+
+msgid "Zurück ▶"
+msgstr ""
+
+msgid "Erreichbarkeit der letzten 14 Tage"
+msgstr ""
+
+msgid "Pakete anzeigen"
+msgstr ""
+
+msgid "Updates: {0} · Pakete anzeigen"
+msgstr ""
+
+msgid "Updates: {0}"
+msgstr ""
+
+msgid "Verlauf anzeigen"
+msgstr ""
+
+msgid "Images anzeigen"
+msgstr ""
+
+msgid "Images: {0} · anzeigen"
+msgstr ""
+
+msgid "Images: {0}"
+msgstr ""
+
+msgid "Mailcow: {0} · anzeigen"
+msgstr ""
+
+msgid "Mailcow: {0}"
+msgstr ""
+
+msgid "Letzter Lauf: {0} · {1}"
+msgstr ""
+
+msgid "Noch kein Lauf"
+msgstr ""
+
+msgid "Nur den Hinweis zurücksetzen? Der Server wird nicht neu gestartet. Das ist für den Fall, dass du ihn schon direkt am Server neu gestartet hast."
+msgstr ""
+
+msgid "Neustart wurde direkt am Server durchgeführt: Hinweis zurücksetzen"
+msgstr ""
+
+msgid "Linux-Updates jetzt installieren"
+msgstr ""
+
+msgid "Linux-Updates starten"
+msgstr ""
+
+msgid "Docker-Images neu laden und Container neu starten"
+msgstr ""
+
+msgid "Docker-Updates starten"
+msgstr ""
+
+msgid "Mailcow jetzt mit dem Mailcow-Updater aktualisieren? Die Mail-Container werden dabei neu gestartet."
+msgstr ""
+
+msgid "Mailcow mit update.sh aktualisieren"
+msgstr ""
+
+msgid "Mailcow-Updates starten"
+msgstr ""
+
+msgid "Jetzt auf neue Updates prüfen (Linux"
+msgstr ""
+
+msgid ", Docker-Images"
+msgstr ""
+
+msgid ", Mailcow"
+msgstr ""
+
+msgid "Prüfen"
+msgstr ""
+
+msgid "Host pausieren? Es laufen dann keine Updates und keine Erreichbarkeitsprüfung."
+msgstr ""
+
+msgid "Info – Server Upgrader"
+msgstr ""
+
+msgid "Welche Versionen im Einsatz sind. Das hilft bei Fehlermeldungen und zeigt, womit das laufende Programm gebaut wurde."
+msgstr ""
+
+msgid "Programm"
+msgstr ""
+
+msgid "Das steht beim Bauen fest und steckt im Programm. Auf dem Server liegt kein Rust, nur das fertige Programm, darum wird die Rust-Version beim Bauen festgehalten."
+msgstr ""
+
+msgid "Laufzeitumgebung"
+msgstr ""
+
+msgid "Das fragt das Programm auf dem Rechner ab, auf dem es gerade läuft. Im Docker-Betrieb ist das Betriebssystem das Debian des Containers. Das Linux des Servers fragt das Programm per SSH über den Host ab, bei dem „Hier läuft server-upgrader“ eingetragen ist (bei jeder Prüfung dieses Hosts). Der Kernel ist in jedem Fall der des Servers. Die Zeilen „Debian-Paket“ nennen die Paketversion von Debian (z. B. <span class=\"mono\">8.14.1-2+deb13u7</span>): Debian behebt Sicherheitslücken in der alten Programmversion, deshalb steht der Stand der Korrekturen hinter dem Strich und nicht in der Versionsnummer von curl. Die Hosts, die es per SSH verwaltet, sind hier nicht gemeint."
+msgstr ""
+
+msgid "Bibliotheken"
+msgstr ""
+
+msgid "Die Rust-Bibliotheken, die das Programm direkt einbindet, in den Versionen aus der <span class=\"mono\">Cargo.lock</span>, mit ihrer Lizenz (die Angabe der Bibliothek selbst, beim Bauen aus ihren Quellen gelesen). Insgesamt sind es mit allen Unterbibliotheken {0} Pakete. Das Programm selbst steht unter der Apache-2.0. Die Lizenztexte aller Pakete liegen im Docker-Image unter <span class=\"mono\">/usr/share/doc/server-upgrader/</span> (<span class=\"mono\">THIRD-PARTY-LICENSES.html</span>, dazu <span class=\"mono\">THIRD-PARTY-NOTICES.md</span>, <span class=\"mono\">LICENSE</span> und <span class=\"mono\">NOTICE</span>) und in jedem Release-Archiv."
+msgstr ""
+
+msgid "Bibliothek"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Lizenz"
+msgstr ""
+
+msgid "nicht ermittelt"
+msgstr ""
+
+msgid "Release Notes"
+msgstr ""
+
+msgid "Aus dem Änderungsprotokoll (<span class=\"mono\">docs/CHANGELOG.md</span>), das beim Bauen im Programm steckt: die Version, die gerade läuft, und, falls vorhanden, was seit der letzten Veröffentlichung dazugekommen ist. Das Protokoll ist für Entwickler ausführlich geschrieben."
+msgstr ""
+
+msgid "Anmeldung – Server Upgrader"
+msgstr ""
+
+msgid "Anmelden"
+msgstr ""
+
+msgid "Passwort vergessen?"
+msgstr ""
+
+msgid "Bestätigung – Server Upgrader"
+msgstr ""
+
+msgid "Bestätigung"
+msgstr ""
+
+msgid "Gib den 6-stelligen Code aus deiner Authenticator-App ein. Ohne Handy geht auch einer deiner Wiederherstellungscodes."
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Bestätigen"
+msgstr ""
+
+msgid "Wiederherstellungscodes – Server Upgrader"
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung ist eingeschaltet"
+msgstr ""
+
+msgid "Neue Wiederherstellungscodes"
+msgstr ""
+
+msgid "← Mein Konto"
+msgstr ""
+
+msgid "<strong>Speichere diese Codes jetzt an einem sicheren Ort</strong> (z. B. im Passwortmanager). Sie werden nur dieses eine Mal angezeigt. Jeder Code funktioniert einmal, falls du dein Handy verlierst."
+msgstr ""
+
+msgid "Fertig"
+msgstr ""
+
+msgid "Neues Passwort – Server Upgrader"
+msgstr ""
+
+msgid "Lege ein neues Passwort fest (mindestens 10 Zeichen). Danach werden alle Anmeldungen dieses Kontos beendet."
+msgstr ""
+
+msgid "Passwort speichern"
+msgstr ""
+
+msgid "Lauf #{0} – Server Upgrader"
+msgstr ""
+
+msgid "Lauf #{0}"
+msgstr ""
+
+msgid "← Alle Läufe"
+msgstr ""
+
+msgid "Art"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Ausgelöst"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Ende"
+msgstr ""
+
+msgid "läuft noch"
+msgstr ""
+
+msgid "Läufe – Server Upgrader"
+msgstr ""
+
+msgid "Alle Läufe, 50 pro Seite, die Liste aktualisiert sich automatisch."
+msgstr ""
+
+msgid "Alle Status"
+msgstr ""
+
+msgid "Läuft"
+msgstr ""
+
+msgid "Alle Arten"
+msgstr ""
+
+msgid "Alle Auslöser"
+msgstr ""
+
+msgid "Von Hand"
+msgstr ""
+
+msgid "Unbekannt (ältere Läufe)"
+msgstr ""
+
+msgid "Filtern"
+msgstr ""
+
+msgid "Keine Läufe"
+msgstr ""
+
+msgid "Zu diesem Filter gibt es nichts."
+msgstr ""
+
+msgid "Noch keine Läufe"
+msgstr ""
+
+msgid "Sobald ein Zeitplan greift oder du „jetzt\" startest, erscheint er hier."
+msgstr ""
+
+msgid "Lauf"
+msgstr ""
+
+msgid "Seite {0} von {1} · {2} Läufe"
+msgstr ""
+
+msgid "Einstellungen – Server Upgrader"
+msgstr ""
+
+msgid "Änderungen gelten sofort. Sie überschreiben die Werte der Konfigurationsdatei."
+msgstr ""
+
+msgid "Module"
+msgstr ""
+
+msgid "Überwachung und Läufe"
+msgstr ""
+
+msgid "Benachrichtigung und E-Mail"
+msgstr ""
+
+msgid "Funktionen ein- und ausschalten, ohne Neustart. Ein ausgeschaltetes Modul läuft nicht im Hintergrund, seine Knöpfe verschwinden, die zugehörigen Läufe sind gesperrt. Gespeicherte Einstellungen der Hosts bleiben erhalten. Die Konfigurationsdatei liefert den Standard, eine Änderung hier überschreibt ihn."
+msgstr ""
+
+msgid "geändert"
+msgstr ""
+
+msgid "Datei-Wert:"
+msgstr ""
+
+msgid "an"
+msgstr ""
+
+msgid "aus"
+msgstr ""
+
+msgid "Zwei-Faktor aus: Bereits eingerichtete Konten bleiben geschützt, nur die Einrichtung neuer Konten ist gesperrt. Die Einstellungen eines ausgeschalteten Moduls verschwinden von dieser Seite, die gespeicherten Werte bleiben erhalten und stehen nach dem Einschalten wieder da."
+msgstr ""
+
+msgid "Erreichbarkeitsprüfung"
+msgstr ""
+
+msgid "Abstand in Sekunden"
+msgstr ""
+
+msgid "0 schaltet die Prüfung aus, sonst mindestens 30. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Prüfung auf Updates"
+msgstr ""
+
+msgid "Abstand in Minuten"
+msgstr ""
+
+msgid "So oft wird auf bereitstehende Linux-Updates geprüft (nur lesend, es wird nichts installiert). 0 schaltet die regelmäßige Prüfung aus, sonst mindestens 10, höchstens 10080 (7 Tage). Nach einem apt-Lauf und mit dem Knopf „Prüfen“ wird zusätzlich sofort geprüft. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Automatische Läufe"
+msgstr ""
+
+msgid "Gleichzeitige Läufe"
+msgstr ""
+
+msgid "So viele automatische Läufe dürfen gleichzeitig laufen. 0 = unbegrenzt, 1 = die Hosts kommen nacheinander dran. Wartende Läufe starten in der Reihenfolge der Priorität (Hostformular, kleinere Zahl zuerst). Läufe von Hand („Jetzt ausführen“) zählen nicht mit und warten nie. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Aufbewahrung der Läufe"
+msgstr ""
+
+msgid "Läufe löschen nach (Tage)"
+msgstr ""
+
+msgid "0 = nie löschen. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Mindestens behalten je Host"
+msgstr ""
+
+msgid "Die neuesten Läufe bleiben immer. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Der letzte beendete Lauf je Host und Art bleibt immer erhalten, laufende Läufe werden nie gelöscht."
+msgstr ""
+
+msgid "Benachrichtigung"
+msgstr ""
+
+msgid "Bei Fehlern, nötigem Neustart und Ausfällen. Die Adressen werden aus Sicherheitsgründen nur gekürzt angezeigt. Leer lassen, um den Kanal zu behalten."
+msgstr ""
+
+msgid "ntfy-Adresse"
+msgstr ""
+
+msgid "Gesetzt: {0}"
+msgstr ""
+
+msgid "Nicht gesetzt"
+msgstr ""
+
+msgid "ntfy-Kanal entfernen"
+msgstr ""
+
+msgid "Webhook-Adresse"
+msgstr ""
+
+msgid "Webhook-Kanal entfernen"
+msgstr ""
+
+msgid "Sprache der Benachrichtigungen"
+msgstr ""
+
+msgid "Gilt für ntfy und Webhook. E-Mails kommen in der Sprache des jeweiligen Empfängers (Mein Konto)."
+msgstr ""
+
+msgid "E-Mail"
+msgstr ""
+
+msgid "Meldungen (Fehler, nötiger Neustart, Ausfälle) und eine Zusammenfassung per E-Mail. Wer sie bekommt, stellt jeder Benutzer unter „Mein Konto“ ein; der Benutzer braucht dafür eine E-Mail-Adresse (trägt jeder selbst unter „Mein Konto“ ein, ein Administrator unter Verwaltung → Benutzer). Aktuell: {0} Empfänger für Meldungen, {1} für die Zusammenfassung."
+msgstr ""
+
+msgid "Ohne SMTP-Server und Absender wird nichts gesendet."
+msgstr ""
+
+msgid "SMTP-Server"
+msgstr ""
+
+msgid "Nur Name oder IP-Adresse, ohne Port."
+msgstr ""
+
+msgid "587 (STARTTLS), 465 (SSL/TLS) oder 25 (ohne)."
+msgstr ""
+
+msgid "Verschlüsselung"
+msgstr ""
+
+msgid "STARTTLS (Port 587, empfohlen)"
+msgstr ""
+
+msgid "SSL/TLS (Port 465)"
+msgstr ""
+
+msgid "Keine (Port 25, nur in vertrauenswürdigen Netzen)"
+msgstr ""
+
+msgid "Leer lassen, wenn der Server keine Anmeldung verlangt."
+msgstr ""
+
+msgid "gesetzt"
+msgstr ""
+
+msgid "leer lassen = Passwort behalten"
+msgstr ""
+
+msgid "Liegt im Klartext in der Datenbank (wie das Backup-Passwort) und wird beim „Auf Datei-Werte zurücksetzen“ nicht gelöscht."
+msgstr ""
+
+msgid "SMTP-Passwort entfernen"
+msgstr ""
+
+msgid "Absender"
+msgstr ""
+
+msgid "Die Adresse, von der die E-Mails kommen. Der Server muss sie als Absender erlauben."
+msgstr ""
+
+msgid "Adresse dieses Web-UI"
+msgstr ""
+
+msgid "Die Adresse, unter der du diese Seite von außen aufrufst (Schema, Rechnername und Port, ohne Pfad). Sie steht in den Links der E-Mails (Adresse bestätigen, Passwort zurücksetzen, Mailserver prüfen). Sie wird nie aus einer Anfrage abgeleitet, damit ein gefälschter Host-Kopf keine fremden Links in die Mails bringt."
+msgstr ""
+
+msgid "Sie beginnt mit http://: Die Links in den Mails führen dann auf eine unverschlüsselte Seite, besser https:// verwenden."
+msgstr ""
+
+msgid "Zusammenfassung"
+msgstr ""
+
+msgid "An"
+msgstr ""
+
+msgid "An, mit Wochenbericht"
+msgstr ""
+
+msgid "Ortszeit des Servers. Der Versand startet ab dieser Zeit, innerhalb einer Stunde. War der Dienst länger aus, entfällt die Zusammenfassung dieses Tages."
+msgstr ""
+
+msgid "An diesen Tagen kommt die Zusammenfassung, höchstens einmal am Tag. Mit „Wochenbericht“ enthält die Mail des ersten gewählten Wochentags zusätzlich die Auswertung der letzten 7 Tage (Läufe, Fehlerursachen, aktualisierte Pakete, Erreichbarkeit, Sicherheitsupdates, Neustarts)."
+msgstr ""
+
+msgid "Der Versand läuft über das Programm <span class=\"mono\">curl</span> (SMTP). Die Meldungen folgen dem Modul „Benachrichtigungen“. Mit „Testnachricht senden“ unten kannst du die Einstellung ausprobieren, sobald du gespeichert hast."
+msgstr ""
+
+msgid "Mailserver"
+msgstr ""
+
+msgid "✓ geprüft"
+msgstr ""
+
+msgid "nicht geprüft"
+msgstr ""
+
+msgid "Bestätigt am {0}. Meldungen und die Zusammenfassung gehen nur an bestätigte Adressen, Benutzer bestätigen ihre Adresse per Link, und die Anmeldeseite bietet „Passwort vergessen“ an."
+msgstr ""
+
+msgid "Noch {0} Benutzer mit unbestätigter Adresse."
+msgstr ""
+
+msgid "Ändern sich die SMTP-Angaben oder die Adresse des Web-UI, gilt die Prüfung nicht mehr."
+msgstr ""
+
+msgid "Solange der Mailserver nicht geprüft ist, gehen Meldungen an alle eingetragenen Adressen, und es gibt weder Bestätigungsmails noch „Passwort vergessen“. Speichere die SMTP-Angaben und die Adresse des Web-UI und sende dann die Prüfmail: Sie geht an die Adresse deines Kontos, ein Klick auf den Link darin schaltet die Prüfung der Adressen frei."
+msgstr ""
+
+msgid "Trage oben die Adresse dieses Web-UI ein, ohne sie lassen sich keine Links in Mails schreiben."
+msgstr ""
+
+msgid "Mailserver prüfen"
+msgstr ""
+
+msgid "Sendet eine Prüfmail mit Link an die Adresse deines Kontos. Es gelten die zuletzt gespeicherten SMTP-Angaben, ungespeicherte Änderungen vorher speichern. Nach dem Klick auf den Link gilt der Mailserver als geprüft, dann verschwindet dieser Knopf."
+msgstr ""
+
+msgid "Abstand in Stunden"
+msgstr ""
+
+msgid "0 = keine automatische Sicherung, sonst 1 bis 720. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Neueste Archive"
+msgstr ""
+
+msgid "Die neuesten Archive bleiben immer. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Dazu je Woche"
+msgstr ""
+
+msgid "Das neueste Archiv jeder der letzten Wochen. 0 = keine. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Dazu je Monat"
+msgstr ""
+
+msgid "Das neueste Archiv jedes der letzten Monate. 0 = keine. Datei-Wert: {0}"
+msgstr ""
+
+msgid "Gestaffelt aufbewahren: Mit 7, 4 und 6 bleiben die 7 neuesten Archive, dazu das jeweils neueste der letzten 4 Wochen und der letzten 6 Monate. Die laufende Woche und der laufende Monat zählen mit, Wochen und Monate ohne Archiv werden übersprungen. Alles andere wird nach jeder Sicherung gelöscht. Die Kennzeichen <span class=\"role t\">T</span> täglich, <span class=\"role w\">W</span> wöchentlich und <span class=\"role m\">M</span> monatlich stehen auch in der Liste der Archive unter <a href=\"/backups\">Verwaltung → Datensicherung</a> und zeigen dort, warum ein Archiv bleibt."
+msgstr ""
+
+msgid "Passwort für die Verschlüsselung"
+msgstr ""
+
+msgid "nicht gesetzt"
+msgstr ""
+
+msgid "mindestens 12 Zeichen"
+msgstr ""
+
+msgid "Passwort wiederholen"
+msgstr ""
+
+msgid "Mit Passwort werden neue Archive verschlüsselt (Dateiendung <span class=\"mono\">.tar.gz.age</span>, Format"
+msgstr ""
+
+msgid "). Ohne Passwort sind sie unverschlüsselt und enthalten den privaten SSH-Schlüssel im Klartext. <strong>Merke dir das Passwort an einem sicheren Ort:</strong> es steht auch in der Datenbank, aber ohne Datenbank (Server weg) brauchst du es, um ein Archiv zu öffnen. Bereits vorhandene Archive bleiben so, wie sie sind. Das Zurücksetzen auf Datei-Werte ändert das Passwort nicht."
+msgstr ""
+
+msgid "Verschlüsselung ausschalten (neue Archive ohne Passwort)"
+msgstr ""
+
+msgid "Upload auf einen anderen Server"
+msgstr ""
+
+msgid "Nach jeder Sicherung wird das Archiv auf einen anderen Server kopiert, damit es nicht nur auf diesem Server liegt. Hochgeladen werden nur <strong>verschlüsselte</strong> Archive (Passwort oben setzen). Es ist immer ein Ziel aktiv: ein SFTP-Server oder ein WebDAV-Ordner (zum Beispiel Nextcloud)."
+msgstr ""
+
+msgid "Zugang vollständig"
+msgstr ""
+
+msgid "noch unvollständig"
+msgstr ""
+
+msgid "Archive nach jeder Sicherung hochladen"
+msgstr ""
+
+msgid "Art des Ziels"
+msgstr ""
+
+msgid "SFTP (SSH-Server)"
+msgstr ""
+
+msgid "WebDAV (https, zum Beispiel Nextcloud)"
+msgstr ""
+
+msgid "Nur <strong>https</strong>: das Zertifikat des Servers wird immer geprüft, Weiterleitungen werden nicht verfolgt. Der Zielordner muss auf dem Server schon angelegt sein. Bei Nextcloud ist die Adresse <span class=\"mono\">https://cloud.example.org/remote.php/dav/files/BENUTZER/Ordner/</span>, als Passwort dient ein <strong>App-Passwort</strong> (Nextcloud: Einstellungen → Sicherheit), nicht das Kontopasswort. Das Passwort steht in der Datenbank und damit in den Archiven (verschlüsselt, wenn oben ein Passwort gesetzt ist)."
+msgstr ""
+
+msgid "Adresse des Zielordners"
+msgstr ""
+
+msgid "App-Passwort"
+msgstr ""
+
+msgid "WebDAV-Passwort entfernen"
+msgstr ""
+
+msgid "Den Fingerabdruck des Zielservers trägt der Knopf „Fingerabdruck vom Server holen“ ein (Server und Port vorher eintragen). Er schützt vor einem falschen Server, deshalb lädt das Programm ohne ihn nichts hoch."
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "Zielordner"
+msgstr ""
+
+msgid "Mit „/“ am Anfang absolut, sonst ab dem Heimordner des Benutzers. Fehlende Ordner werden angelegt."
+msgstr ""
+
+msgid "Fingerabdruck des Servers"
+msgstr ""
+
+msgid "SHA256:…"
+msgstr ""
+
+msgid "Fragt den Server (Server und Port oben) nach seinen Schlüsseln und trägt den Fingerabdruck ein"
+msgstr ""
+
+msgid "Fingerabdruck vom Server holen"
+msgstr ""
+
+msgid "Frage den Server …"
+msgstr ""
+
+msgid "leer = SSH-Schlüssel des Servers"
+msgstr ""
+
+msgid "Ohne Passwort meldet sich das Programm mit dem SSH-Schlüssel an, den es für die Hosts nutzt (Verwaltung → SSH-Schlüssel); trage dessen öffentlichen Teil beim Zielserver ein."
+msgstr ""
+
+msgid "Der Schlüssel ist vorhanden."
+msgstr ""
+
+msgid "Es gibt noch keinen Schlüssel."
+msgstr ""
+
+msgid "SFTP-Passwort entfernen"
+msgstr ""
+
+msgid "Alte Archive am Ziel löschen"
+msgstr ""
+
+msgid "Nach jedem erfolgreichen Upload löscht das Programm am Ziel alle Archive, die nach diesen drei Zahlen nicht mehr bleiben (gleiche Regel wie oben, 0 bei Wochen oder Monaten = keine). Gelöscht werden nur Dateien, die genau so heißen wie die Archive dieses Programms (<span class=\"mono\">upgrader-backup-JJJJMMTT-HHMMSS.tar.gz.age</span>), andere Dateien im Zielordner bleiben. Der Benutzer braucht am Ziel das Recht zum Löschen. Bei einem Fehler kommt eine Benachrichtigung. Die Zahlen gelten für beide Arten des Ziels. „{0}-Zugang testen“ zeigt, wie viele Archive im Zielordner liegen und wie viele beim nächsten Upload gelöscht würden."
+msgstr ""
+
+msgid "Die Archive und das Sichern von Hand stehen unter <a href=\"/backups\">Verwaltung → Datensicherung</a>."
+msgstr ""
+
+msgid "Testen"
+msgstr ""
+
+msgid "Testnachricht senden"
+msgstr ""
+
+msgid "Sendet über die zuletzt gespeicherten Kanäle, auch per E-Mail an die Empfänger der Meldungen."
+msgstr ""
+
+msgid "Zusammenfassung jetzt senden"
+msgstr ""
+
+msgid "An die Empfänger der Zusammenfassung, mit dem aktuellen Stand der Hosts."
+msgstr ""
+
+msgid "{0}-Zugang testen"
+msgstr ""
+
+msgid "Lädt die kleine Datei upgrader-test.txt in den Zielordner"
+msgstr ""
+
+msgid "und löscht sie wieder"
+msgstr ""
+
+msgid "(zuletzt gespeicherte Angaben)."
+msgstr ""
+
+msgid "Alle Änderungen verwerfen? Es gelten dann wieder die Werte der Konfigurationsdatei."
+msgstr ""
+
+msgid "Auf Datei-Werte zurücksetzen"
+msgstr ""
+
+msgid "Gilt für alle Reiter."
+msgstr ""
+
+msgid "Weiterhin in der Konfigurationsdatei"
+msgstr ""
+
+msgid "Adresse und Port (<span class=\"mono\">listen</span>), Datenbank, SSH-Ordner, <span class=\"mono\">secure_cookies</span>, <span class=\"mono\">trust_proxy</span> und die Module. Sie werden vor dem Start gebraucht oder betreffen die Absicherung, eine Änderung braucht einen Neustart des Dienstes."
+msgstr ""
+
+msgid "Der Server <span class=\"mono\">{0}:{1}</span> hat diese Schlüssel:"
+msgstr ""
+
+msgid "Eingetragen ist der erste (ED25519, wenn der Server ihn hat). Er gilt erst nach „Speichern“. Wer ganz sicher gehen will, vergleicht ihn mit dem Wert, den der Zielserver selbst zeigt: <span class=\"mono\">ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</span>."
+msgstr ""
+
+msgid "SSH-Schlüssel – Server Upgrader"
+msgstr ""
+
+msgid "Mit diesem Schlüssel meldet sich der Server auf deinen Hosts an, ohne Passwort."
+msgstr ""
+
+msgid "Öffentlicher Schlüssel"
+msgstr ""
+
+msgid "Kopieren"
+msgstr ""
+
+msgid "Prüfsumme: <span class=\"mono\">{0}</span>"
+msgstr ""
+
+msgid "Auf einem Host eintragen"
+msgstr ""
+
+msgid "Melde dich einmal am Host an (mit dem Benutzer, den du im Host eingetragen hast) und führe aus:"
+msgstr ""
+
+msgid "Befehl kopieren"
+msgstr ""
+
+msgid "Oder von einem Rechner mit Passwortzugang: <span class=\"mono\">ssh-copy-id -i schluessel.pub benutzer@host</span>. In der Hostkonfiguration lässt du das Feld „Schlüsseldatei“ leer, dann nutzt der Server diesen Schlüssel automatisch."
+msgstr ""
+
+msgid "Noch kein Schlüssel"
+msgstr ""
+
+msgid "Der Server erzeugt ein Schlüsselpaar (ed25519, ohne Passphrase). Der private Teil bleibt auf dem Server, nur der öffentliche Teil wird angezeigt."
+msgstr ""
+
+msgid "Schlüssel erzeugen"
+msgstr ""
+
+msgid "Nur Administratoren können ihn erzeugen."
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung einrichten – Server Upgrader"
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung einrichten"
+msgstr ""
+
+msgid "1. Code in die App übernehmen"
+msgstr ""
+
+msgid "Scanne den QR-Code mit deiner Authenticator-App. Alternativ gibst du den Schlüssel von Hand ein (Typ „zeitbasiert“)."
+msgstr ""
+
+msgid "Schlüssel: <span class=\"mono\">{0}</span>"
+msgstr ""
+
+msgid "Zum Kopieren (ohne Leerzeichen):"
+msgstr ""
+
+msgid "Uhr des Servers: <span class=\"mono\">{0}</span>. Die Codes passen nur, wenn die Uhr deines Geräts auf die Sekunde genau geht (automatische Zeit einschalten)."
+msgstr ""
+
+msgid "<a href=\"{0}\">In App öffnen</a> (nur auf dem Gerät mit der App)"
+msgstr ""
+
+msgid "2. Code bestätigen"
+msgstr ""
+
+msgid "6-stelliger Code aus der App"
+msgstr ""
+
+msgid "Bestätigen und einschalten"
+msgstr ""
+
+msgid "Benutzer {0} – Server Upgrader"
+msgstr ""
+
+msgid "Benutzer {0}"
+msgstr ""
+
+msgid "← Alle Benutzer"
+msgstr ""
+
+msgid "E-Mail-Adresse (optional)"
+msgstr ""
+
+msgid "Als zweiter Weg zur Anmeldung, für „Passwort vergessen“ und als Empfängeradresse für E-Mails (nur wenn der Benutzer sie unter „Mein Konto“ einschaltet). Leer lassen, um keine zu hinterlegen. Ist der Mailserver geprüft, bekommt der Benutzer nach dem Speichern eine Mail mit einem Link, über den er die Adresse bestätigt; bis dahin gilt sie weder zur Anmeldung noch für E-Mails."
+msgstr ""
+
+msgid "<span class=\"mail-ok\">✓ verifiziert</span> <span class=\"muted\">Der Benutzer hat die Adresse bestätigt.</span>"
+msgstr ""
+
+msgid "Der Benutzer hat den Link in der Bestätigungsmail noch nicht geöffnet."
+msgstr ""
+
+msgid "Die Bestätigung beginnt, sobald der Mailserver unter Einstellungen → E-Mail geprüft ist."
+msgstr ""
+
+msgid "Betrachter"
+msgstr ""
+
+msgid "Operator"
+msgstr ""
+
+msgid "Administrator"
+msgstr ""
+
+msgid "Das bist du. Wer sich selbst die Administrator-Rolle nimmt, verliert den Zugriff auf diese Seite."
+msgstr ""
+
+msgid "Leer lassen, um das Passwort zu behalten. Ein neues Passwort meldet den Benutzer überall ab."
+msgstr ""
+
+msgid "Adresse bestätigen"
+msgstr ""
+
+msgid "Der alte Link gilt dann nicht mehr."
+msgstr ""
+
+msgid "Der Benutzer hat die Zwei-Faktor-Anmeldung eingeschaltet. Wenn er sein Handy und die Wiederherstellungscodes verloren hat, kannst du sie hier zurücksetzen. Danach meldet er sich nur mit dem Passwort an und kann sie neu einrichten."
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung dieses Benutzers zurücksetzen?"
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung zurücksetzen"
+msgstr ""
+
+msgid "Benutzer – Server Upgrader"
+msgstr ""
+
+msgid "Wer sich anmelden darf und was er tun darf."
+msgstr ""
+
+msgid "Du"
+msgstr ""
+
+msgid "Die Adresse wurde über den Link in der Bestätigungsmail bestätigt."
+msgstr ""
+
+msgid "Die Adresse ist noch nicht bestätigt."
+msgstr ""
+
+msgid "Bestätigung senden"
+msgstr ""
+
+msgid "Benutzer wirklich löschen?"
+msgstr ""
+
+msgid "Neuen Benutzer anlegen"
+msgstr ""
+
+msgid "Benutzername"
+msgstr ""
+
+msgid "Buchstaben, Ziffern, Punkt, Minus, Unterstrich. Beim Anmelden zählt die Schreibweise nicht."
+msgstr ""
+
+msgid "E-Mail (optional)"
+msgstr ""
+
+msgid "Damit kann man sich auch anmelden."
+msgstr ""
+
+msgid "Benutzer anlegen"
+msgstr ""
+
+msgid "Rollen"
+msgstr ""
+
+msgid "Darf"
+msgstr ""
+
+msgid "Dashboard, Hosts und Läufe ansehen. Sonst nichts."
+msgstr ""
+
+msgid "Wie Betrachter, dazu Updates sofort starten und Neustart-Hinweise als erledigt markieren."
+msgstr ""
+
+msgid "Alles: zusätzlich Hosts anlegen, ändern und löschen sowie Benutzer verwalten."
+msgstr ""
+
+msgid "Dieser Zugang darf nur lesen. Dafür braucht er die Rolle „Operator“."
+msgstr ""
+
+msgid "Interner Fehler."
+msgstr ""
+
+msgid "Diesen Host gibt es nicht."
+msgstr ""
+
+msgid "Auf diesem Host läuft bereits ein Lauf."
+msgstr ""
+
+msgid "Die Nummer muss eine positive ganze Zahl sein."
+msgstr ""
+
+msgid "Diesen Endpunkt gibt es nicht."
+msgstr ""
+
+msgid "Diese Methode gibt es für den Endpunkt nicht."
+msgstr ""
+
+msgid "Die API ist ausgeschaltet (Einstellungen → Module)."
+msgstr ""
+
+msgid "Zu viele Anfragen mit ungültigem Token. Bitte in einigen Minuten erneut versuchen."
+msgstr ""
+
+msgid "Es fehlt der Header „Authorization: Bearer <Token>“."
+msgstr ""
+
+msgid "Das Token ist ungültig, widerrufen oder abgelaufen."
+msgstr ""
+
+msgid "host: erwartet wird die Nummer eines Hosts."
+msgstr ""
+
+msgid "status: erlaubt sind success, failed, running und unreachable."
+msgstr ""
+
+msgid "kind: erlaubt sind apt, compose, mailcow und reboot."
+msgstr ""
+
+msgid "limit: erlaubt sind Zahlen von 1 bis 100."
+msgstr ""
+
+msgid "offset: erwartet wird eine Zahl ab 0."
+msgstr ""
+
+msgid "Diesen Lauf gibt es nicht."
+msgstr ""
+
+msgid "Erwartet wird ein JSON-Body wie {\"kind\": \"apt\"}. Erlaubt sind apt, compose, mailcow und reboot."
+msgstr ""
+
+msgid "Der Host ist pausiert."
+msgstr ""
+
+msgid "Diese Art von Update ist für den Host nicht eingeschaltet."
+msgstr ""
+
+msgid "Neustart-Hinweis über die API zurückgesetzt"
+msgstr ""
+
+msgid "Für diesen Host ist keine Prüfung eingeschaltet."
+msgstr ""
+
+msgid "Für diesen Host läuft schon eine Prüfung."
+msgstr ""
+
+msgid "Das Modul „Datensicherung“ ist ausgeschaltet (Einstellungen → Module)."
+msgstr ""
+
+msgid "Es läuft schon eine Sicherung."
+msgstr ""
+
+msgid "per API"
+msgstr ""
+
+msgid "30 Tage"
+msgstr ""
+
+msgid "90 Tage"
+msgstr ""
+
+msgid "1 Jahr"
+msgstr ""
+
+msgid "Läuft nie ab"
+msgstr ""
+
+msgid "Der Name darf 1 bis 40 Zeichen lang sein: Buchstaben, Ziffern, Leerzeichen, Punkt, Minus und Unterstrich."
+msgstr ""
+
+msgid "{0}: {1} → {2}"
+msgstr ""
+
+msgid "von {0}"
+msgstr ""
+
+msgid "Suche „{0}“"
+msgstr ""
+
+msgid "ab {0}"
+msgstr ""
+
+msgid "bis {0}"
+msgstr ""
+
+msgid "alle Einträge"
+msgstr ""
+
+msgid "Angemeldet"
+msgstr ""
+
+msgid "Anmeldung fehlgeschlagen"
+msgstr ""
+
+msgid "Zwei-Faktor-Code falsch"
+msgstr ""
+
+msgid "Abgemeldet"
+msgstr ""
+
+msgid "Benutzer angelegt"
+msgstr ""
+
+msgid "Benutzer geändert"
+msgstr ""
+
+msgid "Benutzer gelöscht"
+msgstr ""
+
+msgid "Passwort geändert"
+msgstr ""
+
+msgid "Zwei-Faktor eingeschaltet"
+msgstr ""
+
+msgid "Zwei-Faktor ausgeschaltet"
+msgstr ""
+
+msgid "Zwei-Faktor zurückgesetzt"
+msgstr ""
+
+msgid "Wiederherstellungscodes erneuert"
+msgstr ""
+
+msgid "Host angelegt"
+msgstr ""
+
+msgid "Host geändert"
+msgstr ""
+
+msgid "Host gelöscht"
+msgstr ""
+
+msgid "Host pausiert"
+msgstr ""
+
+msgid "Host aktiviert"
+msgstr ""
+
+msgid "Neustart-Hinweis zurückgesetzt"
+msgstr ""
+
+msgid "Lauf gestartet"
+msgstr ""
+
+msgid "Gruppe angelegt"
+msgstr ""
+
+msgid "Gruppe umbenannt"
+msgstr ""
+
+msgid "Gruppe gelöscht"
+msgstr ""
+
+msgid "Gruppe verschoben"
+msgstr ""
+
+msgid "Host in Gruppe verschoben"
+msgstr ""
+
+msgid "Einstellungen gespeichert"
+msgstr ""
+
+msgid "Einstellungen zurückgesetzt"
+msgstr ""
+
+msgid "E-Mail-Wünsche geändert"
+msgstr ""
+
+msgid "SSH-Schlüssel erzeugt"
+msgstr ""
+
+msgid "Sicherung angelegt"
+msgstr ""
+
+msgid "Sicherung fehlgeschlagen"
+msgstr ""
+
+msgid "Sicherung heruntergeladen"
+msgstr ""
+
+msgid "Sicherung hochgeladen"
+msgstr ""
+
+msgid "Upload fehlgeschlagen"
+msgstr ""
+
+msgid "Alte Archive gelöscht"
+msgstr ""
+
+msgid "Alte Archive am Ziel gelöscht"
+msgstr ""
+
+msgid "Aufräumen am Ziel fehlgeschlagen"
+msgstr ""
+
+msgid "SFTP-Test"
+msgstr ""
+
+msgid "WebDAV-Test"
+msgstr ""
+
+msgid "Wiederherstellung vorbereitet"
+msgstr ""
+
+msgid "Wiederhergestellt"
+msgstr ""
+
+msgid "Wiederherstellung fehlgeschlagen"
+msgstr ""
+
+msgid "Audit-Log exportiert"
+msgstr ""
+
+msgid "API-Zugang angelegt"
+msgstr ""
+
+msgid "API-Zugang widerrufen"
+msgstr ""
+
+msgid "Passwort-Link angefordert"
+msgstr ""
+
+msgid "Passwort per E-Mail zurückgesetzt"
+msgstr ""
+
+msgid "Mail zum Zurücksetzen fehlgeschlagen"
+msgstr ""
+
+msgid "E-Mail-Adresse geändert"
+msgstr ""
+
+msgid "Bestätigungsmail gesendet"
+msgstr ""
+
+msgid "Bestätigungsmail fehlgeschlagen"
+msgstr ""
+
+msgid "E-Mail-Adresse bestätigt"
+msgstr ""
+
+msgid "Hinweis an frühere Adresse gesendet"
+msgstr ""
+
+msgid "Hinweis an frühere Adresse fehlgeschlagen"
+msgstr ""
+
+msgid "Prüfmail gesendet"
+msgstr ""
+
+msgid "Prüfmail fehlgeschlagen"
+msgstr ""
+
+msgid "Mailserver geprüft"
+msgstr ""
+
+msgid "Benutzer {0} angelegt"
+msgstr ""
+
+msgid "Benutzer {0} geändert"
+msgstr ""
+
+msgid "Benutzer {0} gelöscht"
+msgstr ""
+
+msgid "Eigenes Passwort geändert"
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung eingeschaltet"
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung ausgeschaltet"
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung von {0} zurückgesetzt"
+msgstr ""
+
+msgid "Host {0} angelegt"
+msgstr ""
+
+msgid "Host {0} geändert"
+msgstr ""
+
+msgid "Host {0} gelöscht"
+msgstr ""
+
+msgid "Host {0} pausiert"
+msgstr ""
+
+msgid "Host {0} wieder aktiviert"
+msgstr ""
+
+msgid "Neustart-Hinweis von {0} zurückgesetzt"
+msgstr ""
+
+msgid "API-Zugang {0} angelegt"
+msgstr ""
+
+msgid "API-Zugang {0} widerrufen"
+msgstr ""
+
+msgid "Lauf auf {0} gestartet"
+msgstr ""
+
+msgid "{0} auf {1} gestartet"
+msgstr ""
+
+msgid "Gruppe {0} angelegt"
+msgstr ""
+
+msgid "Gruppe {0} umbenannt"
+msgstr ""
+
+msgid "Gruppe umbenannt: {0}"
+msgstr ""
+
+msgid "Gruppe {0} gelöscht"
+msgstr ""
+
+msgid "Gruppe {0} in der Reihenfolge nach {1} geschoben"
+msgstr ""
+
+msgid "Host {0} aus seiner Gruppe genommen"
+msgstr ""
+
+msgid "Host {0} in die Gruppe {1} verschoben"
+msgstr ""
+
+msgid "Einstellungen gespeichert (keine Änderung)"
+msgstr ""
+
+msgid "Einstellungen geändert"
+msgstr ""
+
+msgid "Einstellungen auf die Werte der Konfigurationsdatei zurückgesetzt"
+msgstr ""
+
+msgid "Sicherung {0} angelegt"
+msgstr ""
+
+msgid "Sicherung {0} heruntergeladen"
+msgstr ""
+
+msgid "Sicherung {0} hochgeladen"
+msgstr ""
+
+msgid "Sicherung {0} auf {1} hochgeladen"
+msgstr ""
+
+msgid "Upload von {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Lokal: {0}"
+msgstr ""
+
+msgid "Am Ziel {0}: {1}"
+msgstr ""
+
+msgid "Aufräumen am Ziel {0} fehlgeschlagen"
+msgstr ""
+
+msgid "SFTP-Test mit {0}: Verbindung in Ordnung"
+msgstr ""
+
+msgid "SFTP-Test mit {0} fehlgeschlagen"
+msgstr ""
+
+msgid "WebDAV-Test mit {0}: Verbindung in Ordnung"
+msgstr ""
+
+msgid "WebDAV-Test mit {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Wiederherstellung aus {0} vorbereitet"
+msgstr ""
+
+msgid "Wiederherstellung aus {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Audit-Log als CSV exportiert"
+msgstr ""
+
+msgid "Link zum Zurücksetzen des Passworts angefordert"
+msgstr ""
+
+msgid "Passwort von {0} per E-Mail-Link zurückgesetzt"
+msgstr ""
+
+msgid "Mail zum Zurücksetzen des Passworts an {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Eigene E-Mail-Adresse entfernt"
+msgstr ""
+
+msgid "Eigene E-Mail-Adresse geändert (unbestätigt, bis der Link aus der Bestätigungsmail geöffnet wird)"
+msgstr ""
+
+msgid "Bestätigungsmail an {0} gesendet"
+msgstr ""
+
+msgid "Bestätigungsmail an {0} fehlgeschlagen"
+msgstr ""
+
+msgid "E-Mail-Adresse von {0} bestätigt"
+msgstr ""
+
+msgid "Hinweis über die Adressänderung an die frühere Adresse von {0} gesendet"
+msgstr ""
+
+msgid "Hinweis über die Adressänderung an die frühere Adresse von {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Prüfmail für den Mailserver gesendet"
+msgstr ""
+
+msgid "Prüfmail für den Mailserver fehlgeschlagen"
+msgstr ""
+
+msgid "Mailserver als geprüft bestätigt"
+msgstr ""
+
+msgid "Ziel"
+msgstr ""
+
+msgid "Beschreibung"
+msgstr ""
+
+msgid "Dein Passwort wurde geändert. Bitte melde dich neu an."
+msgstr ""
+
+msgid "Zu viele Fehlversuche. Bitte in einigen Minuten erneut versuchen."
+msgstr ""
+
+msgid "Benutzername oder Passwort falsch."
+msgstr ""
+
+msgid "Die Anmeldung ist abgelaufen. Bitte noch einmal anmelden."
+msgstr ""
+
+msgid "Der Code ist falsch oder schon benutzt."
+msgstr ""
+
+msgid "Am Ziel {0} liegt kein Archiv des Dienstes."
+msgstr ""
+
+msgid "Am Ziel {0} liegt 1 Archiv."
+msgstr ""
+
+msgid "Am Ziel {0} liegen {1} Archive."
+msgstr ""
+
+msgid " Davon {0} nur dort (lokal schon aufgeräumt)."
+msgstr ""
+
+msgid " {0} lokale(s) Archiv(e) noch nicht am Ziel."
+msgstr ""
+
+msgid "Der Upload ist nicht vollständig eingerichtet (Einstellungen → Datensicherung)."
+msgstr ""
+
+msgid "Die Abfrage wurde abgebrochen: {0}"
+msgstr ""
+
+msgid "neueste {0} (T)"
+msgstr ""
+
+msgid "{0}, je eines der letzten {1} Wochen (W)"
+msgstr ""
+
+msgid "{0}, je eines der letzten {1} Monate (M)"
+msgstr ""
+
+msgid "{0}, je eines der letzten {1} Wochen (W) und {2} Monate (M)"
+msgstr ""
+
+msgid "{0} Archiv gelöscht (Regel: {1}): {2}"
+msgstr ""
+
+msgid "{0} Archive gelöscht (Regel: {1}): {2}"
+msgstr ""
+
+msgid "Das hochgeladene Archiv steht nicht in der Liste des Ziels, deshalb wurde dort nichts gelöscht."
+msgstr ""
+
+msgid "Dateiliste des Ziels: {0}"
+msgstr ""
+
+msgid "{0} konnte am Ziel nicht gelöscht werden: {1}"
+msgstr ""
+
+msgid "Der Upload ist nicht vollständig eingerichtet."
+msgstr ""
+
+msgid "abgebrochen: {0}"
+msgstr ""
+
+msgid "Die Uhrzeit konnte nicht gelesen werden: {0}"
+msgstr ""
+
+msgid "Der Ordner '{0}' konnte nicht angelegt werden: {1}"
+msgstr ""
+
+msgid "In dieser Sekunde wurde schon gesichert."
+msgstr ""
+
+msgid "Der Arbeitsordner konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Die Datenbank konnte nicht gesichert werden: {0}"
+msgstr ""
+
+msgid "Die Datenbankkopie wurde nicht angelegt."
+msgstr ""
+
+msgid "Der SSH-Ordner konnte nicht kopiert werden: {0}"
+msgstr ""
+
+msgid "Die Konfigurationsdatei konnte nicht kopiert werden: {0}"
+msgstr ""
+
+msgid "Der Arbeitsordner konnte nicht gelesen werden: {0}"
+msgstr ""
+
+msgid "Das Archiv konnte nicht abgelegt werden: {0}"
+msgstr ""
+
+msgid "tar konnte nicht gestartet werden: {0}"
+msgstr ""
+
+msgid "tar ist fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Die Sicherung wurde abgebrochen."
+msgstr ""
+
+msgid "tar hat keine Ausgabe geliefert."
+msgstr ""
+
+msgid "Die Archivdatei konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Die Verschlüsselung konnte nicht gestartet werden: {0}"
+msgstr ""
+
+msgid "tar konnte nicht abgewartet werden: {0}"
+msgstr ""
+
+msgid "Das Archiv konnte nicht verschlüsselt werden: {0}"
+msgstr ""
+
+msgid "Die Verschlüsselung konnte nicht abgeschlossen werden: {0}"
+msgstr ""
+
+msgid "Das Archiv konnte nicht geschrieben werden: {0}"
+msgstr ""
+
+msgid "Die Datensicherung ist nicht eingerichtet."
+msgstr ""
+
+msgid "Das Archiv konnte nicht geöffnet werden: {0}"
+msgstr ""
+
+msgid "Das ist kein gültiges verschlüsseltes Archiv: {0}"
+msgstr ""
+
+msgid "Das Archiv ist nicht mit einem Passwort verschlüsselt."
+msgstr ""
+
+msgid "Das Passwort passt nicht zum Archiv, oder das Archiv ist beschädigt ({0})."
+msgstr ""
+
+msgid "Die entschlüsselte Datei konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Das Archiv konnte nicht entschlüsselt werden, es ist wohl beschädigt: {0}"
+msgstr ""
+
+msgid "Das Archiv lässt sich nicht lesen (beschädigt oder kein .tar.gz)."
+msgstr ""
+
+msgid "Unzulässiger Pfad im Archiv: {0}"
+msgstr ""
+
+msgid "Das Archiv enthält etwas Unerwartetes ({0}). Es stammt nicht von server-upgrader."
+msgstr ""
+
+msgid "Das Archiv enthält Links oder Sonderdateien. Es stammt nicht von server-upgrader."
+msgstr ""
+
+msgid "Im Archiv fehlt die Datenbank (upgrader.db)."
+msgstr ""
+
+msgid "Die Datenbank im Archiv ist leer oder nicht lesbar."
+msgstr ""
+
+msgid "Die Datei upgrader.db im Archiv ist keine SQLite-Datenbank."
+msgstr ""
+
+msgid "Die Datenbank im Archiv lässt sich nicht öffnen: {0}"
+msgstr ""
+
+msgid "Die Datenbank im Archiv lässt sich nicht lesen: {0}"
+msgstr ""
+
+msgid "Die Datenbank im Archiv stammt nicht von server-upgrader (Tabellen fehlen)."
+msgstr ""
+
+msgid "Die Datenbank im Archiv lässt sich nicht prüfen: {0}"
+msgstr ""
+
+msgid "Die Datenbank im Archiv ist beschädigt: {0}"
+msgstr ""
+
+msgid "Das Archiv ist verschlüsselt. Bitte das Passwort angeben."
+msgstr ""
+
+msgid "Abgebrochen."
+msgstr ""
+
+msgid "Das Archiv konnte nicht ausgepackt werden: {0}"
+msgstr ""
+
+msgid "Die Wiederherstellung konnte nicht vorbereitet werden: {0}"
+msgstr ""
+
+msgid "Die vorbereitete Datenbank fehlt."
+msgstr ""
+
+msgid "Der Ordner für die Sicherheitskopie konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Die bisherige Datenbank konnte nicht gesichert werden: {0}"
+msgstr ""
+
+msgid "Der bisherige SSH-Ordner konnte nicht gesichert werden: {0}"
+msgstr ""
+
+msgid "Die bisherige Konfiguration konnte nicht gesichert werden: {0}"
+msgstr ""
+
+msgid "Die Datenbank konnte nicht ersetzt werden: {0}"
+msgstr ""
+
+msgid "Der SSH-Ordner konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Der SSH-Ordner konnte nicht geleert werden: {0}"
+msgstr ""
+
+msgid "Der SSH-Ordner konnte nicht ersetzt werden: {0}"
+msgstr ""
+
+msgid "Die Konfigurationsdatei konnte nicht ersetzt werden: {0}"
+msgstr ""
+
+msgid "Nur verschlüsselte Archive werden hochgeladen, denn sie enthalten den privaten SSH-Schlüssel. Setze unter Einstellungen → Datensicherung ein Passwort."
+msgstr ""
+
+msgid "Das Archiv wurde nicht gefunden."
+msgstr ""
+
+msgid "Der Upload wurde abgebrochen: {0}"
+msgstr ""
+
+msgid "Die letzte Sicherung eines Operators ist noch nicht lange her. Bitte in {0} Sekunden erneut versuchen."
+msgstr ""
+
+msgid "Gesichert: {0}"
+msgstr ""
+
+msgid " und auf {0} hochgeladen"
+msgstr ""
+
+msgid "; {0} alte(s) Archiv(e) am Ziel gelöscht"
+msgstr ""
+
+msgid "automatisch"
+msgstr ""
+
+msgid "Aufräumen am Ziel: {0}"
+msgstr ""
+
+msgid "Upload per {0}: {1}"
+msgstr ""
+
+msgid "Liniendiagramm"
+msgstr ""
+
+msgid "Verlauf der letzten Tage"
+msgstr ""
+
+msgid "Erreichbarkeit je Tag"
+msgstr ""
+
+msgid "Säulendiagramm"
+msgstr ""
+
+msgid "Anteil"
+msgstr ""
+
+msgid "ungültiger Wert '{0}'"
+msgstr ""
+
+msgid "ungültiger Schritt in '{0}'"
+msgstr ""
+
+msgid "Wert außerhalb von {0}-{1} in '{2}'"
+msgstr ""
+
+msgid "Der Name der Gruppe fehlt."
+msgstr ""
+
+msgid "Der Name ist zu lang (höchstens 40 Zeichen)."
+msgstr ""
+
+msgid "Der Name enthält ungültige Zeichen."
+msgstr ""
+
+msgid "Host nicht erreichbar"
+msgstr ""
+
+msgid "Dienst wurde währenddessen beendet"
+msgstr ""
+
+msgid "Container-Prüfung nach dem Update"
+msgstr ""
+
+msgid "apt wollte Pakete herabstufen"
+msgstr ""
+
+msgid "apt oder dpkg gesperrt"
+msgstr ""
+
+msgid "dpkg wurde unterbrochen"
+msgstr ""
+
+msgid "Kein Speicherplatz mehr"
+msgstr ""
+
+msgid "Abhängigkeiten oder gesperrte Pakete"
+msgstr ""
+
+msgid "Rechte (sudo oder SSH)"
+msgstr ""
+
+msgid "Sonstiger Fehler"
+msgstr ""
+
+msgid "unter 1 Std."
+msgstr ""
+
+msgid "{0} Std."
+msgstr ""
+
+msgid "{0} Tag"
+msgstr ""
+
+msgid "{0} Tage"
+msgstr ""
+
+msgid "{0} %"
+msgstr ""
+
+msgid "Sicherheitsupdates"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "{0} seit über {1} Tagen offen"
+msgstr ""
+
+msgid "{0} seit heute offen"
+msgstr ""
+
+msgid "{0} seit {1} Tagen offen"
+msgstr ""
+
+msgid " · Trend steigend"
+msgstr ""
+
+msgid " · Trend fallend"
+msgstr ""
+
+msgid "in /etc/os-release steht kein PRETTY_NAME"
+msgstr ""
+
+msgid "Befehl endete mit Status {0}"
+msgstr ""
+
+msgid "Verbindung oder Start gescheitert: {0}"
+msgstr ""
+
+msgid "fest auf einen Digest gesetzt, wird nicht verglichen"
+msgstr ""
+
+msgid "lokal gebaut oder ohne Registry-Digest"
+msgstr ""
+
+msgid "Registry hat nicht in 30 Sekunden geantwortet"
+msgstr ""
+
+msgid "Anfragegrenze der Registry erreicht (Docker Hub erlaubt anonym etwa 100 Abfragen je 6 Stunden), später erneut prüfen"
+msgstr ""
+
+msgid "Anmeldung bei der Registry nötig (privates Image)"
+msgstr ""
+
+msgid "buildx fehlt auf dem Host"
+msgstr ""
+
+msgid "Registry hat nicht geantwortet: {0}"
+msgstr ""
+
+msgid "Server Upgrader: E-Mail-Adresse bestätigen"
+msgstr ""
+
+msgid "Server Upgrader: Passwort zurücksetzen"
+msgstr ""
+
+msgid "Server Upgrader: Dein Passwort wurde geändert"
+msgstr ""
+
+msgid "Server Upgrader: Mailserver prüfen"
+msgstr ""
+
+msgid "Server Upgrader: Die E-Mail-Adresse deines Kontos wurde geändert"
+msgstr ""
+
+msgid "muss mit https:// oder http:// beginnen"
+msgstr ""
+
+msgid "der Port ist ungültig"
+msgstr ""
+
+msgid "erlaubt ist nur ein Rechnername (oder eine IPv4-Adresse), optional mit Port, ohne Pfad"
+msgstr ""
+
+msgid "Hallo {0},\n\nfür dein Konto bei Server Upgrader wurde diese E-Mail-Adresse eingetragen:\n{1}\n\nBestätige sie mit diesem Link (er gilt 24 Stunden und nur einmal):\n{2}\n\nErst danach bekommst du Meldungen und Zusammenfassungen an diese Adresse, und du kannst dein Passwort per E-Mail zurücksetzen.\n\nHast du damit nichts zu tun, ignoriere diese Mail. Es passiert dann nichts.\n"
+msgstr ""
+
+msgid "Hallo {0},\n\nfür dein Konto bei Server Upgrader wurde ein neues Passwort angefordert.\n\nMit diesem Link legst du es fest (er gilt eine Stunde und nur einmal):\n{1}\n\nAlle bestehenden Anmeldungen enden dann. Die Zwei-Faktor-Anmeldung bleibt unverändert: sie lässt sich nicht per E-Mail zurücksetzen.\n\nHast du das nicht angefordert, ignoriere diese Mail. Dein Passwort bleibt dann, wie es ist.\n"
+msgstr ""
+
+msgid "Hallo {0},\n\ndas Passwort deines Kontos bei Server Upgrader wurde soeben über den Link in einer E-Mail geändert (Anfrage von {1}). Alle Anmeldungen wurden beendet.\n\nWarst das nicht du, melde dich bei deinem Administrator: Jemand hat Zugriff auf dein Postfach.\n"
+msgstr ""
+
+msgid "von dir selbst"
+msgstr ""
+
+msgid "neu:     {0}"
+msgstr ""
+
+msgid "neu:     (keine, die Adresse wurde entfernt)"
+msgstr ""
+
+msgid "Hallo {0},\n\ndie E-Mail-Adresse deines Kontos bei Server Upgrader wurde {1} geändert:\n\nbisher:  {2}\n{3}\n\nMeldungen, Zusammenfassungen und Mails zum Zurücksetzen des Passworts kommen jetzt nicht mehr an diese Adresse.\n\nWarst das nicht du, ändere dein Passwort und melde dich bei deinem Administrator.\n"
+msgstr ""
+
+msgid "Hallo {0},\n\ndiese Nachricht zeigt, dass der Mailserver von Server Upgrader Mails zustellt.\n\nÖffne den Link und bestätige dort, dass sie angekommen ist (er gilt eine Stunde und nur einmal):\n{1}\n\nDanach gehen Meldungen und Zusammenfassungen nur noch an bestätigte Adressen, die Benutzer bekommen Mails zum Bestätigen ihrer Adresse, und die Anmeldeseite bietet „Passwort vergessen“ an. Ändern sich die SMTP-Angaben später, gilt die Prüfung nicht mehr und alles läuft wieder wie vorher, bis du erneut prüfst.\n\nHast du das nicht ausgelöst, ignoriere diese Mail.\n"
+msgstr ""
+
+msgid "\nDiese E-Mail kommt von Server Upgrader. Ein- und ausschalten kannst du sie unter „Mein Konto“.\n"
+msgstr ""
+
+msgid "Server Upgrader – Zusammenfassung vom {0}\n\n"
+msgstr ""
+
+msgid "Hosts: {0} aktiv, {1} erreichbar, {2} nicht erreichbar\n"
+msgstr ""
+
+msgid "Hosts: {0} aktiv\n"
+msgstr ""
+
+msgid "Linux-Updates: {0} ausstehend, davon {1} Sicherheitsupdates\n"
+msgstr ""
+
+msgid "Docker-Images mit neuer Version: {0}\n"
+msgstr ""
+
+msgid "Neustart nötig: {0} Hosts\n"
+msgstr ""
+
+msgid "Letzter Lauf fehlgeschlagen: {0} Hosts\n"
+msgstr ""
+
+msgid "nicht erreichbar seit {0}"
+msgstr ""
+
+msgid "nicht erreichbar"
+msgstr ""
+
+msgid "{0} Linux-Updates ({1} Sicherheit)"
+msgstr ""
+
+msgid "{0} Linux-Updates"
+msgstr ""
+
+msgid "{0} Docker-Updates"
+msgstr ""
+
+msgid "Mailcow-Update verfügbar"
+msgstr ""
+
+msgid "letzter Lauf fehlgeschlagen"
+msgstr ""
+
+msgid "letzter Lauf: nicht erreichbar"
+msgstr ""
+
+msgid "- {0}: {1}"
+msgstr ""
+
+msgid "Alles in Ordnung, nichts zu tun.\n"
+msgstr ""
+
+msgid "Handlungsbedarf:\n"
+msgstr ""
+
+msgid "\nBei den übrigen {0} Hosts ist alles in Ordnung.\n"
+msgstr ""
+
+msgid "Zusammenfassung: alles in Ordnung"
+msgstr ""
+
+msgid "Zusammenfassung: {0} von {1} Hosts brauchen Aufmerksamkeit"
+msgstr ""
+
+msgid "\nWochenbericht (letzte 7 Tage)\n"
+msgstr ""
+
+msgid "Läufe: keine in dieser Woche\n"
+msgstr ""
+
+msgid "Läufe: {0}, davon {1} erfolgreich ({2}), {3} fehlgeschlagen, {4} nicht erreichbar\n"
+msgstr ""
+
+msgid "{0} ({1})"
+msgstr ""
+
+msgid "weitere ({0})"
+msgstr ""
+
+msgid "Gescheitert wegen: {0}\n"
+msgstr ""
+
+msgid "Aktualisiert: {0} Pakete ({1} entfernt), {2} Docker-Images\n"
+msgstr ""
+
+msgid "{0} {1}"
+msgstr ""
+
+msgid " (erst seit 1 Tag erfasst)"
+msgstr ""
+
+msgid " (erst seit {0} Tagen erfasst)"
+msgstr ""
+
+msgid "Erreichbarkeit{0}: alle Hosts 100 %\n"
+msgstr ""
+
+msgid "Erreichbarkeit unter 100 %{0}: {1}\n"
+msgstr ""
+
+msgid "{0} eingespielt"
+msgstr ""
+
+msgid ", im Mittel nach {0}"
+msgstr ""
+
+msgid "{0} seit {1}"
+msgstr ""
+
+msgid "noch offen: {0}"
+msgstr ""
+
+msgid "Sicherheitsupdates: {0}\n"
+msgstr ""
+
+msgid "Neustart nötig: {0}\n"
+msgstr ""
+
+msgid "Es sind noch kein SMTP-Server und keine Absenderadresse eingetragen."
+msgstr ""
+
+msgid "Es gibt keinen Empfänger: Ein Benutzer braucht eine E-Mail-Adresse und den Haken „Zusammenfassung“ unter „Mein Konto“."
+msgstr ""
+
+msgid "Die Hosts konnten nicht gelesen werden: {0}"
+msgstr ""
+
+msgid "{0} (mit Wochenbericht)"
+msgstr ""
+
+msgid "[Server Upgrader] {0}"
+msgstr ""
+
+msgid "Der Versand wurde abgebrochen."
+msgstr ""
+
+msgid "Docker-Compose-Updates"
+msgstr ""
+
+msgid "Mailcow-Updates"
+msgstr ""
+
+msgid "Benachrichtigungen (ntfy, Webhook, E-Mail)"
+msgstr ""
+
+msgid "REST-API (/api/v1)"
+msgstr ""
+
+msgid "Datensicherung (automatisch, von Hand, Upload)"
+msgstr ""
+
+msgid "keine"
+msgstr ""
+
+msgid "Erreichbar{0}"
+msgstr ""
+
+msgid "Nicht erreichbar{0}"
+msgstr ""
+
+msgid "Noch nicht geprüft"
+msgstr ""
+
+msgid "{0}: {1} fehlgeschlagen"
+msgstr ""
+
+msgid "{0}: nicht erreichbar ({1})"
+msgstr ""
+
+msgid "{0}: Neustart erforderlich"
+msgstr ""
+
+msgid "Nach dem Linux-Update ist ein Neustart nötig (/var/run/reboot-required)."
+msgstr ""
+
+msgid "{0}: nicht erreichbar"
+msgstr ""
+
+msgid "Der Host {0} ({1}) antwortet nicht auf SSH."
+msgstr ""
+
+msgid "{0}: wieder erreichbar"
+msgstr ""
+
+msgid "Der Host {0} antwortet wieder auf SSH."
+msgstr ""
+
+msgid "Server Upgrader: Datensicherung fehlgeschlagen"
+msgstr ""
+
+msgid "Die Datensicherung ist fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Server Upgrader: Test"
+msgstr ""
+
+msgid "Wenn du das liest, funktioniert die Benachrichtigung."
+msgstr ""
+
+msgid "kein Kanal konfiguriert (ntfy_url, webhook_url oder E-Mail)"
+msgstr ""
+
+msgid "Noch nicht veröffentlicht, im Programm enthalten"
+msgstr ""
+
+msgid "Version {0}"
+msgstr ""
+
+msgid "Testdatei upgrader-test.txt wurde auf {0} hochgeladen."
+msgstr ""
+
+msgid "Unbekannt"
+msgstr ""
+
+msgid "Kommandozeile"
+msgstr ""
+
+msgid "von Hand · {0}"
+msgstr ""
+
+msgid "von Hand"
+msgstr ""
+
+msgid "API · {0}"
+msgstr ""
+
+msgid "API"
+msgstr ""
+
+msgid "Sonntags"
+msgstr ""
+
+msgid "Montags"
+msgstr ""
+
+msgid "Dienstags"
+msgstr ""
+
+msgid "Mittwochs"
+msgstr ""
+
+msgid "Donnerstags"
+msgstr ""
+
+msgid "Freitags"
+msgstr ""
+
+msgid "Samstags"
+msgstr ""
+
+msgid "Bitte eine Uhrzeit im Format HH:MM angeben."
+msgstr ""
+
+msgid "Bitte einen Wochentag wählen."
+msgstr ""
+
+msgid "Der Tag im Monat muss zwischen 1 und 28 liegen."
+msgstr ""
+
+msgid "Bitte einen Cron-Ausdruck eingeben."
+msgstr ""
+
+msgid "Unbekannte Häufigkeit."
+msgstr ""
+
+msgid "Täglich um {0}"
+msgstr ""
+
+msgid "{0} um {1}"
+msgstr ""
+
+msgid "Monatlich am {0}. um {1}"
+msgstr ""
+
+msgid "Eingestellt: {0}. Der Lauf startet erst im Wartungsfenster ({1})."
+msgstr ""
+
+msgid "Nächster Start: {0} {1}. um {2}"
+msgstr ""
+
+msgid "entfernt"
+msgstr ""
+
+msgid "{0}: {1}"
+msgstr ""
+
+msgid "Prüfabstand (Sekunden)"
+msgstr ""
+
+msgid "Update-Prüfung (Minuten)"
+msgstr ""
+
+msgid "Sicherung alle (Stunden)"
+msgstr ""
+
+msgid "Sicherungen lokal: neueste"
+msgstr ""
+
+msgid "Sicherungen lokal: Wochen"
+msgstr ""
+
+msgid "Sicherungen lokal: Monate"
+msgstr ""
+
+msgid "Passwort der Sicherungen"
+msgstr ""
+
+msgid "Läufe aufbewahren (Tage)"
+msgstr ""
+
+msgid "Läufe mindestens behalten"
+msgstr ""
+
+msgid "Modul {0}"
+msgstr ""
+
+msgid "SMTP-Port"
+msgstr ""
+
+msgid "SMTP-Verschlüsselung"
+msgstr ""
+
+msgid "SMTP-Benutzer"
+msgstr ""
+
+msgid "SMTP-Passwort"
+msgstr ""
+
+msgid "Absender der E-Mails"
+msgstr ""
+
+msgid "Adresse des Web-UI"
+msgstr ""
+
+msgid "Uhrzeit der Zusammenfassung"
+msgstr ""
+
+msgid "Tage der Zusammenfassung"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "WebDAV-Adresse"
+msgstr ""
+
+msgid "WebDAV-Benutzer"
+msgstr ""
+
+msgid "WebDAV-Passwort"
+msgstr ""
+
+msgid "SFTP-Server"
+msgstr ""
+
+msgid "SFTP-Port"
+msgstr ""
+
+msgid "SFTP-Benutzer"
+msgstr ""
+
+msgid "SFTP-Passwort"
+msgstr ""
+
+msgid "SFTP-Zielordner"
+msgstr ""
+
+msgid "SFTP-Fingerabdruck"
+msgstr ""
+
+msgid "Aufräumen am Ziel"
+msgstr ""
+
+msgid "Archive am Ziel: neueste"
+msgstr ""
+
+msgid "Archive am Ziel: Wochen"
+msgstr ""
+
+msgid "Archive am Ziel: Monate"
+msgstr ""
+
+msgid "Ungültiger Dateiname."
+msgstr ""
+
+msgid "Ungültiger SFTP-Server."
+msgstr ""
+
+msgid "Ungültiger SFTP-Benutzer."
+msgstr ""
+
+msgid "Ungültiger Zielordner."
+msgstr ""
+
+msgid "Der Fingerabdruck des Servers fehlt oder ist ungültig."
+msgstr ""
+
+msgid "Weder Passwort noch SSH-Schlüssel vorhanden."
+msgstr ""
+
+msgid "curl konnte nicht gestartet werden: {0}"
+msgstr ""
+
+msgid "Ungültiger Port."
+msgstr ""
+
+msgid "ssh-keyscan konnte nicht gestartet werden: {0}"
+msgstr ""
+
+msgid "Der Server {0} hat auf Port {1} keinen Schlüssel geliefert (erreichbar? richtiger Port?). {2}"
+msgstr ""
+
+msgid "ssh-keygen konnte nicht gestartet werden: {0}"
+msgstr ""
+
+msgid "Die Fingerabdrücke der Server-Schlüssel ließen sich nicht berechnen."
+msgstr ""
+
+msgid "Testdatei konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Testdatei konnte nicht geschrieben werden: {0}"
+msgstr ""
+
+msgid "Der Schlüsselordner ist nicht eingerichtet."
+msgstr ""
+
+msgid "Es gibt schon einen Schlüssel. Er wird nicht überschrieben."
+msgstr ""
+
+msgid "Ungültiger Schlüsselordner."
+msgstr ""
+
+msgid "ssh-keygen konnte nicht gestartet werden (ist OpenSSH installiert?): {0}"
+msgstr ""
+
+msgid "ssh-keygen ist fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Der Schlüssel wurde erzeugt, der öffentliche Teil ist aber nicht lesbar."
+msgstr ""
+
+msgid "apt bricht ab, weil Pakete herabgestuft würden{0}. Eine Paketquelle bietet eine ältere Version an. Auf dem Host mit „apt-cache policy <Paket>“ prüfen das Paket mit „apt-mark hold“ festhalten oder im Host-Formular „Downgrades erlauben“ einschalten."
+msgstr ""
+
+msgid "apt oder dpkg ist gesperrt. Auf dem Host läuft noch ein anderer apt-Prozess (z. B. unattended-upgrades)."
+msgstr ""
+
+msgid "dpkg wurde unterbrochen. Auf dem Host „sudo dpkg --configure -a“ ausführen."
+msgstr ""
+
+msgid "Auf dem Host ist kein Speicherplatz mehr frei."
+msgstr ""
+
+msgid "apt findet die Abhängigkeiten nicht (kaputte oder gesperrte Pakete). Paketquellen und „apt-mark showhold“ auf dem Host prüfen."
+msgstr ""
+
+msgid "Mailcow-Code wurde aktualisiert."
+msgstr ""
+
+msgid "unverändert"
+msgstr ""
+
+msgid "Gehört zu Mailcow, wird über den Mailcow-Updater aktualisiert."
+msgstr ""
+
+msgid "In den Host-Einstellungen ausgeschlossen."
+msgstr ""
+
+msgid "Keine Compose-Datei gefunden."
+msgstr ""
+
+msgid "Ein Schlagwort darf höchstens {0} Zeichen lang sein."
+msgstr ""
+
+msgid "Schlagwörter dürfen Buchstaben, Ziffern, Leerzeichen und - _ . / + : enthalten. Mehrere trennst du mit Komma."
+msgstr ""
+
+msgid "Höchstens {0} Schlagwörter je Host."
+msgstr ""
+
+msgid "Befehl endete mit Status {0}{1}"
+msgstr ""
+
+msgid "Mailcow konnte den neuesten Stand bei GitHub nicht abfragen"
+msgstr ""
+
+msgid "keine Linux-Updates"
+msgstr ""
+
+msgid "keine neuen Docker-Images"
+msgstr ""
+
+msgid "Mailcow ist aktuell"
+msgstr ""
+
+msgid "{0} Einträge, {1}"
+msgstr ""
+
+msgid "Das Modul „Datensicherung“ ist ausgeschaltet (Einstellungen → Module). Herunterladen und Wiederherstellen gehen weiter."
+msgstr ""
+
+msgid "nur lokal"
+msgstr ""
+
+msgid "nur am Ziel"
+msgstr ""
+
+msgid "lokal und am Ziel"
+msgstr ""
+
+msgid "Aufräumen am Ziel fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Gesichert: {0}. Das Archiv liegt nur lokal."
+msgstr ""
+
+msgid "Upload fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Abfrage des Ziels fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "{0} wurde auf {1} hochgeladen."
+msgstr ""
+
+msgid "mit Konfigurationsdatei"
+msgstr ""
+
+msgid "Das Archiv ist geprüft und vorbereitet. server-upgrader startet jetzt neu und spielt es dabei ein. Danach melde dich neu an."
+msgstr ""
+
+msgid "Dieses Archiv gibt es nicht."
+msgstr ""
+
+msgid "Passwort zur Bestätigung falsch"
+msgstr ""
+
+msgid "Dein Passwort stimmt nicht. Es wurde nichts verändert."
+msgstr ""
+
+msgid "Der Ordner für die Archive konnte nicht angelegt werden: {0}"
+msgstr ""
+
+msgid "Der Upload ist fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Die Datei konnte nicht gespeichert werden: {0}"
+msgstr ""
+
+msgid "Bitte eine Archivdatei auswählen."
+msgstr ""
+
+msgid "Ungültige WebDAV-Adresse (nur https://, ohne Benutzerangabe, Abfrage oder „..“)."
+msgstr ""
+
+msgid "Ungültiger WebDAV-Benutzer."
+msgstr ""
+
+msgid "Der Server leitet um ({0}). Die Adresse stimmt nicht ganz, Weiterleitungen werden nicht verfolgt. Trage die endgültige Adresse des Ordners ein."
+msgstr ""
+
+msgid "Anmeldung abgelehnt (401): Benutzer oder Passwort stimmen nicht. Bei Nextcloud ein App-Passwort verwenden."
+msgstr ""
+
+msgid "Zugriff verboten (403): der Benutzer darf im Zielordner nicht schreiben oder löschen."
+msgstr ""
+
+msgid "Nicht gefunden (404): Adresse und Zielordner prüfen, der Ordner muss auf dem Server schon angelegt sein."
+msgstr ""
+
+msgid "Der Server erlaubt die Anfrage nicht (405): ist die Adresse wirklich ein WebDAV-Ordner?"
+msgstr ""
+
+msgid "Ein Oberordner fehlt (409): der Zielordner muss auf dem Server schon angelegt sein."
+msgstr ""
+
+msgid "Die Datei ist auf dem Server gesperrt (423)."
+msgstr ""
+
+msgid "Am Ziel ist kein Speicherplatz mehr frei (507)."
+msgstr ""
+
+msgid "Der Server antwortet mit Status {0}."
+msgstr ""
+
+msgid ". Das Zertifikat des Servers wird immer geprüft, es muss von einer bekannten Stelle ausgestellt und für diesen Namen gültig sein."
+msgstr ""
+
+msgid "Der Server hat keinen Status geliefert."
+msgstr ""
+
+msgid "Testdatei upgrader-test.txt wurde auf {0} hochgeladen und wieder gelöscht."
+msgstr ""
+
+msgid "Testdatei upgrader-test.txt wurde auf {0} hochgeladen. Löschen am Ziel klappt nicht ({1}), dafür braucht der Benutzer das Recht zum Löschen (nötig zum Aufräumen alter Archive)."
+msgstr ""
+
+msgid "Eine Gruppe mit diesem Namen gibt es schon."
+msgstr ""
+
+msgid "oben"
+msgstr ""
+
+msgid "unten"
+msgstr ""
+
+msgid "7 Tage"
+msgstr ""
+
+msgid "Gezeigt sind die {0} Hosts mit den höchsten Werten, 1 weiterer ist ausgeblendet. Oben einen einzelnen Host wählen für Details."
+msgstr ""
+
+msgid "Gezeigt sind die {0} Hosts mit den höchsten Werten, {1} weitere sind ausgeblendet. Oben einen einzelnen Host wählen für Details."
+msgstr ""
+
+msgid "Updates gesamt"
+msgstr ""
+
+msgid "Davon Sicherheitsupdates"
+msgstr ""
+
+msgid "älter"
+msgstr ""
+
+msgid "neuester Lauf"
+msgstr ""
+
+msgid "{0} Läufe, im Mittel {1} s. Gelb: mehr als doppelt so lang wie üblich."
+msgstr ""
+
+msgid "vor {0} Wochen"
+msgstr ""
+
+msgid "diese Woche"
+msgstr ""
+
+msgid "{0} Pakete aktualisiert oder neu installiert, {1} entfernt (nur Läufe seit der Aufzeichnung)."
+msgstr ""
+
+msgid "{0} verschiedene Pakete in {1} Linux-Updates mit Aktualisierungen. Gezählt wird, in wie vielen Läufen ein Paket aktualisiert wurde (neu installierte nicht), aus den gespeicherten Logs. Läufe, die schon aufgeräumt wurden (Einstellung „Läufe aufbewahren“), fehlen."
+msgstr ""
+
+msgid "{0} Images geladen, {1} Projekte aktualisiert (nur Läufe seit der Aufzeichnung)."
+msgstr ""
+
+msgid "Projektname von server-upgrader: nur Kleinbuchstaben, Ziffern, - und _ (höchstens 64 Zeichen)"
+msgstr ""
+
+msgid "Der Name muss 1 bis 64 Zeichen lang sein."
+msgstr ""
+
+msgid "Ungültige Adresse (erlaubt: Buchstaben, Ziffern, Punkt, Doppelpunkt, Minus, Unterstrich)."
+msgstr ""
+
+msgid "Ungültiger Benutzername (erlaubt: Buchstaben, Ziffern, Punkt, Minus, Unterstrich)."
+msgstr ""
+
+msgid "Der Port muss zwischen 1 und 65535 liegen."
+msgstr ""
+
+msgid "Der Schlüsselpfad enthält ungültige Zeichen."
+msgstr ""
+
+msgid "Schlüsseldatei: ein absoluter Pfad (oder mit ~/ am Anfang), höchstens 200 Zeichen, ohne „..“."
+msgstr ""
+
+msgid "Ausgeschlossene Projekte: höchstens 200 Namen mit je höchstens 100 Zeichen, ohne Steuerzeichen."
+msgstr ""
+
+msgid "Ungültiger Mailcow-Pfad (absoluter Pfad, z. B. /opt/mailcow-dockerized)."
+msgstr ""
+
+msgid "Ungültiger Mailcow-Zeitplan: {0}"
+msgstr ""
+
+msgid "Ungültiger apt-Zeitplan: {0}"
+msgstr ""
+
+msgid "Ungültiger Compose-Zeitplan: {0}"
+msgstr ""
+
+msgid "Die Priorität muss eine Zahl zwischen 1 und 999 sein."
+msgstr ""
+
+msgid "Geprüft: {0}"
+msgstr ""
+
+msgid "Alle verglichenen aktuell"
+msgstr ""
+
+msgid "1 mit neuer Version"
+msgstr ""
+
+msgid "{0} mit neuer Version"
+msgstr ""
+
+msgid " ({0} nicht vergleichbar)"
+msgstr ""
+
+msgid "Alle aktuell"
+msgstr ""
+
+msgid "Prüfung fehlgeschlagen"
+msgstr ""
+
+msgid "1 neues Image"
+msgstr ""
+
+msgid "{0} neue Images"
+msgstr ""
+
+msgid "Update verfügbar ({0})"
+msgstr ""
+
+msgid "Aktuell"
+msgstr ""
+
+msgid "Update verfügbar"
+msgstr ""
+
+msgid "Alles aktuell"
+msgstr ""
+
+msgid "{0} verfügbar, davon {1} Sicherheit"
+msgstr ""
+
+msgid "{0} verfügbar"
+msgstr ""
+
+msgid "Ein Lauf"
+msgstr ""
+
+msgid "Pausiert, wird nicht überwacht"
+msgstr ""
+
+msgid "Noch nie"
+msgstr ""
+
+msgid "Dafür fehlt dir die Berechtigung."
+msgstr ""
+
+msgid "Ungültiges Formular-Token. Bitte die Seite neu laden."
+msgstr ""
+
+msgid "Gespeichert."
+msgstr ""
+
+msgid "Host gelöscht."
+msgstr ""
+
+msgid "Der Host ist pausiert. Aktiviere ihn zuerst, dann sind Updates und Neustart wieder möglich."
+msgstr ""
+
+msgid "Diese Update-Art ist für den Host abgeschaltet. Aktiviere sie zuerst in den Einstellungen."
+msgstr ""
+
+msgid "Neustart als erledigt markiert."
+msgstr ""
+
+msgid "Neuer Host"
+msgstr ""
+
+msgid "Der Host „{0}“ ist schon als eigener Server festgelegt, es kann nur einen geben."
+msgstr ""
+
+msgid "Es gibt schon einen Host mit diesem Namen."
+msgstr ""
+
+msgid "Host bearbeiten"
+msgstr ""
+
+msgid "Bitte zuerst Adresse und SSH-Benutzer ausfüllen."
+msgstr ""
+
+msgid "Die Projektliste konnte nicht gelesen werden:\n{0}"
+msgstr ""
+
+msgid "Der Host ist nicht erreichbar (SSH-Verbindung fehlgeschlagen)."
+msgstr ""
+
+msgid "Die Prüfung ist fehlgeschlagen."
+msgstr ""
+
+msgid "Die Prüfung wurde abgebrochen."
+msgstr ""
+
+msgid "Neustart-Hinweis von Hand zurückgesetzt"
+msgstr ""
+
+msgid "sudo"
+msgstr ""
+
+msgid "Zeitplan Linux-Update"
+msgstr ""
+
+msgid "apt full-upgrade"
+msgstr ""
+
+msgid "apt autoremove"
+msgstr ""
+
+msgid "apt: neue Konfigurationsdateien übernehmen"
+msgstr ""
+
+msgid "apt: Downgrades erlauben"
+msgstr ""
+
+msgid "Zeitplan Docker-Compose-Update"
+msgstr ""
+
+msgid "Compose: ausgenommen"
+msgstr ""
+
+msgid "Compose: prune"
+msgstr ""
+
+msgid "Compose: Gesundheitsprüfung"
+msgstr ""
+
+msgid "Zeitplan Mailcow-Update"
+msgstr ""
+
+msgid "Docker vorhanden"
+msgstr ""
+
+msgid "Wartungsfenster"
+msgstr ""
+
+msgid "Eigener Server (Compose-Projekt)"
+msgstr ""
+
+msgid "Betriebssystem"
+msgstr ""
+
+msgid "Kernel"
+msgstr ""
+
+msgid "Linux-System des Servers"
+msgstr ""
+
+msgid "Abgefragt"
+msgstr ""
+
+msgid "per SSH über den Host „{0}“, Stand {1}"
+msgstr ""
+
+msgid "noch nicht abgefragt: kommt mit der nächsten Prüfung des Hosts „{0}“ (Knopf „Prüfen“ im Dashboard)"
+msgstr ""
+
+msgid "nicht ermittelt: Lege den Server, auf dem server-upgrader läuft, als Host an und trage bei ihm das Feld „Hier läuft server-upgrader“ ein"
+msgstr ""
+
+msgid "Betriebssystem im Container"
+msgstr ""
+
+msgid "Kernel (der des Servers)"
+msgstr ""
+
+msgid "Version von server-upgrader"
+msgstr ""
+
+msgid "Lizenz von server-upgrader"
+msgstr ""
+
+msgid "Gebaut mit"
+msgstr ""
+
+msgid "Bauart"
+msgstr ""
+
+msgid "htmx (Weboberfläche)"
+msgstr ""
+
+msgid "Dienst gestartet"
+msgstr ""
+
+msgid "SQLite (Datenbank)"
+msgstr ""
+
+msgid "OpenSSH (ssh)"
+msgstr ""
+
+msgid "OpenSSH, Debian-Paket"
+msgstr ""
+
+msgid "curl, Debian-Paket"
+msgstr ""
+
+msgid "Der Schlüssel wurde erzeugt."
+msgstr ""
+
+msgid "Die Erzeugung wurde abgebrochen."
+msgstr ""
+
+msgid "{0}: bitte eine Adresse mit http:// oder https:// angeben, ohne Leerzeichen."
+msgstr ""
+
+msgid "Backup-Passwort: mindestens {0} und höchstens 200 Zeichen."
+msgstr ""
+
+msgid "Backup-Passwort: keine Steuerzeichen oder Zeilenumbrüche."
+msgstr ""
+
+msgid "Backup-Passwort: die beiden Eingaben sind nicht gleich."
+msgstr ""
+
+msgid "{0}: bitte eine ganze Zahl angeben."
+msgstr ""
+
+msgid "{0}: 0 oder ein Wert zwischen {1} und {2}."
+msgstr ""
+
+msgid "{0}: ein Wert zwischen {1} und {2}."
+msgstr ""
+
+msgid "Uhrzeit der Zusammenfassung: bitte als HH:MM angeben, zum Beispiel 07:30."
+msgstr ""
+
+msgid "Abstand der Sicherung"
+msgstr ""
+
+msgid "Anzahl der Sicherungen"
+msgstr ""
+
+msgid "Wochen bei den Sicherungen"
+msgstr ""
+
+msgid "Monate bei den Sicherungen"
+msgstr ""
+
+msgid "SFTP-Server: nur Buchstaben, Ziffern, Punkt, Minus und Unterstrich, zum Beispiel backup.example.org."
+msgstr ""
+
+msgid "SFTP-Benutzer: höchstens 100 Zeichen, ohne Doppelpunkt und Steuerzeichen."
+msgstr ""
+
+msgid "SFTP-Zielordner: nur Buchstaben, Ziffern, Punkt, Minus, Unterstrich und Schrägstrich, kein „..“."
+msgstr ""
+
+msgid "SFTP-Fingerabdruck: bitte so eintragen, wie ihn `ssh-keygen -lf` zeigt (SHA256:…)."
+msgstr ""
+
+msgid "Art des Ziels: SFTP oder WebDAV."
+msgstr ""
+
+msgid "SFTP-Upload: Server, Benutzer und Fingerabdruck des Servers sind nötig."
+msgstr ""
+
+msgid "WebDAV-Adresse: nur https://, zum Beispiel https://cloud.example.org/remote.php/dav/files/name/upgrader/ (ohne Benutzer und Passwort in der Adresse, ohne „?“ und „..“)."
+msgstr ""
+
+msgid "WebDAV-Benutzer: höchstens 100 Zeichen, ohne Doppelpunkt und Steuerzeichen."
+msgstr ""
+
+msgid "WebDAV-Upload: Adresse und Benutzer sind nötig."
+msgstr ""
+
+msgid "WebDAV-Passwort: höchstens 200 Zeichen, keine Steuerzeichen oder Zeilenumbrüche."
+msgstr ""
+
+msgid "SFTP-Passwort: höchstens 200 Zeichen, keine Steuerzeichen oder Zeilenumbrüche."
+msgstr ""
+
+msgid "Archive am Ziel (neueste)"
+msgstr ""
+
+msgid "Wochen am Ziel"
+msgstr ""
+
+msgid "Monate am Ziel"
+msgstr ""
+
+msgid "Prüfabstand"
+msgstr ""
+
+msgid "Abstand der Update-Prüfung"
+msgstr ""
+
+msgid "Aufbewahrung (Tage)"
+msgstr ""
+
+msgid "Mindestens behalten"
+msgstr ""
+
+msgid "SMTP-Server: nur Buchstaben, Ziffern, Punkt, Minus und Unterstrich, zum Beispiel smtp.example.org."
+msgstr ""
+
+msgid "Verschlüsselung: bitte STARTTLS, SSL/TLS oder keine wählen."
+msgstr ""
+
+msgid "SMTP-Benutzer: keine Steuerzeichen und kein Doppelpunkt."
+msgstr ""
+
+msgid "SMTP-Passwort: höchstens 200 Zeichen, keine Steuerzeichen oder Zeilenumbrüche."
+msgstr ""
+
+msgid "Absender: bitte eine E-Mail-Adresse angeben, zum Beispiel upgrader@example.org."
+msgstr ""
+
+msgid "Adresse des Web-UI: {0}. Beispiel: https://upgrader.example.org"
+msgstr ""
+
+msgid "Sprache der Benachrichtigungen: bitte eine der angebotenen Sprachen wählen."
+msgstr ""
+
+msgid "Zusammenfassung: bitte „Aus“, „An“ oder „An, mit Wochenbericht“ wählen."
+msgstr ""
+
+msgid "Zusammenfassung: bitte mindestens einen Wochentag wählen."
+msgstr ""
+
+msgid "Gespeichert. Die Änderungen gelten sofort."
+msgstr ""
+
+msgid "Die Einstellungen konnten nicht gespeichert werden."
+msgstr ""
+
+msgid "Zurückgesetzt, es gelten wieder die Werte der Konfigurationsdatei."
+msgstr ""
+
+msgid "Das Zurücksetzen ist fehlgeschlagen."
+msgstr ""
+
+msgid "Das Modul „notifications“ ist ausgeschaltet."
+msgstr ""
+
+msgid "Es ist kein Kanal eingetragen (ntfy, Webhook oder E-Mail mit mindestens einem Empfänger)."
+msgstr ""
+
+msgid "Test von Server Upgrader"
+msgstr ""
+
+msgid "Diese Testnachricht hat {0} ausgelöst."
+msgstr ""
+
+msgid "Testnachricht gesendet."
+msgstr ""
+
+msgid "Senden fehlgeschlagen: {0}"
+msgstr ""
+
+msgid "Der Test wurde abgebrochen."
+msgstr ""
+
+msgid "Das Modul „Benachrichtigungen“ ist ausgeschaltet."
+msgstr ""
+
+msgid "Zusammenfassung an {0} Empfänger gesendet."
+msgstr ""
+
+msgid "Das Modul „backup“ ist ausgeschaltet."
+msgstr ""
+
+msgid "Der WebDAV-Upload ist nicht vollständig eingerichtet. Speichere zuerst Adresse, Benutzer und Passwort und schalte den Upload ein."
+msgstr ""
+
+msgid "Der SFTP-Upload ist nicht vollständig eingerichtet. Speichere zuerst Server, Benutzer, Fingerabdruck und Passwort (oder nutze den SSH-Schlüssel des Servers)."
+msgstr ""
+
+msgid " Im Zielordner liegen {0} Archive"
+msgstr ""
+
+msgid ", das Löschen alter Archive ist aus."
+msgstr ""
+
+msgid ", davon würden beim nächsten Upload {0} gelöscht."
+msgstr ""
+
+msgid ", beim nächsten Upload würde nichts gelöscht."
+msgstr ""
+
+msgid " Die Dateiliste des Ziels ließ sich nicht lesen: {0}"
+msgstr ""
+
+msgid "{0}-Test fehlgeschlagen: {1}"
+msgstr ""
+
+msgid "Trage oben zuerst den Server ein."
+msgstr ""
+
+msgid "{0} von {1}"
+msgstr ""
+
+msgid "Bitte eine Rolle wählen."
+msgstr ""
+
+msgid "Bitte eine Gültigkeit wählen."
+msgstr ""
+
+msgid "läuft nie ab"
+msgstr ""
+
+msgid "gültig {0} Tage"
+msgstr ""
+
+msgid "Einen Zugang mit diesem Namen gibt es schon."
+msgstr ""
+
+msgid "Ungültiger Benutzername (Buchstaben, Ziffern, Punkt, Minus, Unterstrich, höchstens 32 Zeichen)."
+msgstr ""
+
+msgid "Die Passwörter stimmen nicht überein."
+msgstr ""
+
+msgid "Das Passwort ist zu kurz (mindestens 10 Zeichen)."
+msgstr ""
+
+msgid "Das Passwort ist zu lang (höchstens 256 Zeichen)."
+msgstr ""
+
+msgid "Du kannst dich nicht selbst löschen."
+msgstr ""
+
+msgid "Der letzte Administrator kann nicht gelöscht werden."
+msgstr ""
+
+msgid "Es muss mindestens ein Administrator bleiben."
+msgstr ""
+
+msgid "Bestätigungsmail gesendet."
+msgstr ""
+
+msgid "Noch nicht möglich: Der Mailserver ist nicht geprüft (Einstellungen → E-Mail → „Mailserver prüfen“) oder die Adresse des Web-UI fehlt (Einstellungen → E-Mail)."
+msgstr ""
+
+msgid "Dieses Konto hat keine E-Mail-Adresse."
+msgstr ""
+
+msgid "Die Adresse ist schon bestätigt."
+msgstr ""
+
+msgid "Die letzte Bestätigungsmail ging eben erst. Bitte eine Minute warten."
+msgstr ""
+
+msgid "Die Mail konnte nicht gesendet werden. Näheres steht im Audit-Log."
+msgstr ""
+
+msgid "Benutzer angelegt."
+msgstr ""
+
+msgid "Änderungen gespeichert."
+msgstr ""
+
+msgid "Benutzer gelöscht."
+msgstr ""
+
+msgid "Zwei-Faktor-Anmeldung zurückgesetzt. Der Benutzer kann sie neu einrichten."
+msgstr ""
+
+msgid "Die Zwei-Faktor-Anmeldung ist ausgeschaltet."
+msgstr ""
+
+msgid "Gespeichert. Die Änderung gilt für die nächste E-Mail."
+msgstr ""
+
+msgid "Adresse gespeichert. Ist der Mailserver geprüft, geht jetzt eine Mail mit dem Bestätigungslink an die neue Adresse; bis du sie bestätigt hast, gilt die Adresse weder zur Anmeldung noch für E-Mails."
+msgstr ""
+
+msgid "Adresse entfernt."
+msgstr ""
+
+msgid "Die Adresse ist unverändert."
+msgstr ""
+
+msgid "Sprache gespeichert."
+msgstr ""
+
+msgid "Unbekannte Ansicht."
+msgstr ""
+
+msgid "Unbekannte Sprache."
+msgstr ""
+
+msgid "Ungültiger Benutzername (erlaubt: Buchstaben, Ziffern, Punkt, Minus, Unterstrich; höchstens 32 Zeichen)."
+msgstr ""
+
+msgid "Ungültige E-Mail-Adresse."
+msgstr ""
+
+msgid "Diesen Benutzernamen oder diese E-Mail-Adresse gibt es schon (Groß- und Kleinschreibung zählt nicht)."
+msgstr ""
+
+msgid "Diese E-Mail-Adresse nutzt schon ein anderes Konto."
+msgstr ""
+
+msgid "Rolle: {0} → {1}"
+msgstr ""
+
+msgid "neues Passwort"
+msgstr ""
+
+msgid "keine Änderung"
+msgstr ""
+
+msgid "Das aktuelle Passwort stimmt nicht."
+msgstr ""
+
+msgid "Die Zwei-Faktor-Anmeldung ist in dieser Installation ausgeschaltet."
+msgstr ""
+
+msgid "Die Zwei-Faktor-Anmeldung ist schon eingeschaltet."
+msgstr ""
+
+msgid "Bitte die Einrichtung neu starten."
+msgstr ""
+
+msgid "Der Code stimmt nicht. Die Uhr des Servers zeigt {0}. Weicht die Uhr deines Geräts um mehr als eine halbe Minute ab, passen die Codes nicht. Versuche es sonst mit dem aktuellen Code erneut."
+msgstr ""
+
+msgid "Diese Adresse lässt sich nicht verwenden. Vielleicht ist sie schon vergeben."
+msgstr ""
+
+msgid "Für E-Mails braucht dein Konto eine E-Mail-Adresse. Trage sie oben unter „E-Mail-Adresse“ ein."
+msgstr ""
+
+msgid "Meldungen: {0}, Zusammenfassung: {1}"
+msgstr ""
+
+msgid "Das Passwort stimmt nicht."
+msgstr ""
+
+msgid "Die Zwei-Faktor-Anmeldung ist nicht eingeschaltet."
+msgstr ""
+
+msgid "täglich"
+msgstr ""
+
+msgid "Wartungsfenster: Beginn und Ende als Uhrzeit angeben (z. B. 02:00 und 05:00)."
+msgstr ""
+
+msgid "Wartungsfenster: Beginn und Ende dürfen nicht gleich sein."
+msgstr ""
+
+msgid "T"
+msgstr ""
+
+msgid "W"
+msgstr ""
+
+msgid "M"
+msgstr ""

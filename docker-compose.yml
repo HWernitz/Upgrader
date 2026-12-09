@@ -1,0 +1,49 @@
+services:
+  upgrader:
+    # Das fertige Image von GitHub (linux/amd64 und arm64), gebaut bei jeder Version.
+    # Aktualisieren: docker compose pull && docker compose up -d
+    # Statt :latest geht auch eine feste Version (z. B. :0.5.1), dann ändert sich nichts ungeplant.
+    image: ghcr.io/hwernitz/server-upgrader:latest
+    container_name: server-upgrader
+    restart: unless-stopped
+    init: true # räumt beendete ssh-Prozesse auf
+    environment:
+      TZ: Europe/Berlin # Zeitpläne laufen in dieser Zeitzone
+      # Optional: Administrator beim allerersten Start anlegen (nur wenn es noch keinen Benutzer gibt).
+      # Danach die beiden Zeilen wieder entfernen. Alternativ UPGRADER_ADMIN_PASSWORD_FILE (z. B. Docker-Secret).
+      # UPGRADER_ADMIN_USER: admin
+      # UPGRADER_ADMIN_PASSWORD: "mindestens-10-Zeichen"
+    volumes:
+      - upgrader-data:/data # Konfiguration, Datenbank, SSH-Schlüssel, known_hosts
+    ports:
+      # Nur lokal veröffentlicht. Von außen kommt man über den Reverse-Proxy (HTTPS) hinein.
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # Optional: Caddy als Reverse-Proxy mit automatischem HTTPS.
+  # Starten mit: docker compose --profile caddy up -d
+  # Läuft schon ein Reverse-Proxy auf dem Server, diesen Dienst weglassen und auf 127.0.0.1:8080 zeigen lassen.
+  caddy:
+    image: caddy:2
+    profiles: ["caddy"]
+    restart: unless-stopped
+    depends_on:
+      - upgrader
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  upgrader-data:
+  caddy-data:
+  caddy-config:
