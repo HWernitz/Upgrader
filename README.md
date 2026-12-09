@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="96" alt="Server Upgrader"></p>
+
 # Server Upgrader
 
 Automatische apt-Upgrades und Docker-Compose-Updates für Debian- und Ubuntu-Server, lokal oder per SSH,
