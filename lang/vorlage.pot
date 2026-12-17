@@ -1576,9 +1576,6 @@ msgstr ""
 msgid "Überwachung und Läufe"
 msgstr ""
 
-msgid "Benachrichtigung und E-Mail"
-msgstr ""
-
 msgid "Funktionen ein- und ausschalten, ohne Neustart. Ein ausgeschaltetes Modul läuft nicht im Hintergrund, seine Knöpfe verschwinden, die zugehörigen Läufe sind gesperrt. Gespeicherte Einstellungen der Hosts bleiben erhalten. Die Konfigurationsdatei liefert den Standard, eine Änderung hier überschreibt ihn."
 msgstr ""
 
@@ -1642,12 +1639,6 @@ msgstr ""
 msgid "Der letzte beendete Lauf je Host und Art bleibt immer erhalten, laufende Läufe werden nie gelöscht."
 msgstr ""
 
-msgid "Benachrichtigung"
-msgstr ""
-
-msgid "Bei Fehlern, nötigem Neustart und Ausfällen. Die Adressen werden aus Sicherheitsgründen nur gekürzt angezeigt. Leer lassen, um den Kanal zu behalten."
-msgstr ""
-
 msgid "ntfy-Adresse"
 msgstr ""
 
@@ -1664,12 +1655,6 @@ msgid "Webhook-Adresse"
 msgstr ""
 
 msgid "Webhook-Kanal entfernen"
-msgstr ""
-
-msgid "Sprache der Benachrichtigungen"
-msgstr ""
-
-msgid "Gilt für ntfy und Webhook. E-Mails kommen in der Sprache des jeweiligen Empfängers (Mein Konto)."
 msgstr ""
 
 msgid "E-Mail"
@@ -1919,9 +1904,6 @@ msgid "Testen"
 msgstr ""
 
 msgid "Testnachricht senden"
-msgstr ""
-
-msgid "Sendet über die zuletzt gespeicherten Kanäle, auch per E-Mail an die Empfänger der Meldungen."
 msgstr ""
 
 msgid "Zusammenfassung jetzt senden"
@@ -3925,9 +3907,6 @@ msgstr ""
 msgid "Die Erzeugung wurde abgebrochen."
 msgstr ""
 
-msgid "{0}: bitte eine Adresse mit http:// oder https:// angeben, ohne Leerzeichen."
-msgstr ""
-
 msgid "Backup-Passwort: mindestens {0} und höchstens 200 Zeichen."
 msgstr ""
 
@@ -4033,9 +4012,6 @@ msgstr ""
 msgid "Adresse des Web-UI: {0}. Beispiel: https://upgrader.example.org"
 msgstr ""
 
-msgid "Sprache der Benachrichtigungen: bitte eine der angebotenen Sprachen wählen."
-msgstr ""
-
 msgid "Zusammenfassung: bitte „Aus“, „An“ oder „An, mit Wochenbericht“ wählen."
 msgstr ""
 
@@ -4055,9 +4031,6 @@ msgid "Das Zurücksetzen ist fehlgeschlagen."
 msgstr ""
 
 msgid "Das Modul „notifications“ ist ausgeschaltet."
-msgstr ""
-
-msgid "Es ist kein Kanal eingetragen (ntfy, Webhook oder E-Mail mit mindestens einem Empfänger)."
 msgstr ""
 
 msgid "Test von Server Upgrader"
@@ -4271,4 +4244,79 @@ msgid "W"
 msgstr ""
 
 msgid "M"
+msgstr ""
+
+msgid "Ruhezeiten, {0}: Beginn und Ende als Uhrzeit angeben (z. B. 22:00 und 07:00)."
+msgstr ""
+
+msgid "Ruhezeiten, {0}: Beginn und Ende dürfen nicht gleich sein."
+msgstr ""
+
+msgid "Während der Ruhezeit aufgelaufen:"
+msgstr ""
+
+msgid "… und {0} weitere"
+msgstr ""
+
+msgid "Server Upgrader: 1 Meldung aus der Ruhezeit"
+msgstr ""
+
+msgid "Server Upgrader: {0} Meldungen aus der Ruhezeit"
+msgstr ""
+
+msgid "Ruhezeiten"
+msgstr ""
+
+msgid "Meldungen an mich"
+msgstr ""
+
+msgid "Hier stellst du ein, wie dich Meldungen erreichen: über dein eigenes ntfy-Thema, deinen eigenen Webhook und per E-Mail (nächster Abschnitt). Jeder Benutzer stellt das für sich ein. Der Server ruft die Adressen selbst auf, darum sind nur öffentliche https-Adressen erlaubt. Sie erscheinen nur gekürzt; leer lassen, um sie zu behalten."
+msgstr ""
+
+msgid "Welche Meldungen du bekommst"
+msgstr ""
+
+msgid "Gilt für alle deine Kanäle, auch für E-Mail."
+msgstr ""
+
+msgid "In der Ruhezeit gehen Meldungen nicht einzeln an dich raus, sondern werden gesammelt. Wenn die Ruhezeit endet, bekommst du eine Sammelmeldung über deine Kanäle."
+msgstr ""
+
+msgid "Beide Felder leer = an diesem Tag keine Ruhezeit. Liegt das Ende vor dem Beginn (22:00 bis 07:00), reicht die Ruhezeit über Mitternacht und gehört zum Tag des Beginns. Ortszeit des Servers. Testnachrichten kommen immer sofort."
+msgstr ""
+
+msgid "Geht an deine gespeicherten Kanäle, auch per E-Mail, wenn du unten „Meldungen“ angehakt hast. Meldungsarten und Ruhezeiten gelten dafür nicht."
+msgstr ""
+
+msgid "Meldungs-Einstellungen geändert"
+msgstr ""
+
+msgid "{0}: Die Adresse ist ungültig. Beispiel: https://ntfy.example.org/mein-thema"
+msgstr ""
+
+msgid "{0}: Die Adresse zeigt auf einen internen oder lokalen Rechner. Erlaubt sind nur öffentliche Adressen."
+msgstr ""
+
+msgid "{0}: bitte eine Adresse mit https:// angeben, ohne Leerzeichen."
+msgstr ""
+
+msgid "{0}: Der Name {1} lässt sich nicht auflösen."
+msgstr ""
+
+msgid "Fehlgeschlagene Läufe"
+msgstr ""
+
+msgid "Ausfälle und Wiederkehr von Hosts"
+msgstr ""
+
+msgid "Probleme bei der Datensicherung"
+msgstr ""
+
+msgid "Meldungs-Einstellungen gespeichert. Sie gelten ab der nächsten Meldung."
+msgstr ""
+
+msgid "ntfy: {0}, Webhook: {1}, Ruhezeiten: {2}"
+msgstr ""
+
+msgid "Du hast keinen Kanal eingetragen (ntfy, Webhook oder E-Mail mit dem Haken „Meldungen“)."
 msgstr ""
