@@ -16,7 +16,7 @@ An example is in `config.example.yaml`, a template for the server in `deploy/con
 | `listen` | `127.0.0.1:8080` | address and port of the web UI |
 | `database` | `upgrader.db` | path of the SQLite database |
 | `secure_cookies` | `false` | `true` as soon as the web UI runs behind HTTPS: session cookies then go only over HTTPS |
-| `trust_proxy` | `false` | `true` behind a reverse proxy: the lockout after failed attempts uses the address from `X-Forwarded-For`. Do not enable without a proxy |
+| `trust_proxy` | `false` | `true` behind a reverse proxy: the lockout after failed attempts and the blocklist use the address from `X-Forwarded-For`. Do not enable without a proxy. The numbers of the blocklist are not in the file but in the web UI under "Settings → Blocklist" |
 | `ssh_dir` | folder `ssh` next to the database | location of the server's SSH key |
 | `lang_dir` | folder `lang` next to the database | folder with additional language files (`*.po`), see "Languages and language files" (file only, needs a restart) |
 | `modules` | all on | turn functions on or off, see below |
@@ -44,6 +44,12 @@ An example is in `config.example.yaml`, a template for the server in `deploy/con
 | Interval in hours | Backup | 0 (off) or 1 to 720 |
 | Newest archives, plus per week, plus per month | Backup | 1 to 365, 0 to 104 and 0 to 120 (0 = tier off) |
 | Password for the encryption | Backup | 12 to 200 characters, enter twice; empty = unchanged; tick = encryption off |
+| Blocklist: block duration (days) | Blocklist | 1 to 3650 (default 30) |
+| Blocklist: short lockouts until added | Blocklist | 1 to 20 (default 3) |
+| Blocklist: time window (hours) | Blocklist | 1 to 168 (default 24) |
+| Disk: warning from (percent used) | Monitoring and runs | 0 (off) or 1 to 99 (default 80); only visible with the module "reachability check" |
+| Disk: urgent from (percent used) | Monitoring and runs | 0 (off) or 1 to 99, must be above the warning threshold (default 90); only visible with the module "reachability check" |
+| Disk: minimum free before a run (MiB) | Monitoring and runs | 0 (do not check) or 1 to 1048576 (default 500) |
 | Upload: tick, kind of target (SFTP or WebDAV) | Backup | One target is always active; the fields of the other kind stay stored |
 | Upload via SFTP: server, port, user, target folder, fingerprint, password | Backup | Server: name or IPv4 address; target folder absolute with "/" at the start, otherwise from the home folder; fingerprint `SHA256:…` (required); password empty = the server's SSH key |
 | Upload via WebDAV: address of the target folder, user, password | Backup | Only `https://`, without user info, query and "..", at most 300 characters; user without colon; password up to 200 characters (empty = unchanged) |
@@ -59,7 +65,7 @@ An example is in `config.example.yaml`, a template for the server in `deploy/con
 
 - Changed values are marked "changed", with the file value next to them. "Reset to file values" discards all changes, except the backup password (there is no file value for it, and the backups would otherwise silently become unencrypted) and the email details (SMTP server, credentials, sender, summary; there is no file value for those either). The backup password exists only in the web UI, not in the configuration file. It is in plain text in the table `app_settings`.
 - Passwords are never shown. An empty field leaves the value unchanged, a tick removes it. The service log contains only the names of the changed settings, never the values. The channels for alerts (ntfy, webhook), the choice of alert types and the quiet hours are set by every user under "My account → Alerts for me" (see the [User guide](user-guide.md#notifications)); the former shared settings `ntfy_url`, `webhook_url` and `notify_language` no longer apply.
-- The tests are below the form and belong to the respective tab: under "Email" "Send summary now" (the test message is under "My account"), under "Backup" "Test SFTP access" or "Test WebDAV access" (only with a target set up), the other two tabs have none. "Test mail server" is in the "Email" area itself. "Reset to file values" applies to all tabs and appears on each as soon as there is a change.
+- The tests are below the form and belong to the respective tab: under "Email" "Send summary now" (the test message is under "My account"), under "Backup" "Test SFTP access" or "Test WebDAV access" (only with a target set up), the other tabs have none. "Test mail server" is in the "Email" area itself. "Reset to file values" applies to all tabs and appears on each as soon as there is a change.
 - The module `notifications` takes precedence: if it is off, nothing is sent even if a channel is entered.
 
 ### Retention of the archives (tiered)
@@ -147,7 +153,7 @@ A module that is off does not run in the background (e.g. no reachability check)
 
 | Module | Effect when off |
 |---|---|
-| `monitoring` | no reachability check, no alert. Also gone are the display of reachability on cards and in the host list, the tile "Not reachable", the cards "Reachability" and "Response time" in the history and the numbers for them in the summary email |
+| `monitoring` | no reachability check, no alert. Also gone are the display of reachability on cards and in the host list, the tile "Not reachable", the cards "Reachability" and "Response time" in the history and the numbers for them in the summary email. The load of the hosts (tags on the cards, section in the info window, `load` in the API, `upgrader_host_load_*` in `/metrics`) also depends on this module: it is read during the reachability check |
 | `docker` | no Docker Compose updates. Also gone are the rows "Docker Compose update" and "Images", the tile "Docker updates", the buttons "Start Docker updates" and "Docker Compose update now", the section in the host form, the card "Docker images pulled" in the history, the filter "Docker Compose update" in the run list, the Docker parts of the info window and the Docker rows of the summary email |
 | `mailcow` | no Mailcow updates. Also gone are the rows "Mailcow update" and "Mailcow: …", the buttons "Start Mailcow updates" and "Mailcow update now", the section in the host form, the filter "Mailcow update" in the run list, the Mailcow parts of the info window and the notice in the summary email |
 | `notifications` | nothing is sent (ntfy, webhook, email, not even a summary) |

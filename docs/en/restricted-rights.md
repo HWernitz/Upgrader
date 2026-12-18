@@ -65,7 +65,7 @@ ssh -i <key> upgrader-remote@HOST 'sudo -n -l'
 
 shows the allowed commands. Then press "Check" for the host in the web UI and afterwards "Start Linux updates". If a command fails, the run shows `sudo: a password is required` or `command not allowed`. Then a line in `sudoers` does not match the command that appears after `=== $ …` in the run. Copy it from there and adjust the rule.
 
-What works even without sudo: the check for a reboot and the boot ID (read only), `apt list --upgradable` (with the state of the last package list update). Without sudo, upgrades, Docker updates (unless the user is in the `docker` group, which also means root rights) and the reboot fail.
+What works even without sudo: the check for a reboot and the boot ID (read only), `apt list --upgradable` (with the state of the last package list update) and reading the load during the reachability check (`cat /proc/loadavg`, `/proc/cpuinfo`, `/proc/meminfo` and `df -kPl`, read only, any user may do it; nothing for it in the sudo rules). The same applies to the space check before a run (`df -kPl /var/cache/apt/archives /` for Linux updates, `df -kPl /var/lib/docker` for Docker and Mailcow runs, preceded by `test -d`). Without sudo, upgrades, Docker updates (unless the user is in the `docker` group, which also means root rights) and the reboot fail.
 
 ## 5. Further hardening
 
@@ -74,4 +74,4 @@ What works even without sudo: the check for a reboot and the boot ID (read only)
 - Renew the key on the Upgrader server regularly: generate a new one under "Administration → SSH key", distribute it, delete the old entry from `authorized_keys`.
 - Check in the host's `/var/log/auth.log` that only the expected commands run.
 
-Status: The `apt` rules, the check for new updates, reading the boot ID and the reboot with `sudo -n reboot` have been tested on a real Debian 13 host with a German locale (9 December 2026, Server Upgrader 0.5.3). The rules for Docker and Mailcow have not yet been tested on a real host. Try the rules on a test host first, and always change a rule with `visudo`, never in an editor without a syntax check.
+Status: The `apt` rules, the check for new updates, reading the boot ID and the reboot with `sudo -n reboot` have been tested on a real Debian 13 host with a German locale (9 December 2026, Server Upgrader 0.5.3). The Docker Compose update with the `UPG_DOCKER` rule has been tested on the same host (17 December 2026, Server Upgrader 0.5.4): listing the projects, pulling the images, recreating the container, the container check and the rollback help all ran through with `sudo -n docker …` without a password. The Mailcow rules have not yet been tested on a real host with a restricted user. Try the rules on a test host first, and always change a rule with `visudo`, never in an editor without a syntax check.

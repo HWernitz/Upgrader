@@ -1402,9 +1402,6 @@ msgstr ""
 msgid "Info – Server Upgrader"
 msgstr ""
 
-msgid "Welche Versionen im Einsatz sind. Das hilft bei Fehlermeldungen und zeigt, womit das laufende Programm gebaut wurde."
-msgstr ""
-
 msgid "Programm"
 msgstr ""
 
@@ -4270,9 +4267,6 @@ msgstr ""
 msgid "Meldungen an mich"
 msgstr ""
 
-msgid "Hier stellst du ein, wie dich Meldungen erreichen: über dein eigenes ntfy-Thema, deinen eigenen Webhook und per E-Mail (nächster Abschnitt). Jeder Benutzer stellt das für sich ein. Der Server ruft die Adressen selbst auf, darum sind nur öffentliche https-Adressen erlaubt. Sie erscheinen nur gekürzt; leer lassen, um sie zu behalten."
-msgstr ""
-
 msgid "Welche Meldungen du bekommst"
 msgstr ""
 
@@ -4283,9 +4277,6 @@ msgid "In der Ruhezeit gehen Meldungen nicht einzeln an dich raus, sondern werde
 msgstr ""
 
 msgid "Beide Felder leer = an diesem Tag keine Ruhezeit. Liegt das Ende vor dem Beginn (22:00 bis 07:00), reicht die Ruhezeit über Mitternacht und gehört zum Tag des Beginns. Ortszeit des Servers. Testnachrichten kommen immer sofort."
-msgstr ""
-
-msgid "Geht an deine gespeicherten Kanäle, auch per E-Mail, wenn du unten „Meldungen“ angehakt hast. Meldungsarten und Ruhezeiten gelten dafür nicht."
 msgstr ""
 
 msgid "Meldungs-Einstellungen geändert"
@@ -4319,4 +4310,319 @@ msgid "ntfy: {0}, Webhook: {1}, Ruhezeiten: {2}"
 msgstr ""
 
 msgid "Du hast keinen Kanal eingetragen (ntfy, Webhook oder E-Mail mit dem Haken „Meldungen“)."
+msgstr ""
+
+msgid "Hier stellst du ein, wie dich Meldungen erreichen: über dein eigenes ntfy-Thema und deinen eigenen Webhook. Für E-Mail gilt der Abschnitt „E-Mails“ darüber. Jeder Benutzer stellt das für sich ein. Der Server ruft die Adressen selbst auf, darum sind nur öffentliche https-Adressen erlaubt. Sie erscheinen nur gekürzt; leer lassen, um sie zu behalten."
+msgstr ""
+
+msgid "Geht an deine gespeicherten Kanäle, auch per E-Mail, wenn du oben „Meldungen“ angehakt hast. Meldungsarten und Ruhezeiten gelten dafür nicht."
+msgstr ""
+
+msgid "Anmeldung"
+msgstr ""
+
+msgid "Profil"
+msgstr ""
+
+msgid "Meldungen"
+msgstr ""
+
+msgid "Schnell ausfüllen"
+msgstr ""
+
+msgid "Alle Tage"
+msgstr ""
+
+msgid "Mo–Fr"
+msgstr ""
+
+msgid "Sa–So"
+msgstr ""
+
+msgid "Alle leeren"
+msgstr ""
+
+msgid "Passwort-Rückfrage falsch"
+msgstr ""
+
+msgid "jetzt für 10 Minuten gesperrt"
+msgstr ""
+
+msgid "Gesperrte Adressen"
+msgstr ""
+
+msgid "Gesperrte Adressen – Server Upgrader"
+msgstr ""
+
+msgid "Adresse sperren"
+msgstr ""
+
+msgid "Immer mit Subnetz: 58.16.23.12/32 sperrt eine einzelne Adresse, 58.16.0.0/16 ein ganzes Netz. Nicht öffentliche Adressen, die eigene Adresse und zu große Netze lassen sich nicht sperren."
+msgstr ""
+
+msgid "Adresse mit Subnetz"
+msgstr ""
+
+msgid "Notiz (optional)"
+msgstr ""
+
+msgid "Notiz"
+msgstr ""
+
+msgid "Sperren"
+msgstr ""
+
+msgid "Keine Adresse gesperrt"
+msgstr ""
+
+msgid "Seit"
+msgstr ""
+
+msgid "Gesperrt bis"
+msgstr ""
+
+msgid "Versuche"
+msgstr ""
+
+msgid "Eintrag löschen? Die Adresse kann sich danach wieder anmelden."
+msgstr ""
+
+msgid "Ausnahmen"
+msgstr ""
+
+msgid "Diese Adressen und Netze werden nie gesperrt, zum Beispiel das eigene Büro. Eine Ausnahme geht jeder Sperre vor, auch einer von Hand angelegten. Einträge der Liste, die ganz in einer neuen Ausnahme liegen, werden gelöscht."
+msgstr ""
+
+msgid "Ausnahme anlegen"
+msgstr ""
+
+msgid "Keine Ausnahmen"
+msgstr ""
+
+msgid "Nicht öffentliche Adressen (Heimnetz, Docker-Netz) werden ohnehin nie gesperrt."
+msgstr ""
+
+msgid "Ausnahme entfernen?"
+msgstr ""
+
+msgid "Entfernen"
+msgstr ""
+
+msgid "Diese Adresse ist gesperrt. Bitte an einen Administrator wenden."
+msgstr ""
+
+msgid "Adresse gesperrt"
+msgstr ""
+
+msgid "Adresse freigegeben"
+msgstr ""
+
+msgid "Ausnahme für Adresse angelegt"
+msgstr ""
+
+msgid "Ausnahme für Adresse entfernt"
+msgstr ""
+
+msgid "Adresse {0} gesperrt"
+msgstr ""
+
+msgid "Adresse {0} freigegeben"
+msgstr ""
+
+msgid "Ausnahme für {0} angelegt"
+msgstr ""
+
+msgid "Ausnahme für {0} entfernt"
+msgstr ""
+
+msgid "Nicht öffentliche Adressen (Heimnetz, Loopback, Docker-Netz …) werden nie gesperrt."
+msgstr ""
+
+msgid "Das Netz ist zu groß. Erlaubt sind mindestens /{0} bei IPv4 und /{1} bei IPv6."
+msgstr ""
+
+msgid "Diese Sperre würde auch deine eigene Adresse treffen."
+msgstr ""
+
+msgid "bis zur Freigabe"
+msgstr ""
+
+msgid "Das ist keine gültige Adresse. Bitte mit Subnetz eingeben, zum Beispiel 58.16.23.12/32 oder 58.16.0.0/16."
+msgstr ""
+
+msgid "Diese Ausnahme gibt es schon."
+msgstr ""
+
+msgid "Adressen, die bei der Anmeldung immer wieder durch Fehlversuche auffallen, kommen automatisch für {0} Tage auf diese Liste. Jeder weitere Versuch verlängert die Sperre um {0} Tage ab diesem Versuch. Von dort kommt man weder zur Anmeldung noch zur API. Hier lassen sich Einträge löschen und Adressen oder Netze von Hand sperren. Einträge von Hand laufen nicht ab. Die Werte stehen unter „Einstellungen → Sperrliste“."
+msgstr ""
+
+msgid "Sobald eine Adresse bei der Anmeldung {0}-mal innerhalb von {1} Stunden kurz gesperrt wurde, erscheint sie hier."
+msgstr ""
+
+msgid "Sperrliste"
+msgstr ""
+
+msgid "Sperrliste für Adressen"
+msgstr ""
+
+msgid "Adressen, die bei der Anmeldung immer wieder durch Fehlversuche auffallen, kommen automatisch auf die Liste unter <a href=\"/ip-blocks\">Verwaltung → Gesperrte Adressen</a>. Die Zahlen unten bestimmen, wann und wie lange. Sie gelten für neue Sperren und für Verlängerungen, bestehende Einträge behalten ihr Ende."
+msgstr ""
+
+msgid "Dauer der Sperre (Tage)"
+msgstr ""
+
+msgid "Gerechnet ab dem letzten Versuch. So lange gilt auch eine erfolgreiche Anmeldung als Schutz vor der automatischen Sperre. 1 bis 3650. Standard: {0}"
+msgstr ""
+
+msgid "Kurze Sperren bis zur Aufnahme"
+msgstr ""
+
+msgid "So oft muss eine Adresse innerhalb des Zeitfensters in die kurze Sperre laufen (20 Fehlversuche, 10 Minuten). 1 = schon beim ersten Mal. 1 bis 20. Standard: {0}"
+msgstr ""
+
+msgid "Zeitfenster (Stunden)"
+msgstr ""
+
+msgid "Innerhalb dieser Zeit zählen die kurzen Sperren. 1 bis 168 (7 Tage). Standard: {0}"
+msgstr ""
+
+msgid "Nicht öffentliche Adressen, Adressen auf der Ausnahmeliste und, bei der automatischen Sperre, Adressen mit erfolgreicher Anmeldung werden nie gesperrt. Einträge von Hand laufen nicht ab."
+msgstr ""
+
+msgid "nach wiederholten kurzen Sperren"
+msgstr ""
+
+msgid "Sperrliste: Dauer (Tage)"
+msgstr ""
+
+msgid "Sperrliste: kurze Sperren bis zur Aufnahme"
+msgstr ""
+
+msgid "Sperrliste: Zeitfenster (Stunden)"
+msgstr ""
+
+msgid "Welche Versionen im Einsatz sind und wie stark der Rechner gerade ausgelastet ist. Das hilft bei Fehlermeldungen und zeigt, womit das laufende Programm gebaut wurde."
+msgstr ""
+
+msgid "Auslastung"
+msgstr ""
+
+msgid "Prozessor, Arbeitsspeicher und Festplatte des Rechners, auf dem das Programm läuft. Die Anzeige aktualisiert sich alle 5 Sekunden. Im Docker-Betrieb sind es die Werte des Servers, nicht die Grenzen des Containers. Gelb ab 75 %, rot ab 90 %."
+msgstr ""
+
+msgid "Die Auslastung lässt sich auf diesem System nicht ermitteln."
+msgstr ""
+
+msgid "Kerne: {0}"
+msgstr ""
+
+msgid "Prozessor (CPU)"
+msgstr ""
+
+msgid "Last (1, 5, 15 Minuten)"
+msgstr ""
+
+msgid "{0} von {1} belegt, {2} verfügbar"
+msgstr ""
+
+msgid "Arbeitsspeicher (RAM)"
+msgstr ""
+
+msgid "{0} von {1} belegt"
+msgstr ""
+
+msgid "Auslagerung (Swap)"
+msgstr ""
+
+msgid "Speicher dieses Programms"
+msgstr ""
+
+msgid "Festplatte {0} (Datenbank)"
+msgstr ""
+
+msgid "Festplatte {0}"
+msgstr ""
+
+msgid "{0} von {1} belegt, {2} frei"
+msgstr ""
+
+msgid "Last {0}"
+msgstr ""
+
+msgid "RAM {0} %"
+msgstr ""
+
+msgid "Platte {0} % ({1})"
+msgstr ""
+
+msgid "Festplatte der Hosts"
+msgstr ""
+
+msgid "Gilt für die belegteste Festplatte eines Hosts (Wert aus der Erreichbarkeitsprüfung). Bevor ein Lauf startet, wird der freie Platz auf dem Host noch einmal gelesen."
+msgstr ""
+
+msgid "Warnung ab (Prozent belegt)"
+msgstr ""
+
+msgid "Eine Meldung der Art „Festplatte eines Hosts fast voll“, sobald die Schwelle erreicht ist. 0 = keine Warnung, sonst 1 bis 99. Standard: {0}"
+msgstr ""
+
+msgid "Dringend ab (Prozent belegt)"
+msgstr ""
+
+msgid "Zweite Meldung mit hoher Priorität. Muss über der Warnschwelle liegen. 0 = keine dringende Meldung. Standard: {0}"
+msgstr ""
+
+msgid "Mindestens frei vor einem Lauf (MiB)"
+msgstr ""
+
+msgid "Ist weniger frei, startet der Lauf nicht und das Protokoll sagt warum. Geprüft wird bei Linux-Updates der Platz für Pakete und das Entpacken (/var/cache/apt/archives und /), bei Docker- und Mailcow-Läufen /var/lib/docker, wenn es das Verzeichnis gibt. 0 = nicht prüfen. Standard: {0}"
+msgstr ""
+
+msgid "Die Meldung kommt einmal beim Überschreiten und einmal, wenn der Wert wieder 3 Punkte unter der Schwelle liegt. Wer sie bekommt, stellt jeder Benutzer unter „Mein Konto“ ein."
+msgstr ""
+
+msgid "{0}: Festplatte fast voll ({1} %), dringend"
+msgstr ""
+
+msgid "{0}: Festplatte füllt sich ({1} %)"
+msgstr ""
+
+msgid "Auf {0} sind {1} % belegt, {2} frei."
+msgstr ""
+
+msgid "Die dringende Schwelle von {0} % ist erreicht. Bitte schnell Platz schaffen, sonst scheitern die nächsten Updates."
+msgstr ""
+
+msgid "Die Warnschwelle von {0} % ist erreicht. Bitte Platz schaffen, bevor die nächsten Updates laufen."
+msgstr ""
+
+msgid "{0}: Festplatte wieder in Ordnung"
+msgstr ""
+
+msgid "Auf {0} sind nur noch {1} % belegt, {2} frei."
+msgstr ""
+
+msgid "Festplatte: Warnung ab (Prozent)"
+msgstr ""
+
+msgid "Festplatte: dringend ab (Prozent)"
+msgstr ""
+
+msgid "Festplatte: Mindestplatz vor Läufen (MiB)"
+msgstr ""
+
+msgid "Festplatte eines Hosts fast voll"
+msgstr ""
+
+msgid "Festplatte: Warnung ab"
+msgstr ""
+
+msgid "Festplatte: dringend ab"
+msgstr ""
+
+msgid "Festplatte: Die dringende Schwelle muss über der Warnschwelle liegen."
+msgstr ""
+
+msgid "Mindestplatz vor Läufen"
 msgstr ""

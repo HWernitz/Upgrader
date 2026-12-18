@@ -34,7 +34,7 @@ Antworten sind JSON (nur `/metrics` liefert Text) und werden nicht zwischengespe
 | `POST /api/v1/hosts/{id}/check` | Operator | prüft den Host im Hintergrund auf Updates (wie der Knopf „Prüfen“) |
 | `POST /api/v1/hosts/{id}/reboot-done` | Operator | setzt den Hinweis „Neustart erforderlich“ zurück (wie „Erledigt“ im Web-UI) |
 | `POST /api/v1/backups` | Operator | legt jetzt eine Datensicherung an (wie „Jetzt sichern“) und lädt sie hoch, wenn der Upload an ist |
-| `GET /api/v1/info` | Operator | Versionen von Programm, System und Bibliotheken (wie die Seite „Info“) |
+| `GET /api/v1/info` | Operator | Versionen von Programm, System und Bibliotheken sowie die Auslastung des Servers (wie die Seite „Info“) |
 | `GET /metrics` | lesen | Messwerte im Format von Prometheus (Text statt JSON, siehe [unten](#messwerte-für-prometheus)) |
 
 ### Hosts
@@ -53,10 +53,18 @@ Antworten sind JSON (nur `/metrics` liefert Text) und werden nicht zwischengespe
       "compose": { "enabled": true, "available": true, "schedule": null, "images_outdated": 2, "checked_at": "…" },
       "mailcow": { "configured": false, "enabled": true, "schedule": null, "update_available": null, "images_outdated": 0 },
       "maintenance_window": null,
-      "last_run": { "kind": "apt", "status": "success", "started_at": "2026-12-04 03:00:02" }
+      "last_run": { "kind": "apt", "status": "success", "started_at": "2026-12-04 03:00:02" },
+      "load": {                             // null = noch nicht gelesen oder Modul monitoring aus
+        "checked_at": "2026-12-04 08:15:00",
+        "cpu": { "cores": 4, "load_average": { "1m": 0.5, "5m": 0.4, "15m": 0.3 } },
+        "memory": { "total_bytes": 4096000000, "used_bytes": 1024000000, "available_bytes": 3072000000, "percent": 25.0, "swap_total_bytes": 0, "swap_used_bytes": 0 },
+        "disks": [ { "mount": "/", "filesystem": "/dev/sda1", "total_bytes": 10240000000, "used_bytes": 4096000000, "available_bytes": 6144000000, "percent": 40.0 } ]
+      }
     }
 
 `pending`, `security`, `compose.images_outdated` und `update_available` sind `null`, solange noch nicht geprüft wurde. `update_available` ist `true`, wenn `update.sh --check` ein Update meldet oder `mailcow.images_outdated` größer als 0 ist; diese Images der Mailcow-Container zählen nicht bei `compose.images_outdated`. `compose.available` sagt, ob Docker auf dem Host gefunden wurde und das Modul an ist. In der Einzelansicht kommt `packages` dazu, eine Liste mit `name`, `new_version`, `old_version` und `security`.
+
+`load` ist die Auslastung bei der letzten Erreichbarkeitsprüfung (nur mit dem Modul `monitoring`), `checked_at` der Zeitpunkt der Messung in Ortszeit des Servers. Größen sind in Bytes, `percent` ist der belegte Anteil. Der Prozessor erscheint nur als Last und Zahl der Kerne, es gibt keinen Prozentwert (anders als unter `GET /api/v1/info`). Bei einem pausierten oder nicht erreichbaren Host steht hier der letzte gelesene Stand, prüfe dann `online` und `checked_at`. Es gibt nur den letzten Stand, keinen Verlauf: Für Verläufe liest Prometheus `/metrics`.
 
 ### Läufe
 
@@ -124,9 +132,15 @@ Dieselben Angaben wie die Seite „Info“ im Web-UI, mit festen Namen. Was sich
                  "server_os": {"host": "web1", "name": "Debian GNU/Linux 12 (bookworm)", "checked_at": "2026-12-06 14:00:00"},
                  "sqlite": "3.46.1", "ssh": "OpenSSH_10.0p2", "ssh_package": "1:10.0p1-7",
                  "curl": "curl 8.14.1", "curl_package": "8.14.1-2"},
-     "libraries": {"total": 312, "direct": [{"name": "axum", "version": "0.8.4", "license": "MIT"}, …]}}
+     "libraries": {"total": 312, "direct": [{"name": "axum", "version": "0.8.4", "license": "MIT"}, …]},
+     "load": {"cpu": {"percent": 12.5, "cores": 4, "load_average": {"1m": 0.52, "5m": 0.41, "15m": 0.3}},
+              "memory": {"total_bytes": 16777216000, "used_bytes": 8388608000, "available_bytes": 8388608000, "percent": 50.0,
+                         "swap_total_bytes": 2097152000, "swap_used_bytes": 524288000},
+              "process_memory_bytes": 21012480,
+              "disks": [{"mount": "/", "filesystem": "/dev/sda1", "total_bytes": 104857600000, "used_bytes": 52428800000,
+                         "available_bytes": 46080000000, "percent": 53.2, "holds_database": true}]}}
 
-`program.started` ist hier ein Zeitpunkt mit Zeitzone (anders als die Ortszeit ohne Zone sonst). `libraries.direct` sind die Bibliotheken, die das Programm selbst einbindet, mit ihrer Lizenz (SPDX-Angabe der Bibliothek, beim Bauen aus ihren Quellen gelesen, `null`, wenn sie sich nicht ermitteln ließ), `total` zählt alle eingebundenen Pakete. Die Release Notes stehen nur auf der Seite „Info“. `server_os` zeigt das zuletzt abgefragte Linux des Hosts, auf dem server-upgrader läuft (Feld „Hier läuft server-upgrader“), und ist `null`, solange der Host fehlt oder noch nicht abgefragt wurde. Die Angaben zeigen, welche Versionen laufen. Der Zugang dazu ist deshalb dem Operator vorbehalten und nicht „Nur lesen“.
+`load` ist die Auslastung des Rechners, auf dem server-upgrader läuft (Größen in Bytes, Anteile in Prozent mit einer Nachkommastelle): `cpu.percent` ist der Anteil der Arbeit in einer Messung von 0,4 Sekunden, die Antwort kommt deshalb etwas später. `memory.used_bytes` ist gesamt minus „verfügbar“ (wie bei `free`). `disks` enthält `/` und, wenn sie woanders liegt, die Platte mit der Datenbank (`holds_database`). Im Docker-Betrieb sind es die Werte des Servers, nicht die Grenzen des Containers. Was sich nicht lesen ließ, ist `null` (`disks` dann leer). `program.started` ist hier ein Zeitpunkt mit Zeitzone (anders als die Ortszeit ohne Zone sonst). `libraries.direct` sind die Bibliotheken, die das Programm selbst einbindet, mit ihrer Lizenz (SPDX-Angabe der Bibliothek, beim Bauen aus ihren Quellen gelesen, `null`, wenn sie sich nicht ermitteln ließ), `total` zählt alle eingebundenen Pakete. Die Release Notes stehen nur auf der Seite „Info“. `server_os` zeigt das zuletzt abgefragte Linux des Hosts, auf dem server-upgrader läuft (Feld „Hier läuft server-upgrader“), und ist `null`, solange der Host fehlt oder noch nicht abgefragt wurde. Die Angaben zeigen, welche Versionen laufen. Der Zugang dazu ist deshalb dem Operator vorbehalten und nicht „Nur lesen“.
 
 ## Messwerte für Prometheus
 
@@ -162,7 +176,12 @@ Alle Namen beginnen mit `upgrader_`. Zeiten sind Unix-Sekunden (UTC), Dauern Sek
 | `upgrader_host_busy` | `host` | 1 = auf dem Host läuft gerade ein Lauf |
 | `upgrader_host_online` | `host` | 1 = erreichbar, 0 = nicht erreichbar (Modul `monitoring`) |
 | `upgrader_host_check_latency_seconds` | `host` | Antwortzeit der letzten erfolgreichen Erreichbarkeitsprüfung (Modul `monitoring`) |
-| `upgrader_host_checked_timestamp_seconds` | `host`, `check` | Zeitpunkt der letzten Prüfung; `check` ist `reachability`, `apt`, `docker` oder `mailcow` |
+| `upgrader_host_checked_timestamp_seconds` | `host`, `check` | Zeitpunkt der letzten Prüfung; `check` ist `reachability`, `load`, `apt`, `docker` oder `mailcow` |
+| `upgrader_host_load_average` | `host`, `window` | Last des Hosts über `1m`, `5m` und `15m` (Modul `monitoring`; fehlt bei pausierten und nicht erreichbaren Hosts, weil die Werte dann alt wären) |
+| `upgrader_host_cpu_cores` | `host` | Zahl der Prozessorkerne |
+| `upgrader_host_memory_total_bytes`, `upgrader_host_memory_available_bytes` | `host` | Arbeitsspeicher gesamt und verfügbar (`MemAvailable`) |
+| `upgrader_host_swap_total_bytes`, `upgrader_host_swap_free_bytes` | `host` | Swap gesamt und frei |
+| `upgrader_host_filesystem_size_bytes`, `upgrader_host_filesystem_used_bytes`, `upgrader_host_filesystem_avail_bytes` | `host`, `mountpoint` | lokale Dateisysteme: Größe, belegt, für Benutzer verfügbar |
 | `upgrader_host_reboot_required` | `host` | 1 = Neustart nötig |
 | `upgrader_apt_updates_pending` | `host` | ausstehende Linux-Updates |
 | `upgrader_apt_security_updates_pending` | `host` | davon Sicherheitsupdates |
@@ -215,7 +234,7 @@ Fehler sind JSON mit einer stabilen Kennung und einem Text für Menschen: `{"err
 | 409 | `paused` | der Host ist pausiert |
 | 409 | `not_enabled` | diese Art von Update (oder Prüfung) ist für den Host nicht eingeschaltet |
 | 409 | `module_disabled` | das Modul „Datensicherung“ ist ausgeschaltet (`POST /backups`) |
-| 429 | `too_many_requests` | zu viele ungültige Tokens von dieser Adresse (Header `Retry-After`) |
+| 429 | `too_many_requests` | zu viele ungültige Tokens von dieser Adresse (Header `Retry-After`), oder die Adresse steht auf der Sperrliste (Text „Diese Adresse ist gesperrt …“, ohne `Retry-After`) |
 | 429 | `too_soon` | die letzte Sicherung eines Operators (API oder Web-UI) ist weniger als 5 Minuten her (Header `Retry-After`) |
 | 500 | `internal` | interner Fehler, Näheres im Log des Dienstes |
 | 500 | `backup_failed` | die Sicherung ist gescheitert, der Text nennt den Grund (`POST /backups`) |
@@ -224,7 +243,7 @@ Fehler sind JSON mit einer stabilen Kennung und einem Text für Menschen: `{"err
 
 - **Nur über HTTPS:** Das Token ist ein Passwort. Betreibe die API wie das Web-UI hinter einem Reverse-Proxy mit HTTPS (siehe [Installation](installation.md)); im Klartext sieht jeder im Netz das Token.
 - **Nur als Hash gespeichert:** Auch ein Datenbankabzug oder eine Datensicherung verrät keine Tokens. Das Token steht nie im Audit-Log, im Log des Dienstes oder in der Oberfläche (außer einmal direkt nach dem Anlegen).
-- **Sperre:** 20 Anfragen mit ungültigem Token von derselben Adresse sperren sie 10 Minuten lang (`429`, auch mit gültigem Token). Fehlt der Header ganz, zählt das nicht. Die Zähler sind von denen der Anmeldung im Web-UI getrennt. Mit `trust_proxy: true` zählt die Adresse aus `X-Forwarded-For`, die der Proxy anhängt; ohne das zählt die Adresse des Proxys und alle Skripte hinter einem Proxy teilen sich eine Sperre.
+- **Sperre:** 20 Anfragen mit ungültigem Token von derselben Adresse sperren sie 10 Minuten lang (`429`, auch mit gültigem Token). Wird dieselbe Adresse mehrfach so gesperrt (Standard: dreimal innerhalb von 24 Stunden; die Sperren bei der Anmeldung zählen mit), kommt sie für 30 Tage (Standard, einstellbar unter „Einstellungen → Sperrliste“) auf die Sperrliste der Administratoren und bekommt bis dahin nur noch `429`. Fehlt der Header ganz, zählt das nicht. Die Zähler sind von denen der Anmeldung im Web-UI getrennt. Mit `trust_proxy: true` zählt die Adresse aus `X-Forwarded-For`, die der Proxy anhängt; ohne das zählt die Adresse des Proxys und alle Skripte hinter einem Proxy teilen sich eine Sperre.
 - **Keine Verwaltung:** Siehe oben. Ein gestohlenes Operator-Token kann Updates anstoßen, Hosts neu starten, Sicherungen anlegen (höchstens eine je 5 Minuten, ohne etwas zu löschen) und Stände und Versionen lesen, sonst nichts. Wiederherstellen, Hosts ändern oder Benutzer anlegen kann es nicht. Weil ein Operator-Token damit Hosts neu starten kann, gibt man es nur Programmen, die das dürfen. Wer ein Token verloren hat, widerruft den Zugang.
 - **Nur so viel Rechte wie nötig:** Zugänge zum Auswerten (Monitoring, Dashboards) brauchen nur „Nur lesen“. Ein eigener Zugang je Programm macht im Audit-Log sichtbar, wer was gestartet hat, und lässt sich einzeln widerrufen.
 - **Ablauf:** Läuft ein Token ab, antwortet die API mit `401`; die Liste markiert den Zugang als „abgelaufen“. Ein neuer Zugang ersetzt ihn.

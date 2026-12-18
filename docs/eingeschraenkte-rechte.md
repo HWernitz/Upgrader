@@ -63,7 +63,7 @@ ssh -i <schlüssel> upgrader-remote@HOST 'sudo -n -l'
 
 zeigt die erlaubten Befehle. Dann im Web-UI beim Host „Prüfen“ drücken und danach „Linux-Updates starten“. Scheitert ein Befehl, steht im Lauf `sudo: a password is required` oder `command not allowed`. Dann passt eine Zeile in `sudoers` nicht zu dem Befehl, der im Lauf nach `=== $ …` steht. Kopiere ihn dort heraus und gleiche die Regel an.
 
-Was auch ohne sudo geht: die Prüfung auf Neustart und die Boot-ID (nur Lesen), `apt list --upgradable` (mit dem Stand der letzten Paketlistenaktualisierung). Ohne sudo scheitern Upgrades, Docker-Updates (außer der Benutzer ist in der Gruppe `docker`, was ebenfalls Root-Rechte bedeutet) und der Neustart.
+Was auch ohne sudo geht: die Prüfung auf Neustart und die Boot-ID (nur Lesen), `apt list --upgradable` (mit dem Stand der letzten Paketlistenaktualisierung) und das Lesen der Auslastung bei der Erreichbarkeitsprüfung (`cat /proc/loadavg`, `/proc/cpuinfo`, `/proc/meminfo` und `df -kPl`, nur lesend, jeder Benutzer darf das; in den sudo-Regeln steht dafür nichts). Dasselbe gilt für die Platzprüfung vor einem Lauf (`df -kPl /var/cache/apt/archives /` bei Linux-Updates, `df -kPl /var/lib/docker` bei Docker- und Mailcow-Läufen, davor `test -d`). Ohne sudo scheitern Upgrades, Docker-Updates (außer der Benutzer ist in der Gruppe `docker`, was ebenfalls Root-Rechte bedeutet) und der Neustart.
 
 ## 5. Weitere Härtung
 
@@ -72,4 +72,4 @@ Was auch ohne sudo geht: die Prüfung auf Neustart und die Boot-ID (nur Lesen), 
 - Auf dem Upgrader-Server den Schlüssel regelmäßig erneuern: unter „Verwaltung → SSH-Schlüssel“ neu erzeugen, neu verteilen, den alten Eintrag aus `authorized_keys` löschen.
 - Prüfe in `/var/log/auth.log` des Hosts, dass nur die erwarteten Befehle laufen.
 
-Stand: Die `apt`-Regeln, die Prüfung auf neue Updates, das Lesen der Boot-ID und der Neustart mit `sudo -n reboot` sind auf einem echten Debian-13-Host mit deutscher Sprache getestet (9. Dezember 2026, Server Upgrader 0.5.3). Die Regeln für Docker und Mailcow sind noch nicht auf einem echten Host getestet. Probiere die Regeln zuerst an einem Testhost aus, und ändere eine Regel immer mit `visudo`, nie in einem Editor ohne Syntaxprüfung.
+Stand: Die `apt`-Regeln, die Prüfung auf neue Updates, das Lesen der Boot-ID und der Neustart mit `sudo -n reboot` sind auf einem echten Debian-13-Host mit deutscher Sprache getestet (9. Dezember 2026, Server Upgrader 0.5.3). Das Docker-Compose-Update mit der Regel `UPG_DOCKER` ist auf demselben Host getestet (17. Dezember 2026, Server Upgrader 0.5.4): Auflisten der Projekte, Laden der Images, Neu-Erstellen des Containers, Containerprüfung und Rollback-Hilfe liefen mit `sudo -n docker …` ohne Passwort durch. Die Regeln für Mailcow sind noch nicht auf einem echten Host mit eingeschränktem Benutzer getestet. Probiere die Regeln zuerst an einem Testhost aus, und ändere eine Regel immer mit `visudo`, nie in einem Editor ohne Syntaxprüfung.

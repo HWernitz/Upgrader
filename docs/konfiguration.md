@@ -14,7 +14,7 @@ Ein Beispiel liegt in `config.example.yaml`, eine Vorlage für den Server in `de
 | `listen` | `127.0.0.1:8080` | Adresse und Port des Web-UI |
 | `database` | `upgrader.db` | Pfad der SQLite-Datenbank |
 | `secure_cookies` | `false` | `true`, sobald das Web-UI hinter HTTPS läuft: Sitzungs-Cookies gehen dann nur über HTTPS |
-| `trust_proxy` | `false` | `true` hinter einem Reverse-Proxy: die Sperre nach Fehlversuchen nutzt die Adresse aus `X-Forwarded-For`. Ohne Proxy nicht aktivieren |
+| `trust_proxy` | `false` | `true` hinter einem Reverse-Proxy: die Sperre nach Fehlversuchen und die Sperrliste nutzen die Adresse aus `X-Forwarded-For`. Ohne Proxy nicht aktivieren. Die Zahlen der Sperrliste stehen nicht in der Datei, sondern im Web-UI unter „Einstellungen → Sperrliste“ |
 | `ssh_dir` | Ordner `ssh` neben der Datenbank | Ort des SSH-Schlüssels des Servers |
 | `lang_dir` | Ordner `lang` neben der Datenbank | Ordner mit zusätzlichen Sprachdateien (`*.po`), siehe „Sprachen und Sprachdateien“ (nur in der Datei, braucht einen Neustart) |
 | `modules` | alle an | Funktionen ein- oder ausschalten, siehe unten |
@@ -42,6 +42,12 @@ Ein Beispiel liegt in `config.example.yaml`, eine Vorlage für den Server in `de
 | Abstand in Stunden | Datensicherung | 0 (aus) oder 1 bis 720 |
 | Neueste Archive, dazu je Woche, dazu je Monat | Datensicherung | 1 bis 365, 0 bis 104 und 0 bis 120 (0 = Stufe aus) |
 | Passwort für die Verschlüsselung | Datensicherung | 12 bis 200 Zeichen, zweimal eingeben; leer = unverändert; Haken = Verschlüsselung aus |
+| Sperrliste: Dauer der Sperre (Tage) | Sperrliste | 1 bis 3650 (Standard 30) |
+| Sperrliste: kurze Sperren bis zur Aufnahme | Sperrliste | 1 bis 20 (Standard 3) |
+| Sperrliste: Zeitfenster (Stunden) | Sperrliste | 1 bis 168 (Standard 24) |
+| Festplatte: Warnung ab (Prozent belegt) | Überwachung und Läufe | 0 (aus) oder 1 bis 99 (Standard 80); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
+| Festplatte: dringend ab (Prozent belegt) | Überwachung und Läufe | 0 (aus) oder 1 bis 99, muss über der Warnschwelle liegen (Standard 90); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
+| Festplatte: mindestens frei vor einem Lauf (MiB) | Überwachung und Läufe | 0 (nicht prüfen) oder 1 bis 1048576 (Standard 500) |
 | Upload: Haken, Art des Ziels (SFTP oder WebDAV) | Datensicherung | Es ist immer ein Ziel aktiv; die Felder der anderen Art bleiben gespeichert |
 | Upload per SFTP: Server, Port, Benutzer, Zielordner, Fingerabdruck, Passwort | Datensicherung | Server: Name oder IPv4-Adresse; Zielordner mit „/“ am Anfang absolut, sonst ab dem Heimordner; Fingerabdruck `SHA256:…` (Pflicht); Passwort leer = SSH-Schlüssel des Servers |
 | Upload per WebDAV: Adresse des Zielordners, Benutzer, Passwort | Datensicherung | Nur `https://`, ohne Benutzerangabe, Abfrage und „..“, höchstens 300 Zeichen; Benutzer ohne Doppelpunkt; Passwort bis 200 Zeichen (leer = unverändert) |
@@ -57,7 +63,7 @@ Ein Beispiel liegt in `config.example.yaml`, eine Vorlage für den Server in `de
 
 - Geänderte Werte sind mit „geändert“ markiert, daneben steht der Datei-Wert. „Auf Datei-Werte zurücksetzen“ verwirft alle Änderungen, außer dem Backup-Passwort (es gibt keinen Datei-Wert dafür, und die Sicherungen würden sonst stillschweigend unverschlüsselt) und den E-Mail-Angaben (SMTP-Server, Zugangsdaten, Absender, Zusammenfassung; auch dafür gibt es keinen Datei-Wert). Das Backup-Passwort gibt es nur im Web-UI, nicht in der Konfigurationsdatei. Es liegt im Klartext in der Tabelle `app_settings`.
 - Passwörter werden nie angezeigt. Ein leeres Feld lässt den Wert unverändert, ein Haken entfernt ihn. Im Dienst-Log stehen nur die Namen der geänderten Einstellungen, nie die Werte. Die Kanäle für Meldungen (ntfy, Webhook), die Auswahl der Meldungen und die Ruhezeiten stellt jeder Benutzer unter „Mein Konto → Meldungen an mich“ ein (siehe [Benutzerhandbuch](benutzerhandbuch.md#benachrichtigungen)); die früheren gemeinsamen Einstellungen `ntfy_url`, `webhook_url` und `notify_language` gelten nicht mehr.
-- Die Tests stehen unter dem Formular und gehören zum jeweiligen Reiter: Unter „E-Mail“ „Zusammenfassung jetzt senden“ (die Testnachricht gibt es unter „Mein Konto“), unter „Datensicherung“ „SFTP-Zugang testen“ oder „WebDAV-Zugang testen“ (nur mit eingerichtetem Ziel), die beiden anderen Reiter haben keine. „Mailserver prüfen“ steht im Bereich „E-Mail“ selbst. „Auf Datei-Werte zurücksetzen“ gilt für alle Reiter und erscheint auf jedem, sobald es eine Änderung gibt.
+- Die Tests stehen unter dem Formular und gehören zum jeweiligen Reiter: Unter „E-Mail“ „Zusammenfassung jetzt senden“ (die Testnachricht gibt es unter „Mein Konto“), unter „Datensicherung“ „SFTP-Zugang testen“ oder „WebDAV-Zugang testen“ (nur mit eingerichtetem Ziel), die anderen Reiter haben keine. „Mailserver prüfen“ steht im Bereich „E-Mail“ selbst. „Auf Datei-Werte zurücksetzen“ gilt für alle Reiter und erscheint auf jedem, sobald es eine Änderung gibt.
 - Das Modul `notifications` hat Vorrang: ist es aus, wird auch bei eingetragenem Kanal nichts gesendet.
 
 ### Aufbewahrung der Archive (gestaffelt)
@@ -145,7 +151,7 @@ Ein ausgeschaltetes Modul läuft nicht im Hintergrund (z. B. keine Erreichbarkei
 
 | Modul | Wirkung, wenn aus |
 |---|---|
-| `monitoring` | keine Erreichbarkeitsprüfung, kein Alarm. Weg sind auch die Anzeige der Erreichbarkeit auf Karten und in der Hostliste, die Kachel „Nicht erreichbar“, die Karten „Erreichbarkeit“ und „Antwortzeit“ im Verlauf und die Zahlen dazu in der Zusammenfassungs-E-Mail |
+| `monitoring` | keine Erreichbarkeitsprüfung, kein Alarm. Weg sind auch die Anzeige der Erreichbarkeit auf Karten und in der Hostliste, die Kachel „Nicht erreichbar“, die Karten „Erreichbarkeit“ und „Antwortzeit“ im Verlauf und die Zahlen dazu in der Zusammenfassungs-E-Mail. Auch die Auslastung der Hosts (Marken auf den Karten, Abschnitt im Info-Fenster, `load` in der API, `upgrader_host_load_*` in `/metrics`) hängt an diesem Modul: Sie wird bei der Erreichbarkeitsprüfung gelesen |
 | `docker` | keine Docker-Compose-Updates. Weg sind auch die Zeilen „Docker-Compose-Update“ und „Images“, die Kachel „Docker-Updates“, die Knöpfe „Docker-Updates starten“ und „Docker-Compose-Update jetzt“, der Abschnitt im Hostformular, die Karte „Geladene Docker-Images“ im Verlauf, der Filter „Docker-Compose-Update“ in der Läufe-Liste, die Docker-Teile des Info-Fensters und die Docker-Zeilen der Zusammenfassungs-E-Mail |
 | `mailcow` | keine Mailcow-Updates. Weg sind auch die Zeilen „Mailcow-Update“ und „Mailcow: …“, die Knöpfe „Mailcow-Updates starten“ und „Mailcow-Update jetzt“, der Abschnitt im Hostformular, der Filter „Mailcow-Update“ in der Läufe-Liste, die Mailcow-Teile des Info-Fensters und der Hinweis in der Zusammenfassungs-E-Mail |
 | `notifications` | es wird nichts gesendet (ntfy, Webhook, E-Mail, auch keine Zusammenfassung) |
