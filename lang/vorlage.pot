@@ -4626,3 +4626,141 @@ msgstr ""
 
 msgid "Mindestplatz vor Läufen"
 msgstr ""
+
+msgid "Angreifer – Server Upgrader"
+msgstr ""
+
+msgid "Angreifer"
+msgstr ""
+
+msgid "Adressen, die fail2ban auf den Hosts gesperrt hat. Das Programm fragt sie bei jeder Erreichbarkeitsprüfung ab und behält sie {0} Tage nach der letzten Sperre, auch wenn fail2ban sie längst wieder freigegeben hat. Es kommen nur öffentliche Adressen in die Liste, keine von der Ausnahmeliste („Gesperrte Adressen“). Auf den Hosts wird nichts gesperrt oder geändert. Die Aufbewahrung steht unter „Einstellungen → Überwachung und Läufe“."
+msgstr ""
+
+msgid "Die Angreiferliste ist aus: Sie braucht das Modul „Erreichbarkeitsprüfung“ und eine Aufbewahrung von mindestens 1 Tag. Vorhandene Einträge bleiben stehen, bis ein Administrator sie löscht."
+msgstr ""
+
+msgid "Adressen in der Liste"
+msgstr ""
+
+msgid "gerade gesperrt"
+msgstr ""
+
+msgid "auf mehreren Hosts"
+msgstr ""
+
+msgid "Adresse, Host oder Jail suchen"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Alle Adressen"
+msgstr ""
+
+msgid "Nur auf mehreren Hosts"
+msgstr ""
+
+msgid "Nur gerade gesperrte"
+msgstr ""
+
+msgid "Noch keine Adresse in der Liste"
+msgstr ""
+
+msgid "Sobald fail2ban auf einem Host eine öffentliche Adresse sperrt, erscheint sie hier. Unten steht, ob sich die Hosts abfragen lassen."
+msgstr ""
+
+msgid "Nichts gefunden"
+msgstr ""
+
+msgid "Zu diesem Suchtext und Filter gibt es keine Adresse."
+msgstr ""
+
+msgid "Jails"
+msgstr ""
+
+msgid "Sperrungen"
+msgstr ""
+
+msgid "Erste Sperre"
+msgstr ""
+
+msgid "Letzte Sperre"
+msgstr ""
+
+msgid "mehrere Hosts"
+msgstr ""
+
+msgid "Adresse aus der Liste löschen? Sie kommt wieder hinein, sobald fail2ban sie erneut sperrt."
+msgstr ""
+
+msgid "Gezeigt werden die {0} zuletzt gesperrten von {1} passenden Adressen. Die Textliste enthält alle."
+msgstr ""
+
+msgid "Textliste"
+msgstr ""
+
+msgid "Ein Netz je Zeile (IPv4 als /32, IPv6 als /64), zum Beispiel zum Einlesen in eine Firewall. Es gelten der Suchtext und der Filter von oben."
+msgstr ""
+
+msgid "Textliste herunterladen"
+msgstr ""
+
+msgid "Die ganze Liste löschen? Das lässt sich nicht rückgängig machen."
+msgstr ""
+
+msgid "Ganze Liste löschen"
+msgstr ""
+
+msgid "Abfrage der Hosts"
+msgstr ""
+
+msgid "Der Stand der letzten Abfrage von fail2ban je Host. Hosts ohne fail2ban oder ohne die sudo-Regel werden nur etwa einmal in der Stunde wieder gefragt. Nach einem Neustart des Programms füllt sich die Tabelle innerhalb weniger Minuten."
+msgstr ""
+
+msgid "Noch keine Abfrage seit dem Start."
+msgstr ""
+
+msgid "Stand"
+msgstr ""
+
+msgid "Angreiferliste (fail2ban)"
+msgstr ""
+
+msgid "Bei jeder Erreichbarkeitsprüfung fragt das Programm auf den Hosts ab, welche Adressen fail2ban gerade sperrt, und führt darüber Buch. Die Liste steht unter <a href=\"/attackers\">Verwaltung → Angreifer</a>. Auf den Hosts braucht der SSH-Benutzer dafür eine sudo-Regel (siehe docs/eingeschraenkte-rechte.md)."
+msgstr ""
+
+msgid "Aufbewahrung (Tage nach der letzten Sperre)"
+msgstr ""
+
+msgid "So lange bleibt eine Adresse in der Liste, nachdem fail2ban sie zuletzt gesperrt hatte. 0 = fail2ban nicht abfragen (vorhandene Einträge bleiben, bis ein Administrator sie löscht). Standard: {0}"
+msgstr ""
+
+msgid "Adresse aus der Angreiferliste gelöscht"
+msgstr ""
+
+msgid "Angreiferliste geleert"
+msgstr ""
+
+msgid "Angreiferliste heruntergeladen"
+msgstr ""
+
+msgid "Adresse {0} aus der Angreiferliste gelöscht"
+msgstr ""
+
+msgid "Die Antwort war unvollständig."
+msgstr ""
+
+msgid "Angreiferliste: Aufbewahrung (Tage)"
+msgstr ""
+
+msgid "{0} Jails, {1} Adressen gerade gesperrt"
+msgstr ""
+
+msgid "fail2ban ist nicht installiert"
+msgstr ""
+
+msgid "Keine Berechtigung: die sudo-Regel für fail2ban-client fehlt (siehe Doku)"
+msgstr ""
+
+msgid "fail2ban lässt sich nicht abfragen"
+msgstr ""

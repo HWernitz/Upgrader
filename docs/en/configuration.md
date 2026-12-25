@@ -50,6 +50,7 @@ An example is in `config.example.yaml`, a template for the server in `deploy/con
 | Disk: warning from (percent used) | Monitoring and runs | 0 (off) or 1 to 99 (default 80); only visible with the module "reachability check" |
 | Disk: urgent from (percent used) | Monitoring and runs | 0 (off) or 1 to 99, must be above the warning threshold (default 90); only visible with the module "reachability check" |
 | Disk: minimum free before a run (MiB) | Monitoring and runs | 0 (do not check) or 1 to 1048576 (default 500) |
+| Attacker list: retention (days after the last block) | Monitoring and runs | 0 (do not query fail2ban) or 1 to 3650 (default 90); only visible with the module "reachability check" |
 | Upload: tick, kind of target (SFTP or WebDAV) | Backup | One target is always active; the fields of the other kind stay stored |
 | Upload via SFTP: server, port, user, target folder, fingerprint, password | Backup | Server: name or IPv4 address; target folder absolute with "/" at the start, otherwise from the home folder; fingerprint `SHA256:…` (required); password empty = the server's SSH key |
 | Upload via WebDAV: address of the target folder, user, password | Backup | Only `https://`, without user info, query and "..", at most 300 characters; user without colon; password up to 200 characters (empty = unchanged) |

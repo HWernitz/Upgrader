@@ -48,6 +48,7 @@ Ein Beispiel liegt in `config.example.yaml`, eine Vorlage für den Server in `de
 | Festplatte: Warnung ab (Prozent belegt) | Überwachung und Läufe | 0 (aus) oder 1 bis 99 (Standard 80); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
 | Festplatte: dringend ab (Prozent belegt) | Überwachung und Läufe | 0 (aus) oder 1 bis 99, muss über der Warnschwelle liegen (Standard 90); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
 | Festplatte: mindestens frei vor einem Lauf (MiB) | Überwachung und Läufe | 0 (nicht prüfen) oder 1 bis 1048576 (Standard 500) |
+| Angreiferliste: Aufbewahrung (Tage nach der letzten Sperre) | Überwachung und Läufe | 0 (fail2ban nicht abfragen) oder 1 bis 3650 (Standard 90); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
 | Upload: Haken, Art des Ziels (SFTP oder WebDAV) | Datensicherung | Es ist immer ein Ziel aktiv; die Felder der anderen Art bleiben gespeichert |
 | Upload per SFTP: Server, Port, Benutzer, Zielordner, Fingerabdruck, Passwort | Datensicherung | Server: Name oder IPv4-Adresse; Zielordner mit „/“ am Anfang absolut, sonst ab dem Heimordner; Fingerabdruck `SHA256:…` (Pflicht); Passwort leer = SSH-Schlüssel des Servers |
 | Upload per WebDAV: Adresse des Zielordners, Benutzer, Passwort | Datensicherung | Nur `https://`, ohne Benutzerangabe, Abfrage und „..“, höchstens 300 Zeichen; Benutzer ohne Doppelpunkt; Passwort bis 200 Zeichen (leer = unverändert) |

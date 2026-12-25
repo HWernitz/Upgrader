@@ -239,6 +239,20 @@ Never blocked automatically are non-public addresses (home network, Docker netwo
 
 **Setting the values:** Under "Administration → Settings → Blocklist" administrators set three numbers: the **block duration** in days (1 to 3650, default 30), how many **short lockouts** it takes to be added (1 to 20, default 3; 1 means already the first time) and the **time window** in hours in which they count (1 to 168, default 24). The values apply immediately, but only to new blocks and extensions: entries already on the list keep their end. Lowering the values therefore releases nobody; delete the entry for that. "Reset to file values" restores 30 / 3 / 24. There is no switch to turn the list off; for the mildest setting use 20 short lockouts.
 
+## Attackers (administrators)
+
+Under "Administration → Attackers" you find the attacker list: the addresses that `fail2ban` blocks on your hosts. `fail2ban` forgets a block as soon as its ban time is over (often 10 minutes to an hour). So at every reachability check (default every 5 minutes) the program asks over SSH what is blocked right now and keeps a record. This builds a list of your own that reaches back much further.
+
+- **What is read:** `fail2ban-client status` and `fail2ban-client status JAIL`, read only. The program does not block or unblock anything on the hosts. The query uses a second SSH connection, and on the hosts the SSH user needs a sudo rule for it (`UPG_F2B`, see [Restricted rights](restricted-rights.md)). Hosts without fail2ban or without the rule keep running normally and are only asked again about once an hour.
+- **What the list shows:** For each address the hosts and jails where it stood out, the number of bans (a new one counts when the address was not blocked at the previous query), the first and last block, and whether it is blocked right now. "Several hosts" marks addresses that stood out on at least two hosts.
+- **What does not get in:** Non-public addresses (home network, Docker network, loopback) and addresses on the exception list under "Blocked addresses".
+- **Search and filter:** The search text applies to address, host and jail. The filter shows only addresses on several hosts or only those blocked right now. The page shows the 500 most recently blocked addresses.
+- **Download the text list:** One network per line (IPv4 as `/32`, IPv6 as `/64`), for example to import into a firewall. The search text and filter of the page apply; the download is recorded in the audit log.
+- **Delete:** "Delete" removes an address from the list (it comes back as soon as fail2ban blocks it again), "Delete whole list" empties it.
+- **Querying the hosts:** The table at the bottom shows the result of the last query per host: jails and blocked addresses, "fail2ban is not installed", "No permission" (the sudo rule is missing) or an error. It fills up again within a few minutes after the program restarts.
+
+**Retention:** Under "Settings → Monitoring and runs → Attacker list (fail2ban)" you set how many days an address stays in the list after its last block (default 90, at most 3650). **0 turns the query off**; existing entries then stay until an administrator deletes them. IP addresses are personal data, so choose the period as short as it is useful. The list needs the "Reachability check" module.
+
 ## About (operators and administrators)
 
 Under "Administration → About" you see which versions are in use and how heavily the machine is currently loaded, useful for error reports and for looking up what the running program was built with:

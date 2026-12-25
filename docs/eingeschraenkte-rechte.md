@@ -39,8 +39,9 @@ Cmnd_Alias UPG_APT    = /usr/bin/env DEBIAN_FRONTEND\=noninteractive NEEDRESTART
 Cmnd_Alias UPG_DOCKER = /usr/bin/docker *
 Cmnd_Alias UPG_BOOT   = /usr/sbin/reboot, /sbin/reboot
 Cmnd_Alias UPG_MAIL   = /opt/mailcow-dockerized/update.sh --force, /opt/mailcow-dockerized/update.sh --check
+Cmnd_Alias UPG_F2B    = /usr/bin/fail2ban-client status, /usr/bin/fail2ban-client status *
 
-upgrader-remote ALL=(root) NOPASSWD: UPG_APT, UPG_DOCKER, UPG_BOOT, UPG_MAIL
+upgrader-remote ALL=(root) NOPASSWD: UPG_APT, UPG_DOCKER, UPG_BOOT, UPG_MAIL, UPG_F2B
 ```
 
 Passe an, was du auf dem Host nicht brauchst:
@@ -49,7 +50,10 @@ Passe an, was du auf dem Host nicht brauchst:
 |---|---|---|
 | nur apt | `UPG_APT`, `UPG_BOOT` | `UPG_DOCKER`, `UPG_MAIL` |
 | apt und Docker Compose | `UPG_APT`, `UPG_DOCKER`, `UPG_BOOT` | `UPG_MAIL` |
-| Mailcow | alle vier (Pfad in `UPG_MAIL` anpassen) | nichts |
+| Mailcow | `UPG_APT`, `UPG_DOCKER`, `UPG_BOOT`, `UPG_MAIL` (Pfad in `UPG_MAIL` anpassen) | nichts |
+| fail2ban (Angreiferliste) | zusätzlich `UPG_F2B` | `UPG_F2B`, wenn auf dem Host kein fail2ban läuft |
+
+**`UPG_F2B` (nur für die Angreiferliste):** Die Angreiferliste (Seite „Verwaltung → Angreifer“) liest bei jeder Erreichbarkeitsprüfung mit `sudo -n /usr/bin/fail2ban-client status` und `sudo -n /usr/bin/fail2ban-client status JAIL`, welche Adressen fail2ban sperrt. Das sind reine Lesebefehle; das Programm sperrt oder entsperrt nichts. `sudo` ist nötig, weil der Socket von fail2ban root gehört. Ohne die Regel zeigt die Seite beim Host „Keine Berechtigung“, alles andere läuft normal weiter. Wer es enger will, ersetzt `status *` durch die einzelnen Jails (`/usr/bin/fail2ban-client status sshd, /usr/bin/fail2ban-client status nginx-http-auth`). Ob und wo `fail2ban-client` liegt, zeigt `command -v fail2ban-client` (Debian und Ubuntu: `/usr/bin/fail2ban-client`). Meldet sich der Benutzer als `root` an, braucht es keine Regel.
 
 Hinweise zur Schreibweise: In `sudoers` müssen die Zeichen `=`, `:` und `,` in Befehlsargumenten mit `\` geschützt werden, daher `DEBIAN_FRONTEND\=noninteractive` und `DPkg\:\:Lock…`. Prüfe die Datei mit `sudo visudo -cf /etc/sudoers.d/upgrader-remote` und setze die Rechte auf `440` (`visudo` tut das selbst).
 
