@@ -4633,9 +4633,6 @@ msgstr ""
 msgid "Angreifer"
 msgstr ""
 
-msgid "Adressen, die fail2ban auf den Hosts gesperrt hat. Das Programm fragt sie bei jeder Erreichbarkeitsprüfung ab und behält sie {0} Tage nach der letzten Sperre, auch wenn fail2ban sie längst wieder freigegeben hat. Es kommen nur öffentliche Adressen in die Liste, keine von der Ausnahmeliste („Gesperrte Adressen“). Auf den Hosts wird nichts gesperrt oder geändert. Die Aufbewahrung steht unter „Einstellungen → Überwachung und Läufe“."
-msgstr ""
-
 msgid "Die Angreiferliste ist aus: Sie braucht das Modul „Erreichbarkeitsprüfung“ und eine Aufbewahrung von mindestens 1 Tag. Vorhandene Einträge bleiben stehen, bis ein Administrator sie löscht."
 msgstr ""
 
@@ -4666,9 +4663,6 @@ msgstr ""
 msgid "Noch keine Adresse in der Liste"
 msgstr ""
 
-msgid "Sobald fail2ban auf einem Host eine öffentliche Adresse sperrt, erscheint sie hier. Unten steht, ob sich die Hosts abfragen lassen."
-msgstr ""
-
 msgid "Nichts gefunden"
 msgstr ""
 
@@ -4688,9 +4682,6 @@ msgid "Letzte Sperre"
 msgstr ""
 
 msgid "mehrere Hosts"
-msgstr ""
-
-msgid "Adresse aus der Liste löschen? Sie kommt wieder hinein, sobald fail2ban sie erneut sperrt."
 msgstr ""
 
 msgid "Gezeigt werden die {0} zuletzt gesperrten von {1} passenden Adressen. Die Textliste enthält alle."
@@ -4714,25 +4705,13 @@ msgstr ""
 msgid "Abfrage der Hosts"
 msgstr ""
 
-msgid "Der Stand der letzten Abfrage von fail2ban je Host. Hosts ohne fail2ban oder ohne die sudo-Regel werden nur etwa einmal in der Stunde wieder gefragt. Nach einem Neustart des Programms füllt sich die Tabelle innerhalb weniger Minuten."
-msgstr ""
-
 msgid "Noch keine Abfrage seit dem Start."
 msgstr ""
 
 msgid "Stand"
 msgstr ""
 
-msgid "Angreiferliste (fail2ban)"
-msgstr ""
-
-msgid "Bei jeder Erreichbarkeitsprüfung fragt das Programm auf den Hosts ab, welche Adressen fail2ban gerade sperrt, und führt darüber Buch. Die Liste steht unter <a href=\"/attackers\">Verwaltung → Angreifer</a>. Auf den Hosts braucht der SSH-Benutzer dafür eine sudo-Regel (siehe docs/eingeschraenkte-rechte.md)."
-msgstr ""
-
 msgid "Aufbewahrung (Tage nach der letzten Sperre)"
-msgstr ""
-
-msgid "So lange bleibt eine Adresse in der Liste, nachdem fail2ban sie zuletzt gesperrt hatte. 0 = fail2ban nicht abfragen (vorhandene Einträge bleiben, bis ein Administrator sie löscht). Standard: {0}"
 msgstr ""
 
 msgid "Adresse aus der Angreiferliste gelöscht"
@@ -4763,4 +4742,67 @@ msgid "Keine Berechtigung: die sudo-Regel für fail2ban-client fehlt (siehe Doku
 msgstr ""
 
 msgid "fail2ban lässt sich nicht abfragen"
+msgstr ""
+
+msgid "Adressen, die fail2ban oder Mailcow auf den Hosts gesperrt hat. Das Programm fragt sie bei jeder Erreichbarkeitsprüfung ab und behält sie {0} Tage nach der letzten Sperre, auch wenn sie dort längst wieder freigegeben sind. Es kommen nur öffentliche Adressen in die Liste, keine von der Ausnahmeliste („Gesperrte Adressen“). Auf den Hosts wird nichts gesperrt oder geändert. Die Aufbewahrung steht unter „Einstellungen → Überwachung und Läufe“."
+msgstr ""
+
+msgid "Sobald fail2ban oder Mailcow auf einem Host eine öffentliche Adresse sperrt, erscheint sie hier. Unten steht, ob sich die Hosts abfragen lassen."
+msgstr ""
+
+msgid "Adresse aus der Liste löschen? Sie kommt wieder hinein, sobald sie erneut gesperrt wird."
+msgstr ""
+
+msgid "Der Stand der letzten Abfrage je Host: fail2ban per SSH, Mailcow über die beim Host eingetragene Sperrliste. Hosts ohne fail2ban oder ohne die sudo-Regel werden nur etwa einmal in der Stunde wieder gefragt. Nach einem Neustart des Programms füllt sich die Tabelle innerhalb weniger Minuten."
+msgstr ""
+
+msgid "Angreiferliste: Sperrliste von Mailcow"
+msgstr ""
+
+msgid "Adresse der Sperrliste"
+msgstr ""
+
+msgid "Angreiferliste (fail2ban und Mailcow)"
+msgstr ""
+
+msgid "Bei jeder Erreichbarkeitsprüfung fragt das Programm auf den Hosts ab, welche Adressen fail2ban (per SSH) oder Mailcow (über die beim Host eingetragene Sperrliste) gerade sperrt, und führt darüber Buch. Die Liste steht unter <a href=\"/attackers\">Verwaltung → Angreifer</a>. Für fail2ban braucht der SSH-Benutzer auf den Hosts eine sudo-Regel (siehe docs/eingeschraenkte-rechte.md)."
+msgstr ""
+
+msgid "So lange bleibt eine Adresse in der Liste, nachdem sie zuletzt gesperrt war. 0 = fail2ban und Mailcow nicht abfragen (vorhandene Einträge bleiben, bis ein Administrator sie löscht). Standard: {0}"
+msgstr ""
+
+msgid "Ungültige Adresse der Mailcow-Sperrliste (nur https://, Pfad /f2b-banlist?id=… oder /api/v1/get/fail2ban/banlist/…)."
+msgstr ""
+
+msgid "Der Server leitet um ({0}). Weiterleitungen werden nicht verfolgt, trage die endgültige Adresse ein."
+msgstr ""
+
+msgid "Zugriff verboten (403): die Adresse oder die ID stimmt nicht."
+msgstr ""
+
+msgid "Nicht gefunden (404): Adresse prüfen. In Mailcow muss „Manage Fail2Ban externally“ eingeschaltet sein; wurde die ID neu erzeugt, gilt die alte nicht mehr."
+msgstr ""
+
+msgid "Die Antwort ist zu groß."
+msgstr ""
+
+msgid "Die Antwort ist keine Liste von Adressen."
+msgstr ""
+
+msgid "{0} Adressen gerade gesperrt (Sperrliste von Mailcow)"
+msgstr ""
+
+msgid "{0} Netze übersprungen (nur einzelne Adressen werden übernommen)"
+msgstr ""
+
+msgid "Die Sperrliste von Mailcow lässt sich nicht abfragen"
+msgstr ""
+
+msgid "Mailcow-Sperrliste"
+msgstr ""
+
+msgid "Nur für Mailcow-Hosts: Mailcow sperrt mit dem eigenen Netfilter, nicht mit fail2ban. Mit der Adresse seiner Sperrliste fließen die Sperren von Mailcow zusätzlich in die Angreiferliste."
+msgstr ""
+
+msgid "In Mailcow unter „Fail2ban parameters“ (Konfiguration → Konfiguration & Details → Konfiguration) den Punkt „Manage Fail2Ban externally“ einschalten und die angezeigte Adresse hier eintragen. Leer lassen, wenn die Sperren von Mailcow nicht gelesen werden sollen. fail2ban wird auf dem Host wie bei jedem anderen Host abgefragt, wenn es dort läuft. Die ID in der Adresse ist das einzige Geheimnis der Liste."
 msgstr ""

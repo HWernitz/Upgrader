@@ -1,6 +1,6 @@
 # Documentation (English)
 
-*English translation of [README.md](../README.md). Version 0.5.7, as of 2026-12-25. If the English and German versions differ, the German version is authoritative.*
+*English translation of [README.md](../README.md). Version 0.5.8, as of 2026-12-25. If the English and German versions differ, the German version is authoritative.*
 
 | Document | For whom | Contents |
 |---|---|---|
