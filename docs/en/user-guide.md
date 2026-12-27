@@ -249,10 +249,66 @@ Under "Administration → Attackers" you find the attacker list: the addresses t
 - **What does not get in:** Non-public addresses (home network, Docker network, loopback) and addresses on the exception list under "Blocked addresses".
 - **Search and filter:** The search text applies to address, host and jail. The filter shows only addresses on several hosts or only those blocked right now. The page shows the 500 most recently blocked addresses.
 - **Download the text list:** One network per line (IPv4 as `/32`, IPv6 as `/64`), for example to import into a firewall. The search text and filter of the page apply; the download is recorded in the audit log.
+- **Lists for firewalls:** Below the text list you create lists that a firewall fetches by itself (see below). The module `fail2ban` (Settings → Modules) switches the attacker list, with its query and lists, on or off as a whole.
 - **Delete:** "Delete" removes an address from the list (it comes back as soon as fail2ban blocks it again), "Delete whole list" empties it.
 - **Querying the hosts:** The table at the bottom shows the result of the last query per host: jails and blocked addresses, "fail2ban is not installed", "No permission" (the sudo rule is missing) or an error. It fills up again within a few minutes after the program restarts.
 
 **Retention:** Under "Settings → Monitoring and runs → Attacker list (fail2ban and Mailcow)" you set how many days an address stays in the list after its last block (default 90, at most 3650). **0 turns the query off**; existing entries then stay until an administrator deletes them. IP addresses are personal data, so choose the period as short as it is useful. The list needs the "Reachability check" module.
+
+### Using lists for firewalls
+
+A **list for firewalls** is the attacker list as a text list under a secret address (`https://upgrader.example.org/feed/fl_…`) that a firewall fetches by itself at a fixed interval. The program never writes to a firewall and holds no credentials for one.
+
+**Create:** On the page "Attackers", in the section "Lists for firewalls" under "New list", give a name and pick the rules: address family (IPv4, IPv6 or both), how many days ago the last ban may be at most (default 30, 0 = unlimited), on how many hosts the address must have stood out, the maximum number of entries (default 10,000, at most 100,000; firewalls have upper limits for aliases, so the list keeps the most recently banned) and whether only currently banned addresses go in. Up to 20 lists are possible, for example one for OPNsense and a stricter one for a gateway.
+
+**The address is shown only once:** After creating, the page shows the address a single time (with "Copy"). Only its hash is stored in the database. If the address is lost, "New address" creates a new one; the old one then stops working. "Delete" removes the list. The full address with `https://…` is shown only if the "Address of this web UI" is set under "Settings → Email"; otherwise the page shows just the path `/feed/fl_…`.
+
+**Content:** One line per network, IPv4 as `/32`, IPv6 as `/64`, without duplicates; addresses on the exception list and non-public addresses are left out. The table shows for each list when it was last fetched and how many addresses it had then. Creating, deleting and a new address are in the audit log, the individual fetches are not.
+
+**OPNsense:**
+1. Under "Firewall → Aliases" create a new alias of type **URL Table (IPs)** with the address of the list as content. The alias fetches the file again at an adjustable interval (refresh frequency); OPNsense does not keep very short intervals reliably, an interval of one hour or more is usual.
+2. Create a rule (for example under "Firewall → Rules → WAN") that blocks traffic **from** this alias, and place it above the allow rules.
+3. On the page "Attackers" check that the list was fetched ("Last fetched").
+
+**UniFi:** To our knowledge UniFi Network does not fetch a list from an address (checked when this page was written; a newer version may have changed that). A script that fetches the list on the gateway itself is possible. The following example is **not tested on a UniFi gateway**; it assumes that `curl`, `ipset` and `iptables` are available on the gateway, handles IPv4 only, and UniFi may overwrite changes made over SSH on an update or when settings are applied again:
+
+```sh
+#!/bin/sh
+# Fetches the list and swaps the ipset "upgrader_block" in one step.
+URL="https://upgrader.example.org/feed/fl_…"   # the address of the list
+SET=upgrader_block
+NEW=${SET}_new
+curl -fsS --max-time 30 "$URL" -o /tmp/upgrader-list.txt || exit 1
+ipset create "$SET" hash:net -exist
+ipset create "$NEW" hash:net -exist
+ipset flush "$NEW"
+grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' /tmp/upgrader-list.txt | while read -r net; do ipset add "$NEW" "$net" -exist; done
+ipset swap "$NEW" "$SET"
+ipset destroy "$NEW"
+for chain in INPUT FORWARD; do
+  iptables -C "$chain" -m set --match-set "$SET" src -j DROP 2>/dev/null || iptables -I "$chain" -m set --match-set "$SET" src -j DROP
+done
+```
+
+Run the script on a schedule on the gateway, for example hourly. The address of the list is in it in plain text: store the script readable only by the administrator.
+
+**Please note:** Whoever knows the address can read the list, but it contains only addresses, no credentials. A reverse proxy writes the address into its access log; protect that log like a password. A wrong address and a switched-off module answer like any unknown page ("not found").
+
+## fail2ban on the hosts (operators and administrators)
+
+Under "Administration → fail2ban" the program detects at the press of a button ("Detect services", per host) what runs on a host and which services `fail2ban` already protects. **The detection only reads; nothing is changed on the hosts by it.** Below it, administrators set up fail2ban: switch on jails, remove the program's file again and install fail2ban (see below).
+
+- **What is read:** the running system services (`systemctl list-units`, without sudo), the active jails (`fail2ban-client status`, rule `UPG_F2B`), the jails that `/etc/fail2ban/jail.conf` knows (a file anyone may read), and the running Docker containers with image and log driver (`docker ps -q` and `docker inspect`, rule `UPG_DOCKER`). `fail2ban-client` and `docker` run through `sudo -n` if the host requires it. **The detection needs no sudo rule of its own.** If one of the two rules is missing, the page shows "no permission" for that part and the other parts keep working (see [Restricted rights](restricted-rights.md)).
+- **How things are detected:** The program knows a good two dozen services (SSH, nginx, Apache, Postfix, Dovecot, MariaDB and MySQL, Vaultwarden, Nextcloud, Mailcow, …) and the jails fail2ban ships for them, and compares the running system services and the Docker containers with that. It recognises containers by their image (for example `jc21/nginx-proxy-manager`), not by their name. Whether a jail exists on the host it reads from the host's `jail.conf`.
+- **The state per service:** "Protected" (the jail is running). "Not protected" (the jail exists on the host and is switched off; or the service runs in a container, then fail2ban needs its log as a file on the host; or fail2ban ships no jail for it, as with Vaultwarden and Nextcloud, then it needs its own filter). "No jail" (this version of fail2ban does not know the jail), "fail2ban is missing", "Unknown" (the jails could not be read) and "Own protection" (Mailcow protects itself with its netfilter, see "Attackers"). What needs doing is at the top; "Other active jails" names the jails that belong to no detected service.
+- **Containers:** fail2ban reads files or the journal, not Docker's output directly. The table therefore names the container's log driver (`json-file`, `journald`, …).
+- **When it is detected:** only at the press of a button, not in the background. "Last detected" shows the state; after changes on the host press "Detect again". The assignment to jails is recalculated every time the page is opened. The result is stored per host in the database.
+- **Setting up (administrators only):** Below the table of a host that runs fail2ban are the jails the program can switch on, with checkboxes. Only jails that fail2ban ships itself are offered (SSH, nginx, Apache, Postfix, Dovecot, MariaDB and MySQL, …); Vaultwarden and Nextcloud need their own filters and are not part of it. Jails that exist on the host and are switched off are pre-ticked. Four values apply to the jails of the program's file: ban time (`bantime`, for example `1h` or `-1` for forever), observation period (`findtime`), failed attempts (`maxretry`) and exceptions (`ignoreip`: addresses and networks that are never banned; `127.0.0.1/8` and `::1` are always included). Empty means the fail2ban default. "This is what the file looks like" shows what would be written. **"Write and reload"** saves the values, writes the file, has fail2ban check the configuration, reloads it and verifies that the jails run. If a step goes wrong, the program restores the previous state of the file, reloads once more and shows what fail2ban reported; the same appears below as the state of the last setup. With no jail ticked it writes nothing and removes its file if there is one. After success the program detects the host again.
+- **The one file:** On the hosts the program changes only `/etc/fail2ban/jail.d/upgrader.local`. It starts with the marker `# Managed by server-upgrader` and contains per jail only `enabled = true` and the values above, never `[DEFAULT]`. Your own jails, `jail.local` and all other files stay untouched. If a file of the same name without the marker already exists, the program writes nothing and reports "foreign file". Anything written into the file by hand is lost the next time it is written; put your own jails in another file. "Remove file" deletes it and reloads fail2ban (the jails in it are switched off afterwards).
+- **Installing fail2ban (administrators only):** If the detection finds no fail2ban on a host, the button "Install fail2ban" is there. It runs `apt-get update` and `apt-get install fail2ban` (Debian and Ubuntu) in the background; the page updates itself while it runs and detects the host again afterwards. Then you switch on jails. The Debian package already switches on `sshd` itself.
+- **Sudo rules:** Setting up needs the rule `UPG_F2B_W` (see [Restricted rights](restricted-rights.md)), installing the existing `UPG_APT`. **The rule `UPG_F2B_W` is as powerful as `UPG_APT` and `UPG_DOCKER`:** whoever may write the file can make fail2ban run commands as root through an own action. Anyone who does not need setting up leaves it out; detection and the attacker list keep working without it, and the page then reports "No permission". Every setup, removal and installation appears in the audit log.
+- **What does not exist (yet):** jails for Vaultwarden and Nextcloud (own filters) and for services in containers (their log must be a file on the host). Firewalls fetch their lists under "Attackers"; the program enters nothing into firewalls.
+- **Who:** operators and administrators see the page and detect; viewers do not see it. Only administrators may set up, remove and install. The module `fail2ban` (Settings → Modules) switches the page off too. The page has no API endpoints.
 
 ## About (operators and administrators)
 

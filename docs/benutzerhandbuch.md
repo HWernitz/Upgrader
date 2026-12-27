@@ -246,10 +246,66 @@ Unter „Verwaltung → Angreifer“ steht die Angreiferliste: die Adressen, die
 - **Was nicht hineinkommt:** Nicht öffentliche Adressen (Heimnetz, Docker-Netz, Loopback) und Adressen auf der Ausnahmeliste unter „Gesperrte Adressen“.
 - **Suchen und filtern:** Der Suchtext gilt für Adresse, Host und Jail. Der Filter zeigt nur Adressen auf mehreren Hosts oder nur die gerade gesperrten. Die Seite zeigt die 500 zuletzt gesperrten Adressen.
 - **Textliste herunterladen:** Ein Netz je Zeile (IPv4 als `/32`, IPv6 als `/64`), zum Beispiel zum Einlesen in eine Firewall. Es gelten der Suchtext und der Filter der Seite; der Download steht im Audit-Log.
+- **Listen für Firewalls:** Unter der Textliste legst du Listen an, die eine Firewall selbst abholt (siehe unten). Das Modul `fail2ban` (Einstellungen → Module) schaltet die Angreiferliste samt Abfrage und Listen im Ganzen ein oder aus.
 - **Löschen:** „Löschen“ nimmt eine Adresse aus der Liste (sie kommt wieder, sobald fail2ban sie erneut sperrt), „Ganze Liste löschen“ leert sie.
 - **Abfrage der Hosts:** Die Tabelle unten zeigt je Host den Stand der letzten Abfrage: Jails und gesperrte Adressen, „fail2ban ist nicht installiert“, „Keine Berechtigung“ (die sudo-Regel fehlt) oder ein Fehler. Sie füllt sich nach einem Neustart des Programms innerhalb weniger Minuten.
 
 **Aufbewahrung:** Unter „Einstellungen → Überwachung und Läufe → Angreiferliste (fail2ban und Mailcow)“ steht, wie viele Tage eine Adresse nach ihrer letzten Sperre in der Liste bleibt (Standard 90, höchstens 3650). **0 schaltet die Abfrage aus**; vorhandene Einträge bleiben dann stehen, bis ein Administrator sie löscht. IP-Adressen sind personenbezogene Daten, wähle die Frist so kurz, wie sie dir nützt. Die Liste braucht das Modul „Erreichbarkeitsprüfung“.
+
+### Listen für Firewalls einbinden
+
+Eine **Liste für Firewalls** ist die Angreiferliste als Textliste unter einer geheimen Adresse (`https://upgrader.example.org/feed/fl_…`), die eine Firewall in einem festen Abstand selbst abholt. Das Programm schreibt nie in eine Firewall und kennt keine Zugangsdaten dazu.
+
+**Anlegen:** Auf der Seite „Angreifer“ im Abschnitt „Listen für Firewalls“ unter „Neue Liste“ einen Namen vergeben und die Regeln wählen: Adressfamilie (IPv4, IPv6 oder beide), wie viele Tage die letzte Sperre höchstens zurückliegt (Standard 30, 0 = unbegrenzt), auf wie vielen Hosts die Adresse aufgefallen sein muss, die Höchstzahl der Einträge (Standard 10 000, höchstens 100 000; Firewalls haben Obergrenzen für Aliase, dann behält die Liste die zuletzt gesperrten) und ob nur gerade gesperrte Adressen hineinkommen. Es sind bis zu 20 Listen möglich, zum Beispiel eine für OPNsense und eine strengere für ein Gateway.
+
+**Die Adresse steht nur einmal da:** Nach dem Anlegen zeigt die Seite die Adresse ein einziges Mal (mit „Kopieren“). In der Datenbank liegt nur ihr Hash. Ist die Adresse verloren, erzeugt „Neue Adresse“ eine neue; die alte gilt dann nicht mehr. „Löschen“ entfernt die Liste. Die volle Adresse mit `https://…` steht nur da, wenn unter „Einstellungen → E-Mail“ die „Adresse dieses Web-UI“ eingetragen ist; sonst zeigt die Seite nur den Pfad `/feed/fl_…`.
+
+**Inhalt:** Eine Zeile je Netz, IPv4 als `/32`, IPv6 als `/64`, ohne Doppelte; Adressen der Ausnahmeliste und nicht öffentliche Adressen fehlen. Die Tabelle zeigt je Liste, wann sie zuletzt abgeholt wurde und wie viele Adressen sie dabei hatte. Anlegen, Löschen und neue Adresse stehen im Audit-Log, die einzelnen Abholungen nicht.
+
+**OPNsense:**
+1. Unter „Firewall → Aliase“ einen neuen Alias anlegen, Typ **URL Table (IPs)**, als Inhalt die Adresse der Liste. Der Alias holt die Datei in einem einstellbaren Abstand neu (Aktualisierungsfrequenz); sehr kurze Abstände werden von OPNsense nicht zuverlässig eingehalten, ein Abstand von einer Stunde oder mehr ist üblich.
+2. Eine Regel anlegen (zum Beispiel unter „Firewall → Regeln → WAN“), die Verkehr **von** diesem Alias blockt, und sie über die Freigaben stellen.
+3. Auf der Seite „Angreifer“ prüfen, ob die Liste abgeholt wurde („Zuletzt abgeholt“).
+
+**UniFi:** UniFi Network holt nach unserem Kenntnisstand keine Liste von einer Adresse ab (geprüft bei der Entstehung dieser Seite; in einer neueren Version kann sich das geändert haben). Möglich ist ein Skript, das die Liste auf dem Gateway selbst abholt. Das folgende Beispiel ist **nicht auf einem UniFi-Gateway getestet**; es setzt voraus, dass auf dem Gateway `curl`, `ipset` und `iptables` verfügbar sind, behandelt nur IPv4, und Änderungen per SSH kann UniFi bei einem Update oder beim erneuten Anwenden der Einstellungen wieder überschreiben:
+
+```sh
+#!/bin/sh
+# Holt die Liste und tauscht den ipset „upgrader_block“ in einem Zug aus.
+URL="https://upgrader.example.org/feed/fl_…"   # die Adresse der Liste
+SET=upgrader_block
+NEW=${SET}_new
+curl -fsS --max-time 30 "$URL" -o /tmp/upgrader-list.txt || exit 1
+ipset create "$SET" hash:net -exist
+ipset create "$NEW" hash:net -exist
+ipset flush "$NEW"
+grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' /tmp/upgrader-list.txt | while read -r net; do ipset add "$NEW" "$net" -exist; done
+ipset swap "$NEW" "$SET"
+ipset destroy "$NEW"
+for chain in INPUT FORWARD; do
+  iptables -C "$chain" -m set --match-set "$SET" src -j DROP 2>/dev/null || iptables -I "$chain" -m set --match-set "$SET" src -j DROP
+done
+```
+
+Das Skript läuft zum Beispiel stündlich per Zeitplan auf dem Gateway. Die Adresse der Liste ist darin im Klartext: Skript nur für den Administrator lesbar ablegen.
+
+**Zu beachten:** Wer die Adresse kennt, kann die Liste lesen, sie enthält aber nur Adressen, keine Zugangsdaten. Ein Reverse-Proxy schreibt die Adresse in sein Zugriffsprotokoll; das Protokoll gehört deshalb ebenso geschützt wie ein Passwort. Eine falsche Adresse und das ausgeschaltete Modul antworten gleich wie jede unbekannte Seite („nicht gefunden“).
+
+## fail2ban auf den Hosts (Operatoren und Administratoren)
+
+Unter „Verwaltung → fail2ban“ erkennt das Programm auf Knopfdruck („Dienste erkennen“, je Host), was auf einem Host läuft und welche Dienste `fail2ban` schon schützt. **Die Erkennung liest nur, auf den Hosts wird dabei nichts geändert.** Darunter richten Administratoren fail2ban ein: Jails einschalten, die Datei des Programms wieder entfernen und fail2ban installieren (siehe unten).
+
+- **Was gelesen wird:** die laufenden Systemdienste (`systemctl list-units`, ohne sudo), die aktiven Jails (`fail2ban-client status`, Regel `UPG_F2B`), die Jails, die `/etc/fail2ban/jail.conf` kennt (eine Datei, die jeder lesen darf), und die laufenden Docker-Container mit Image und Protokolltreiber (`docker ps -q` und `docker inspect`, Regel `UPG_DOCKER`). `fail2ban-client` und `docker` laufen über `sudo -n`, wenn der Host es verlangt. **Die Erkennung braucht keine eigene sudo-Regel.** Fehlt eine der beiden Regeln, zeigt die Seite „keine Berechtigung“ für diesen Teil, die anderen Teile funktionieren weiter (siehe [Eingeschränkte Rechte](eingeschraenkte-rechte.md)).
+- **Wie erkannt wird:** Das Programm kennt gut zwei Dutzend Dienste (SSH, nginx, Apache, Postfix, Dovecot, MariaDB und MySQL, Vaultwarden, Nextcloud, Mailcow, …) und die Jails, die fail2ban dafür mitbringt, und vergleicht damit die laufenden Systemdienste und die Docker-Container. Container erkennt es am Image (zum Beispiel `jc21/nginx-proxy-manager`), nicht am Namen. Ob ein Jail auf dem Host vorhanden ist, liest es aus dessen `jail.conf`.
+- **Der Stand je Dienst:** „Geschützt“ (der Jail läuft). „Nicht geschützt“ (der Jail ist auf dem Host vorhanden und ausgeschaltet; oder der Dienst läuft im Container, dann braucht fail2ban dessen Protokoll als Datei auf dem Host; oder fail2ban bringt keinen Jail dafür mit, wie bei Vaultwarden und Nextcloud, dann braucht er einen eigenen Filter). „Kein Jail“ (diese Version von fail2ban kennt den Jail nicht), „fail2ban fehlt“, „Unbekannt“ (die Jails ließen sich nicht lesen) und „Eigener Schutz“ (Mailcow schützt sich mit seinem netfilter, siehe „Angreifer“). Was etwas zu tun gibt, steht oben; „Weitere aktive Jails“ nennt die Jails, die zu keinem erkannten Dienst gehören.
+- **Container:** fail2ban liest Dateien oder das Journal, nicht die Ausgabe von Docker direkt. Die Tabelle nennt deshalb den Protokolltreiber des Containers (`json-file`, `journald`, …).
+- **Wann erkannt wird:** nur auf Knopfdruck, nicht im Hintergrund. „Zuletzt erkannt“ zeigt den Stand; nach Änderungen auf dem Host „Neu erkennen“ drücken. Die Zuordnung zu den Jails wird bei jedem Aufruf der Seite neu berechnet. Das Ergebnis liegt je Host in der Datenbank.
+- **Einrichten (nur Administratoren):** Unter der Tabelle eines Hosts, auf dem fail2ban läuft, stehen die Jails, die das Programm einschalten kann, mit Haken. Es sind nur Jails, die fail2ban selbst mitbringt (SSH, nginx, Apache, Postfix, Dovecot, MariaDB und MySQL, …); Vaultwarden und Nextcloud brauchen eigene Filter und gehören nicht dazu. Vorangekreuzt sind die Jails, die auf dem Host vorhanden und ausgeschaltet sind. Dazu gibt es vier Werte, die für die Jails der Datei des Programms gelten: Sperrdauer (`bantime`, zum Beispiel `1h` oder `-1` für immer), Beobachtungszeitraum (`findtime`), Fehlversuche (`maxretry`) und Ausnahmen (`ignoreip`: Adressen und Netze, die nie gesperrt werden; `127.0.0.1/8` und `::1` stehen immer dabei). Leer heißt: die Vorgabe von fail2ban. „So sieht die Datei aus“ zeigt, was geschrieben würde. **„Schreiben und neu laden“** speichert die Werte, schreibt die Datei, lässt fail2ban die Konfiguration prüfen, lädt es neu und kontrolliert, dass die Jails laufen. Geht ein Schritt schief, stellt das Programm den früheren Stand der Datei wieder her, lädt noch einmal neu und zeigt, was fail2ban gemeldet hat; dasselbe steht darunter als Stand der letzten Einrichtung. Ohne Haken schreibt es nichts und entfernt seine Datei, falls es sie gibt. Nach Erfolg erkennt das Programm den Host neu.
+- **Die eine Datei:** Auf den Hosts ändert das Programm nur `/etc/fail2ban/jail.d/upgrader.local`. Sie beginnt mit der Marke `# Managed by server-upgrader` und enthält je Jail nur `enabled = true` und die Werte oben, nie `[DEFAULT]`. Eigene Jails, `jail.local` und alle anderen Dateien bleiben unberührt. Liegt dort schon eine Datei gleichen Namens ohne die Marke, schreibt das Programm nichts und meldet „fremde Datei“. Von Hand in die Datei geschriebenes geht beim nächsten Schreiben verloren; wer eigene Jails braucht, legt sie in eine andere Datei. „Datei entfernen“ löscht sie und lädt fail2ban neu (die Jails darin sind danach ausgeschaltet).
+- **fail2ban installieren (nur Administratoren):** Findet die Erkennung auf einem Host kein fail2ban, steht dort der Knopf „fail2ban installieren“. Er ruft `apt-get update` und `apt-get install fail2ban` auf (Debian und Ubuntu), im Hintergrund; die Seite aktualisiert sich selbst, solange es läuft, und erkennt den Host danach neu. Anschließend schaltest du Jails ein. Das Debian-Paket schaltet `sshd` schon selbst ein.
+- **Sudo-Regeln:** Das Einrichten braucht die Regel `UPG_F2B_W` (siehe [Eingeschränkte Rechte](eingeschraenkte-rechte.md)), das Installieren die vorhandene `UPG_APT`. **Die Regel `UPG_F2B_W` ist so mächtig wie `UPG_APT` und `UPG_DOCKER`:** Wer die Datei schreiben darf, kann fail2ban über eine eigene Aktion Befehle als root ausführen lassen. Wer das Einrichten nicht braucht, lässt sie weg; Erkennung und Angreiferliste laufen ohne sie weiter, die Seite meldet dann „Keine Berechtigung“. Jede Einrichtung, jedes Entfernen und jede Installation steht im Audit-Log.
+- **Was es (noch) nicht gibt:** Jails für Vaultwarden und Nextcloud (eigene Filter) und für Dienste in Containern (deren Protokoll muss als Datei auf dem Host liegen). Firewalls holen ihre Listen unter „Angreifer“ ab; das Programm trägt nichts in Firewalls ein.
+- **Wer:** Operatoren und Administratoren sehen die Seite und erkennen; Betrachter sehen sie nicht. Einrichten, Entfernen und Installieren dürfen nur Administratoren. Das Modul `fail2ban` (Einstellungen → Module) schaltet die Seite mit aus. Die Seite hat keine API-Endpunkte.
 
 ## Info (Operatoren und Administratoren)
 

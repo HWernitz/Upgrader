@@ -149,6 +149,7 @@ Functions can be switched off individually in the file (default: all on):
       two_factor: true
       api: true
       backup: true
+      fail2ban: true
 
 A module that is off does not run in the background (e.g. no reachability check), its area disappears from the overview, host list, host form, history, run list and info window (displays, buttons and filters, see table), and the corresponding runs are blocked. The settings of the hosts stay stored and apply again as soon as the module is on. At start, the log shows which modules are active. A module that is off also hides its settings (`notifications`: the sections "Notification" and "Email", the test buttons and "My account → Emails"; `monitoring`: the "Reachability check"; `backup`: the tab "Backup" with the upload test and the menu item "Backup"; `api`: the menu item "API access"). The pages themselves remain reachable via their address, with a notice: archives can then still be downloaded and restored, API accesses revoked. The stored values stay in the database and are available again after switching on. The file supplies the default. Under "Settings → Modules" the modules can be switched on and off during operation, this takes effect immediately and without a restart and overrides the file value (marked "changed", "Reset to file values" takes it back). A change in the file needs a restart.
 
@@ -161,6 +162,7 @@ A module that is off does not run in the background (e.g. no reachability check)
 | `two_factor` | new two-factor sign-ins cannot be set up. Whoever already has one stays protected and can turn it off |
 | `api` | the REST API under `/api/v1` answers every request with 404 and the error `api_disabled`, even with a valid token. The accesses stay stored, the page "API access" shows a notice |
 | `backup` | no automatic and no manual backup, no upload to the target (the button "Back up now" is omitted). Existing archives can still be downloaded and restored so that you never lock yourself out. The values under "Settings → Backup" stay stored |
+| `fail2ban` | no query of fail2ban and the Mailcow ban list, the pages "Attackers" and "fail2ban" (service detection and setup) and their menu entries are gone (the address answers "not found"), the section "Mailcow ban list" in the host form and the setting "Attacker list" disappear, and the lists for firewalls (`/feed/…`) are not served. The collected entries, the lists and the saved Mailcow addresses are kept and apply again once the module is on. The query runs together with the reachability check, so it also needs the module `monitoring` |
 
 The check for pending updates is not a module, it always runs.
 

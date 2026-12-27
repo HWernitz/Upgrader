@@ -147,6 +147,7 @@ Funktionen lassen sich in der Datei einzeln abschalten (Standard: alle an):
       two_factor: true
       api: true
       backup: true
+      fail2ban: true
 
 Ein ausgeschaltetes Modul läuft nicht im Hintergrund (z. B. keine Erreichbarkeitsprüfung), sein Bereich verschwindet aus Übersicht, Hostliste, Hostformular, Verlauf, Läufe-Liste und Info-Fenster (Anzeigen, Knöpfe und Filter, siehe Tabelle), und die zugehörigen Läufe sind gesperrt. Die Einstellungen der Hosts bleiben gespeichert und gelten wieder, sobald das Modul an ist. Beim Start steht im Log, welche Module aktiv sind. Ein ausgeschaltetes Modul blendet auch seine Einstellungen aus (`notifications`: die Abschnitte „Benachrichtigung“ und „E-Mail“, die Testknöpfe und „Mein Konto → E-Mails“; `monitoring`: die „Erreichbarkeitsprüfung“; `backup`: der Reiter „Datensicherung“ samt Upload-Test und der Menüpunkt „Datensicherung“; `api`: der Menüpunkt „API-Zugänge“). Die Seiten selbst bleiben über ihre Adresse erreichbar, mit einem Hinweis: Archive lassen sich dann weiter herunterladen und wiederherstellen, API-Zugänge widerrufen. Die gespeicherten Werte bleiben in der Datenbank und stehen nach dem Einschalten wieder zur Verfügung. Die Datei liefert den Standard. Unter „Einstellungen → Module“ lassen sich die Module im Betrieb ein- und ausschalten, das wirkt sofort und ohne Neustart und überschreibt den Datei-Wert (mit „geändert“ markiert, „Auf Datei-Werte zurücksetzen“ nimmt es zurück). Eine Änderung in der Datei braucht einen Neustart.
 
@@ -159,6 +160,7 @@ Ein ausgeschaltetes Modul läuft nicht im Hintergrund (z. B. keine Erreichbarkei
 | `two_factor` | neue Zwei-Faktor-Anmeldungen lassen sich nicht einrichten. Wer sie schon hat, bleibt geschützt und kann sie ausschalten |
 | `api` | die REST-API unter `/api/v1` antwortet auf jede Anfrage mit 404 und dem Fehler `api_disabled`, auch mit gültigem Token. Die Zugänge bleiben gespeichert, die Seite „API-Zugänge“ zeigt einen Hinweis |
 | `backup` | keine automatische und keine manuelle Sicherung, kein Upload zum Ziel (der Knopf „Jetzt sichern“ entfällt). Vorhandene Archive lassen sich weiter herunterladen und wiederherstellen, damit man sich nie aussperrt. Die Werte unter „Einstellungen → Datensicherung“ bleiben gespeichert |
+| `fail2ban` | keine Abfrage von fail2ban und der Mailcow-Sperrliste, die Seiten „Angreifer“ und „fail2ban“ (Dienst-Erkennung und Einrichtung) und ihre Menüpunkte fehlen (die Adresse antwortet mit „nicht gefunden“), der Abschnitt „Sperrliste von Mailcow“ im Hostformular und die Einstellung „Angreiferliste“ verschwinden, und die Listen für Firewalls (`/feed/…`) werden nicht ausgeliefert. Die gesammelten Einträge, die Listen und die gespeicherten Mailcow-Adressen bleiben erhalten und gelten nach dem Einschalten wieder. Die Abfrage läuft zusammen mit der Erreichbarkeitsprüfung, braucht also auch das Modul `monitoring` |
 
 Die Prüfung auf ausstehende Updates ist kein Modul, sie läuft immer.
 

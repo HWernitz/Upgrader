@@ -4806,3 +4806,450 @@ msgstr ""
 
 msgid "In Mailcow unter „Fail2ban parameters“ (Konfiguration → Konfiguration & Details → Konfiguration) den Punkt „Manage Fail2Ban externally“ einschalten und die angezeigte Adresse hier eintragen. Leer lassen, wenn die Sperren von Mailcow nicht gelesen werden sollen. fail2ban wird auf dem Host wie bei jedem anderen Host abgefragt, wenn es dort läuft. Die ID in der Adresse ist das einzige Geheimnis der Liste."
 msgstr ""
+
+msgid "Liste „{0}“: Adresse zum Abholen"
+msgstr ""
+
+msgid "Kopiere die Adresse jetzt und trage sie in der Firewall ein. Sie wird nicht noch einmal angezeigt. Geht sie verloren, erzeugst du mit „Neue Adresse“ eine neue; die alte gilt dann nicht mehr."
+msgstr ""
+
+msgid "Adresse der Liste"
+msgstr ""
+
+msgid "Die Adresse dieses Web-UI ist nicht eingetragen (Einstellungen → E-Mail, „Adresse dieses Web-UI“). Setze vor den Pfad die Adresse, unter der du diese Seite aufrufst, zum Beispiel https://upgrader.example.org."
+msgstr ""
+
+msgid "Listen für Firewalls"
+msgstr ""
+
+msgid "Eine Firewall holt die Liste selbst ab, zum Beispiel OPNsense über einen Alias vom Typ „URL Table (IPs)“ (Anleitung im Benutzerhandbuch). Das Programm schreibt nie in eine Firewall. Die Adresse enthält ein Geheimnis: Wer sie kennt, kann die Liste lesen."
+msgstr ""
+
+msgid "Noch keine Liste angelegt."
+msgstr ""
+
+msgid "Inhalt"
+msgstr ""
+
+msgid "Zuletzt abgeholt"
+msgstr ""
+
+msgid "noch nie"
+msgstr ""
+
+msgid "{0} Adressen"
+msgstr ""
+
+msgid "Neue Adresse erzeugen? Die alte Adresse gilt dann nicht mehr; die Firewall muss die neue eintragen."
+msgstr ""
+
+msgid "Neue Adresse"
+msgstr ""
+
+msgid "Liste löschen? Ihre Adresse gilt dann nicht mehr, die Firewall bekommt keine Liste mehr."
+msgstr ""
+
+msgid "Es sind höchstens {0} Listen möglich."
+msgstr ""
+
+msgid "Neue Liste"
+msgstr ""
+
+msgid "z. B. OPNsense"
+msgstr ""
+
+msgid "Adressen"
+msgstr ""
+
+msgid "IPv4 und IPv6"
+msgstr ""
+
+msgid "Nur IPv4"
+msgstr ""
+
+msgid "Nur IPv6"
+msgstr ""
+
+msgid "Letzte Sperre höchstens so viele Tage her"
+msgstr ""
+
+msgid "0 = unbegrenzt: jede Adresse der Liste, bis die Aufbewahrung sie löscht."
+msgstr ""
+
+msgid "Mindestens auf so vielen Hosts aufgefallen"
+msgstr ""
+
+msgid "Höchstzahl der Einträge"
+msgstr ""
+
+msgid "Ist die Liste länger, kommen die zuletzt gesperrten Adressen hinein. Firewalls haben Obergrenzen für Aliase."
+msgstr ""
+
+msgid "Nur Adressen, die gerade gesperrt sind"
+msgstr ""
+
+msgid "Liste anlegen"
+msgstr ""
+
+msgid "Liste für Firewalls angelegt"
+msgstr ""
+
+msgid "Liste für Firewalls gelöscht"
+msgstr ""
+
+msgid "Neue Adresse für Liste für Firewalls erzeugt"
+msgstr ""
+
+msgid "Liste für Firewalls {0} angelegt"
+msgstr ""
+
+msgid "Liste für Firewalls {0} gelöscht"
+msgstr ""
+
+msgid "Neue Adresse für die Liste für Firewalls {0} erzeugt"
+msgstr ""
+
+msgid "nur gerade gesperrte"
+msgstr ""
+
+msgid "letzte Sperre höchstens {0} Tage her"
+msgstr ""
+
+msgid "alle Adressen der Liste"
+msgstr ""
+
+msgid "nur IPv4"
+msgstr ""
+
+msgid "nur IPv6"
+msgstr ""
+
+msgid "auf mindestens {0} Hosts"
+msgstr ""
+
+msgid "höchstens {0} Einträge"
+msgstr ""
+
+msgid "Die Angaben stimmen nicht: Hosts 1 bis {0}, Alter 0 bis {1} Tage (0 = unbegrenzt), Einträge 1 bis {2}."
+msgstr ""
+
+msgid "Eine Liste mit diesem Namen gibt es schon."
+msgstr ""
+
+msgid "Abholungen"
+msgstr ""
+
+msgid "fail2ban"
+msgstr ""
+
+msgid "fail2ban – Server Upgrader"
+msgstr ""
+
+msgid "Die Erkennung auf {0} ist gescheitert: {1}"
+msgstr ""
+
+msgid "Hosts erkannt"
+msgstr ""
+
+msgid "Dienste ohne Schutz"
+msgstr ""
+
+msgid "Noch kein aktiver Host"
+msgstr ""
+
+msgid "Trage unter „Hosts“ einen Host ein. Danach lässt sich hier erkennen, was auf ihm läuft."
+msgstr ""
+
+msgid "Zuletzt erkannt: {0}"
+msgstr ""
+
+msgid "Noch nicht erkannt."
+msgstr ""
+
+msgid "Neu erkennen"
+msgstr ""
+
+msgid "Dienste erkennen"
+msgstr ""
+
+msgid "Dienste ohne Schutz: {0}"
+msgstr ""
+
+msgid "Es wurde kein Dienst erkannt, für den es einen Jail gibt."
+msgstr ""
+
+msgid "Dienst"
+msgstr ""
+
+msgid "Gefunden als"
+msgstr ""
+
+msgid "Jail"
+msgstr ""
+
+msgid "Weitere aktive Jails: {0}"
+msgstr ""
+
+msgid "fail2ban läuft ohne Jail"
+msgstr ""
+
+msgid "fail2ban läuft, Jails: {0}"
+msgstr ""
+
+msgid "fail2ban: keine Berechtigung (die sudo-Regel UPG_F2B fehlt)"
+msgstr ""
+
+msgid "fail2ban antwortet nicht"
+msgstr ""
+
+msgid "fail2ban antwortet nicht: {0}"
+msgstr ""
+
+msgid "Docker, laufende Container: {0}"
+msgstr ""
+
+msgid "Docker ist nicht installiert"
+msgstr ""
+
+msgid "Docker: keine Berechtigung (die sudo-Regel UPG_DOCKER fehlt)"
+msgstr ""
+
+msgid "Docker ließ sich nicht abfragen"
+msgstr ""
+
+msgid "Docker ließ sich nicht abfragen: {0}"
+msgstr ""
+
+msgid "Systemdienst {0}"
+msgstr ""
+
+msgid "{0} Container"
+msgstr ""
+
+msgid "Container {0}"
+msgstr ""
+
+msgid "Geschützt"
+msgstr ""
+
+msgid "Nicht geschützt"
+msgstr ""
+
+msgid "Der Jail „{0}“ ist auf dem Host vorhanden und ausgeschaltet."
+msgstr ""
+
+msgid "Der Dienst läuft im Container. Für den Jail „{0}“ braucht fail2ban dessen Protokoll als Datei auf dem Host."
+msgstr ""
+
+msgid "fail2ban bringt dafür keinen Jail mit. Der Jail „{0}“ braucht einen eigenen Filter und den Pfad der Protokolldatei."
+msgstr ""
+
+msgid "Kein Jail"
+msgstr ""
+
+msgid "Diese Version von fail2ban kennt den Jail „{0}“ nicht."
+msgstr ""
+
+msgid "Die Jails von fail2ban ließen sich nicht lesen."
+msgstr ""
+
+msgid "fail2ban fehlt"
+msgstr ""
+
+msgid "Nach der Installation von fail2ban käme der Jail „{0}“ in Frage."
+msgstr ""
+
+msgid "Eigener Schutz"
+msgstr ""
+
+msgid "Mailcow sperrt Angreifer mit seinem eigenen netfilter. Dessen Sperrliste liest die Seite „Angreifer“, wenn beim Host ihre Adresse eingetragen ist."
+msgstr ""
+
+msgid "Die Systemdienste ließen sich nicht lesen: Der Host nutzt kein systemd."
+msgstr ""
+
+msgid "Die Systemdienste ließen sich nicht lesen."
+msgstr ""
+
+msgid "Die Systemdienste ließen sich nicht lesen: {0}"
+msgstr ""
+
+msgid "Die Erkennung wurde abgebrochen."
+msgstr ""
+
+msgid "fail2ban (Angreiferliste, Listen für Firewalls, Dienst-Erkennung)"
+msgstr ""
+
+msgid "Hier erkennt das Programm, welche Dienste und Docker-Container auf den Hosts laufen und welche davon fail2ban schon schützt. Die Erkennung liest nur: die laufenden Systemdienste, die Docker-Container und die Jails von fail2ban. Administratoren richten fail2ban darunter ein. Die Angreiferliste und die Listen für Firewalls stehen unter „Angreifer“."
+msgstr ""
+
+msgid "Einrichtung"
+msgstr ""
+
+msgid "fail2ban wird installiert. Das kann einige Minuten dauern. Die Seite aktualisiert sich selbst."
+msgstr ""
+
+msgid "fail2ban ist auf diesem Host nicht installiert. Das Programm kann es mit apt-get installieren (Debian und Ubuntu). Danach erkennst du die Dienste neu und schaltest Jails ein."
+msgstr ""
+
+msgid "fail2ban jetzt auf diesem Host installieren? Es läuft apt-get update und apt-get install fail2ban."
+msgstr ""
+
+msgid "fail2ban installieren"
+msgstr ""
+
+msgid "Benenne die Datei auf dem Host um oder lösche sie, wenn das Programm sie übernehmen soll."
+msgstr ""
+
+msgid "Es gibt keinen Jail, den das Programm einschalten könnte: Für alle erkannten Dienste ist schon einer aktiv oder fail2ban bringt keinen mit."
+msgstr ""
+
+msgid "Angekreuzte Jails schaltet das Programm in seiner Datei ein. Eigene Jails und Dateien auf dem Host bleiben unberührt."
+msgstr ""
+
+msgid "Sperrdauer (bantime)"
+msgstr ""
+
+msgid "Leer = Vorgabe von fail2ban. Beispiele: 10m, 1h, 1d, -1 (für immer)."
+msgstr ""
+
+msgid "Beobachtungszeitraum (findtime)"
+msgstr ""
+
+msgid "Leer = Vorgabe von fail2ban."
+msgstr ""
+
+msgid "Fehlversuche (maxretry)"
+msgstr ""
+
+msgid "Ausnahmen (ignoreip)"
+msgstr ""
+
+msgid "Adressen und Netze, die nie gesperrt werden, getrennt durch Leerzeichen. 127.0.0.1/8 und ::1 stehen immer dabei."
+msgstr ""
+
+msgid "So sieht die Datei aus (Stand der gespeicherten Werte)"
+msgstr ""
+
+msgid "Ohne angekreuzten Jail schreibt das Programm nichts und entfernt seine Datei, falls es sie gibt."
+msgstr ""
+
+msgid "Das Programm schreibt die Datei, lässt fail2ban sie prüfen und lädt es neu. Geht dabei etwas schief, stellt es den früheren Stand wieder her."
+msgstr ""
+
+msgid "Schreiben und neu laden"
+msgstr ""
+
+msgid "Die Datei des Programms auf dem Host entfernen und fail2ban neu laden? Die Jails darin sind danach ausgeschaltet."
+msgstr ""
+
+msgid "Datei entfernen"
+msgstr ""
+
+msgid "fail2ban installiert"
+msgstr ""
+
+msgid "Installation von fail2ban fehlgeschlagen"
+msgstr ""
+
+msgid "fail2ban eingerichtet"
+msgstr ""
+
+msgid "Einrichtung von fail2ban fehlgeschlagen"
+msgstr ""
+
+msgid "fail2ban-Datei des Programms entfernt"
+msgstr ""
+
+msgid "Entfernen der fail2ban-Datei fehlgeschlagen"
+msgstr ""
+
+msgid "fail2ban auf {0} installiert"
+msgstr ""
+
+msgid "Installation von fail2ban auf {0} fehlgeschlagen"
+msgstr ""
+
+msgid "fail2ban auf {0} eingerichtet"
+msgstr ""
+
+msgid "Einrichtung von fail2ban auf {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Die fail2ban-Datei des Programms auf {0} entfernt"
+msgstr ""
+
+msgid "Entfernen der fail2ban-Datei auf {0} fehlgeschlagen"
+msgstr ""
+
+msgid "Übernommen: fail2ban hat die Konfiguration geprüft und neu geladen."
+msgstr ""
+
+msgid "fail2ban ist auf dem Host nicht installiert."
+msgstr ""
+
+msgid "Auf dem Host liegt schon eine fremde Datei dieses Namens. Das Programm hat nichts geändert."
+msgstr ""
+
+msgid "Die Sperrdauer ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 10m, 1h, 1d, 1w) oder -1 für immer."
+msgstr ""
+
+msgid "Der Beobachtungszeitraum ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 10m, 1h, 1d)."
+msgstr ""
+
+msgid "Die Zahl der Fehlversuche muss zwischen 1 und 1000 liegen."
+msgstr ""
+
+msgid "Bei den Ausnahmen steht etwas, das weder eine Adresse noch ein Netz ist."
+msgstr ""
+
+msgid "Es sind höchstens {0} Ausnahmen erlaubt."
+msgstr ""
+
+msgid "fail2ban wurde installiert."
+msgstr ""
+
+msgid "Die Installation von fail2ban ist gescheitert."
+msgstr ""
+
+msgid "Die Installation von fail2ban ist gescheitert: {0}"
+msgstr ""
+
+msgid "Das Programm hat auf diesem Host noch keine Datei angelegt."
+msgstr ""
+
+msgid "Die Datei des Programms steht auf dem Host, ohne einen Jail."
+msgstr ""
+
+msgid "Die Datei des Programms schaltet {0} Jails ein."
+msgstr ""
+
+msgid "Auf dem Host liegt eine fremde Datei gleichen Namens. Das Programm ändert sie nicht."
+msgstr ""
+
+msgid "Diese Version von fail2ban kennt den Jail nicht."
+msgstr ""
+
+msgid "Die Einrichtung wurde abgebrochen."
+msgstr ""
+
+msgid "Die Einrichtung auf {0} ist gescheitert: {1}"
+msgstr ""
+
+msgid "Die Installation wurde abgebrochen."
+msgstr ""
+
+msgid "Keine Berechtigung (die sudo-Regeln UPG_F2B_W fehlen auf dem Host)"
+msgstr ""
+
+msgid "Die Datei ließ sich nicht schreiben"
+msgstr ""
+
+msgid "fail2ban lehnt die Konfiguration ab, der frühere Stand ist wieder da"
+msgstr ""
+
+msgid "fail2ban ließ sich nicht neu laden, der frühere Stand ist wieder da"
+msgstr ""
+
+msgid "Diese Jails liefen nach dem Neuladen nicht, der frühere Stand ist wieder da"
+msgstr ""
