@@ -5253,3 +5253,54 @@ msgstr ""
 
 msgid "Diese Jails liefen nach dem Neuladen nicht, der frühere Stand ist wieder da"
 msgstr ""
+
+msgid "Hinter einem Reverse Proxy"
+msgstr ""
+
+msgid "Websites auf diesem Host (nginx)"
+msgstr ""
+
+msgid "Reverse Proxy"
+msgstr ""
+
+msgid "Dieser Host reicht Websites an andere Rechner weiter. Der Jail nginx-http-auth schützt nur Seiten mit HTTP-Anmeldung, nicht die Anmeldeseiten der Anwendungen dahinter. Dafür gibt es Vorlagen, die das Zugriffsprotokoll der Website lesen (für Administratoren unter „Einrichtung“)."
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Weitergeleitet an"
+msgstr ""
+
+msgid "Zugriffsprotokoll"
+msgstr ""
+
+msgid "Filtervorlagen für die Websites"
+msgstr ""
+
+msgid "Für eine Website, deren Anmeldung fail2ban schützen soll, legt das Programm einen eigenen Jail an. Er liest das Zugriffsprotokoll der Website und sperrt Adressen mit zu vielen fehlgeschlagenen Anmeldungen (Vorgabe: 5 Versuche in 10 Minuten, eine Stunde Sperre; die Werte unten gelten auch hier). Die Muster folgen dem Verhalten der Anwendungen und sind nicht gegen eine laufende Installation geprüft: Die Vorschau zeigt sie, und mit fail2ban-regex lassen sie sich gegen das echte Protokoll prüfen."
+msgstr ""
+
+msgid "keine Vorlage"
+msgstr ""
+
+msgid "Das Protokollformat „{0}“ beginnt nicht mit der Adresse des Clients. Dafür gibt es keine Vorlage."
+msgstr ""
+
+msgid "Das Protokollformat ließ sich nicht lesen. Die Vorlagen setzen voraus, dass jede Zeile mit der Adresse des Clients beginnt."
+msgstr ""
+
+msgid "Das Protokollformat „{0}“ steht in keiner gelesenen Datei. Die Vorlagen setzen voraus, dass jede Zeile mit der Adresse des Clients beginnt."
+msgstr ""
+
+msgid "Der Host „{0}“ reicht Anfragen für {1} an diesen Host weiter. Hier kommt dann die Adresse des Proxys an, nicht die des Angreifers: Ein Jail für Webserver würde den Proxy sperren. Der Schutz gehört an den Proxy."
+msgstr ""
+
+msgid "Schutz gehört an den Proxy"
+msgstr ""
+
+msgid "Dieser Host steht hinter einem Reverse Proxy: Hier kommt nur dessen Adresse an, ein Jail würde den Proxy sperren."
+msgstr ""
+
+msgid "Dieser Host steht hinter einem Reverse Proxy: Der Jail würde den Proxy sperren."
+msgstr ""
