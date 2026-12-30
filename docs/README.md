@@ -1,6 +1,6 @@
 # Dokumentation
 
-Stand: 2026-12-29 · Version 0.5.10
+Stand: 2026-12-30 · Version 0.5.11
 
 | Dokument | Für wen | Inhalt |
 |---|---|---|

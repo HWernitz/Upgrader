@@ -5263,9 +5263,6 @@ msgstr ""
 msgid "Reverse Proxy"
 msgstr ""
 
-msgid "Dieser Host reicht Websites an andere Rechner weiter. Der Jail nginx-http-auth schützt nur Seiten mit HTTP-Anmeldung, nicht die Anmeldeseiten der Anwendungen dahinter. Dafür gibt es Vorlagen, die das Zugriffsprotokoll der Website lesen (für Administratoren unter „Einrichtung“)."
-msgstr ""
-
 msgid "Website"
 msgstr ""
 
@@ -5273,24 +5270,6 @@ msgid "Weitergeleitet an"
 msgstr ""
 
 msgid "Zugriffsprotokoll"
-msgstr ""
-
-msgid "Filtervorlagen für die Websites"
-msgstr ""
-
-msgid "Für eine Website, deren Anmeldung fail2ban schützen soll, legt das Programm einen eigenen Jail an. Er liest das Zugriffsprotokoll der Website und sperrt Adressen mit zu vielen fehlgeschlagenen Anmeldungen (Vorgabe: 5 Versuche in 10 Minuten, eine Stunde Sperre; die Werte unten gelten auch hier). Die Muster folgen dem Verhalten der Anwendungen und sind nicht gegen eine laufende Installation geprüft: Die Vorschau zeigt sie, und mit fail2ban-regex lassen sie sich gegen das echte Protokoll prüfen."
-msgstr ""
-
-msgid "keine Vorlage"
-msgstr ""
-
-msgid "Das Protokollformat „{0}“ beginnt nicht mit der Adresse des Clients. Dafür gibt es keine Vorlage."
-msgstr ""
-
-msgid "Das Protokollformat ließ sich nicht lesen. Die Vorlagen setzen voraus, dass jede Zeile mit der Adresse des Clients beginnt."
-msgstr ""
-
-msgid "Das Protokollformat „{0}“ steht in keiner gelesenen Datei. Die Vorlagen setzen voraus, dass jede Zeile mit der Adresse des Clients beginnt."
 msgstr ""
 
 msgid "Der Host „{0}“ reicht Anfragen für {1} an diesen Host weiter. Hier kommt dann die Adresse des Proxys an, nicht die des Angreifers: Ein Jail für Webserver würde den Proxy sperren. Der Schutz gehört an den Proxy."
@@ -5303,4 +5282,49 @@ msgid "Dieser Host steht hinter einem Reverse Proxy: Hier kommt nur dessen Adres
 msgstr ""
 
 msgid "Dieser Host steht hinter einem Reverse Proxy: Der Jail würde den Proxy sperren."
+msgstr ""
+
+msgid "Für den Jail „{0}“ findet fail2ban keine Protokolldatei auf dem Host. Nimm den Haken bei diesem Jail weg oder richte die Protokolldatei ein; viele Dienste schreiben nur ins Journal."
+msgstr ""
+
+msgid "Dieser Host reicht Websites an andere Rechner weiter. Der Jail nginx-http-auth schützt nur Seiten mit HTTP-Anmeldung, nicht die Anmeldeseiten der Anwendungen dahinter. Dafür kann das Programm die Zugriffsprotokolle der Websites auswerten und die Adressen der Angreifer in die Sperrliste übernehmen (für Administratoren unter „Einrichtung“)."
+msgstr ""
+
+msgid "Sperrliste aus den Protokollen der Websites"
+msgstr ""
+
+msgid "fail2ban liest die Zugriffsprotokolle aller Websites dieses Reverse Proxys und sucht darin fehlgeschlagene Anmeldungen (Vaultwarden, Nextcloud, n8n, WordPress) und Scans (zum Beispiel nach .env, .git oder Verwaltungsseiten). Die Adressen kommen in die Sperrliste; am Proxy selbst sperrt das nichts. Die Firewalls holen sie von der Seite „Angreifer“ ab: Lege dort unter „Listen für Firewalls“ eine Liste mit dem Haken „Nur Adressen, die gerade gesperrt sind“ an. Nach der Zeit unten gibt fail2ban die Adresse frei, und sie fällt aus der Liste."
+msgstr ""
+
+msgid "Angriffe in den Protokollen aller Websites suchen und die Adressen in die Sperrliste übernehmen"
+msgstr ""
+
+msgid "Zeit in der Sperrliste"
+msgstr ""
+
+msgid "Leer = 24 Stunden. Beispiele: 12h, 1d, 7d. Nicht für immer: Danach darf die Adresse wieder zugreifen."
+msgstr ""
+
+msgid "Gelesene Protokolle:"
+msgstr ""
+
+msgid "Nicht gelesen, weil das Protokollformat nicht mit der Adresse des Clients beginnt: {0}"
+msgstr ""
+
+msgid "Trage die Adressen deiner Firewall und deines eigenen Netzes unter „Ausnahmen“ ein: Sie kommen in der Sperrliste nie vor. Die Werte für Sperrdauer, Beobachtungszeitraum und Fehlversuche weiter unten gelten nicht für diese beiden Jails, nur die Ausnahmen."
+msgstr ""
+
+msgid "Das Protokollformat „{0}“ beginnt nicht mit der Adresse des Clients. Die Sperrliste liest dieses Protokoll nicht."
+msgstr ""
+
+msgid "Das Protokollformat ließ sich nicht lesen. Die Sperrliste setzt voraus, dass jede Zeile mit der Adresse des Clients beginnt."
+msgstr ""
+
+msgid "Das Protokollformat „{0}“ steht in keiner gelesenen Datei. Die Sperrliste setzt voraus, dass jede Zeile mit der Adresse des Clients beginnt."
+msgstr ""
+
+msgid "Für den Jail „{0}“ gibt es keines der Zugriffsprotokolle der Websites. Die Pfade stammen aus der nginx-Konfiguration (Tabelle „Websites auf diesem Host“)."
+msgstr ""
+
+msgid "Die Zeit in der Sperrliste ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 30m, 12h, 1d, 1w), nicht für immer."
 msgstr ""
