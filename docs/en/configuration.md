@@ -16,7 +16,7 @@ An example is in `config.example.yaml`, a template for the server in `deploy/con
 | `listen` | `127.0.0.1:8080` | address and port of the web UI |
 | `database` | `upgrader.db` | path of the SQLite database |
 | `secure_cookies` | `false` | `true` as soon as the web UI runs behind HTTPS: session cookies then go only over HTTPS |
-| `trust_proxy` | `false` | `true` behind a reverse proxy: the lockout after failed attempts and the blocklist use the address from `X-Forwarded-For`. Do not enable without a proxy. The numbers of the blocklist are not in the file but in the web UI under "Settings → Blocklist" |
+| `trust_proxy` | `false` | `true` behind a reverse proxy: the lockout after failed attempts and the sign-in block use the address from `X-Forwarded-For`. Do not enable without a proxy. The numbers of the sign-in block are not in the file but in the web UI under "Settings → Sign-in block" |
 | `ssh_dir` | folder `ssh` next to the database | location of the server's SSH key |
 | `lang_dir` | folder `lang` next to the database | folder with additional language files (`*.po`), see "Languages and language files" (file only, needs a restart) |
 | `modules` | all on | turn functions on or off, see below |
@@ -44,9 +44,9 @@ An example is in `config.example.yaml`, a template for the server in `deploy/con
 | Interval in hours | Backup | 0 (off) or 1 to 720 |
 | Newest archives, plus per week, plus per month | Backup | 1 to 365, 0 to 104 and 0 to 120 (0 = tier off) |
 | Password for the encryption | Backup | 12 to 200 characters, enter twice; empty = unchanged; tick = encryption off |
-| Blocklist: block duration (days) | Blocklist | 1 to 3650 (default 30) |
-| Blocklist: short lockouts until added | Blocklist | 1 to 20 (default 3) |
-| Blocklist: time window (hours) | Blocklist | 1 to 168 (default 24) |
+| Sign-in block: block duration (days) | Sign-in block | 1 to 3650 (default 30) |
+| Sign-in block: short lockouts until added | Sign-in block | 1 to 20 (default 3) |
+| Sign-in block: time window (hours) | Sign-in block | 1 to 168 (default 24) |
 | Disk: warning from (percent used) | Monitoring and runs | 0 (off) or 1 to 99 (default 80); only visible with the module "reachability check" |
 | Disk: urgent from (percent used) | Monitoring and runs | 0 (off) or 1 to 99, must be above the warning threshold (default 90); only visible with the module "reachability check" |
 | Disk: minimum free before a run (MiB) | Monitoring and runs | 0 (do not check) or 1 to 1048576 (default 500) |
@@ -162,7 +162,7 @@ A module that is off does not run in the background (e.g. no reachability check)
 | `two_factor` | new two-factor sign-ins cannot be set up. Whoever already has one stays protected and can turn it off |
 | `api` | the REST API under `/api/v1` answers every request with 404 and the error `api_disabled`, even with a valid token. The accesses stay stored, the page "API access" shows a notice |
 | `backup` | no automatic and no manual backup, no upload to the target (the button "Back up now" is omitted). Existing archives can still be downloaded and restored so that you never lock yourself out. The values under "Settings → Backup" stay stored |
-| `fail2ban` | no query of fail2ban and the Mailcow ban list, the pages "Attackers" and "fail2ban" (service detection and setup) and their menu entries are gone (the address answers "not found"), the section "Mailcow ban list" in the host form and the setting "Attacker list" disappear, and the lists for firewalls (`/feed/…`) are not served. The collected entries, the lists and the saved Mailcow addresses are kept and apply again once the module is on. The query runs together with the reachability check, so it also needs the module `monitoring` |
+| `fail2ban` | no query of fail2ban and the Mailcow ban list, the tabs "Attackers", "Lists for firewalls", "Querying the hosts" and "fail2ban" (service detection and setup) are gone (the address answers "not found"; the menu entry "Security" stays for administrators because of the sign-in block), the section "Mailcow ban list" in the host form and the setting "Attacker list" disappear, and the lists for firewalls (`/feed/…`) are not served. The collected entries, the lists and the saved Mailcow addresses are kept and apply again once the module is on. The query runs together with the reachability check, so it also needs the module `monitoring` |
 
 The check for pending updates is not a module, it always runs.
 

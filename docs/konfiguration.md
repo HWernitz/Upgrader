@@ -14,7 +14,7 @@ Ein Beispiel liegt in `config.example.yaml`, eine Vorlage für den Server in `de
 | `listen` | `127.0.0.1:8080` | Adresse und Port des Web-UI |
 | `database` | `upgrader.db` | Pfad der SQLite-Datenbank |
 | `secure_cookies` | `false` | `true`, sobald das Web-UI hinter HTTPS läuft: Sitzungs-Cookies gehen dann nur über HTTPS |
-| `trust_proxy` | `false` | `true` hinter einem Reverse-Proxy: die Sperre nach Fehlversuchen und die Sperrliste nutzen die Adresse aus `X-Forwarded-For`. Ohne Proxy nicht aktivieren. Die Zahlen der Sperrliste stehen nicht in der Datei, sondern im Web-UI unter „Einstellungen → Sperrliste“ |
+| `trust_proxy` | `false` | `true` hinter einem Reverse-Proxy: die Sperre nach Fehlversuchen und die Anmelde-Sperre nutzen die Adresse aus `X-Forwarded-For`. Ohne Proxy nicht aktivieren. Die Zahlen der Anmelde-Sperre stehen nicht in der Datei, sondern im Web-UI unter „Einstellungen → Anmelde-Sperre“ |
 | `ssh_dir` | Ordner `ssh` neben der Datenbank | Ort des SSH-Schlüssels des Servers |
 | `lang_dir` | Ordner `lang` neben der Datenbank | Ordner mit zusätzlichen Sprachdateien (`*.po`), siehe „Sprachen und Sprachdateien“ (nur in der Datei, braucht einen Neustart) |
 | `modules` | alle an | Funktionen ein- oder ausschalten, siehe unten |
@@ -42,9 +42,9 @@ Ein Beispiel liegt in `config.example.yaml`, eine Vorlage für den Server in `de
 | Abstand in Stunden | Datensicherung | 0 (aus) oder 1 bis 720 |
 | Neueste Archive, dazu je Woche, dazu je Monat | Datensicherung | 1 bis 365, 0 bis 104 und 0 bis 120 (0 = Stufe aus) |
 | Passwort für die Verschlüsselung | Datensicherung | 12 bis 200 Zeichen, zweimal eingeben; leer = unverändert; Haken = Verschlüsselung aus |
-| Sperrliste: Dauer der Sperre (Tage) | Sperrliste | 1 bis 3650 (Standard 30) |
-| Sperrliste: kurze Sperren bis zur Aufnahme | Sperrliste | 1 bis 20 (Standard 3) |
-| Sperrliste: Zeitfenster (Stunden) | Sperrliste | 1 bis 168 (Standard 24) |
+| Anmelde-Sperre: Dauer der Sperre (Tage) | Anmelde-Sperre | 1 bis 3650 (Standard 30) |
+| Anmelde-Sperre: kurze Sperren bis zur Aufnahme | Anmelde-Sperre | 1 bis 20 (Standard 3) |
+| Anmelde-Sperre: Zeitfenster (Stunden) | Anmelde-Sperre | 1 bis 168 (Standard 24) |
 | Festplatte: Warnung ab (Prozent belegt) | Überwachung und Läufe | 0 (aus) oder 1 bis 99 (Standard 80); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
 | Festplatte: dringend ab (Prozent belegt) | Überwachung und Läufe | 0 (aus) oder 1 bis 99, muss über der Warnschwelle liegen (Standard 90); nur sichtbar mit dem Modul „Erreichbarkeitsprüfung“ |
 | Festplatte: mindestens frei vor einem Lauf (MiB) | Überwachung und Läufe | 0 (nicht prüfen) oder 1 bis 1048576 (Standard 500) |
@@ -160,7 +160,7 @@ Ein ausgeschaltetes Modul läuft nicht im Hintergrund (z. B. keine Erreichbarkei
 | `two_factor` | neue Zwei-Faktor-Anmeldungen lassen sich nicht einrichten. Wer sie schon hat, bleibt geschützt und kann sie ausschalten |
 | `api` | die REST-API unter `/api/v1` antwortet auf jede Anfrage mit 404 und dem Fehler `api_disabled`, auch mit gültigem Token. Die Zugänge bleiben gespeichert, die Seite „API-Zugänge“ zeigt einen Hinweis |
 | `backup` | keine automatische und keine manuelle Sicherung, kein Upload zum Ziel (der Knopf „Jetzt sichern“ entfällt). Vorhandene Archive lassen sich weiter herunterladen und wiederherstellen, damit man sich nie aussperrt. Die Werte unter „Einstellungen → Datensicherung“ bleiben gespeichert |
-| `fail2ban` | keine Abfrage von fail2ban und der Mailcow-Sperrliste, die Seiten „Angreifer“ und „fail2ban“ (Dienst-Erkennung und Einrichtung) und ihre Menüpunkte fehlen (die Adresse antwortet mit „nicht gefunden“), der Abschnitt „Sperrliste von Mailcow“ im Hostformular und die Einstellung „Angreiferliste“ verschwinden, und die Listen für Firewalls (`/feed/…`) werden nicht ausgeliefert. Die gesammelten Einträge, die Listen und die gespeicherten Mailcow-Adressen bleiben erhalten und gelten nach dem Einschalten wieder. Die Abfrage läuft zusammen mit der Erreichbarkeitsprüfung, braucht also auch das Modul `monitoring` |
+| `fail2ban` | keine Abfrage von fail2ban und der Mailcow-Sperrliste, die Reiter „Angreifer“, „Listen für Firewalls“, „Abfrage der Hosts“ und „fail2ban“ (Dienst-Erkennung und Einrichtung) fehlen (die Adresse antwortet mit „nicht gefunden“; der Menüpunkt „Sicherheit“ bleibt für Administratoren wegen der Anmelde-Sperre), der Abschnitt „Sperrliste von Mailcow“ im Hostformular und die Einstellung „Angreiferliste“ verschwinden, und die Listen für Firewalls (`/feed/…`) werden nicht ausgeliefert. Die gesammelten Einträge, die Listen und die gespeicherten Mailcow-Adressen bleiben erhalten und gelten nach dem Einschalten wieder. Die Abfrage läuft zusammen mit der Erreichbarkeitsprüfung, braucht also auch das Modul `monitoring` |
 
 Die Prüfung auf ausstehende Updates ist kein Modul, sie läuft immer.
 

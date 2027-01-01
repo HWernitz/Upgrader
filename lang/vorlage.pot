@@ -4348,12 +4348,6 @@ msgstr ""
 msgid "jetzt für 10 Minuten gesperrt"
 msgstr ""
 
-msgid "Gesperrte Adressen"
-msgstr ""
-
-msgid "Gesperrte Adressen – Server Upgrader"
-msgstr ""
-
 msgid "Adresse sperren"
 msgstr ""
 
@@ -4453,19 +4447,7 @@ msgstr ""
 msgid "Diese Ausnahme gibt es schon."
 msgstr ""
 
-msgid "Adressen, die bei der Anmeldung immer wieder durch Fehlversuche auffallen, kommen automatisch für {0} Tage auf diese Liste. Jeder weitere Versuch verlängert die Sperre um {0} Tage ab diesem Versuch. Von dort kommt man weder zur Anmeldung noch zur API. Hier lassen sich Einträge löschen und Adressen oder Netze von Hand sperren. Einträge von Hand laufen nicht ab. Die Werte stehen unter „Einstellungen → Sperrliste“."
-msgstr ""
-
 msgid "Sobald eine Adresse bei der Anmeldung {0}-mal innerhalb von {1} Stunden kurz gesperrt wurde, erscheint sie hier."
-msgstr ""
-
-msgid "Sperrliste"
-msgstr ""
-
-msgid "Sperrliste für Adressen"
-msgstr ""
-
-msgid "Adressen, die bei der Anmeldung immer wieder durch Fehlversuche auffallen, kommen automatisch auf die Liste unter <a href=\"/ip-blocks\">Verwaltung → Gesperrte Adressen</a>. Die Zahlen unten bestimmen, wann und wie lange. Sie gelten für neue Sperren und für Verlängerungen, bestehende Einträge behalten ihr Ende."
 msgstr ""
 
 msgid "Dauer der Sperre (Tage)"
@@ -4490,15 +4472,6 @@ msgid "Nicht öffentliche Adressen, Adressen auf der Ausnahmeliste und, bei der 
 msgstr ""
 
 msgid "nach wiederholten kurzen Sperren"
-msgstr ""
-
-msgid "Sperrliste: Dauer (Tage)"
-msgstr ""
-
-msgid "Sperrliste: kurze Sperren bis zur Aufnahme"
-msgstr ""
-
-msgid "Sperrliste: Zeitfenster (Stunden)"
 msgstr ""
 
 msgid "Welche Versionen im Einsatz sind und wie stark der Rechner gerade ausgelastet ist. Das hilft bei Fehlermeldungen und zeigt, womit das laufende Programm gebaut wurde."
@@ -4627,9 +4600,6 @@ msgstr ""
 msgid "Mindestplatz vor Läufen"
 msgstr ""
 
-msgid "Angreifer – Server Upgrader"
-msgstr ""
-
 msgid "Angreifer"
 msgstr ""
 
@@ -4643,9 +4613,6 @@ msgid "gerade gesperrt"
 msgstr ""
 
 msgid "auf mehreren Hosts"
-msgstr ""
-
-msgid "Adresse, Host oder Jail suchen"
 msgstr ""
 
 msgid "Filter"
@@ -4742,12 +4709,6 @@ msgid "Keine Berechtigung: die sudo-Regel für fail2ban-client fehlt (siehe Doku
 msgstr ""
 
 msgid "fail2ban lässt sich nicht abfragen"
-msgstr ""
-
-msgid "Adressen, die fail2ban oder Mailcow auf den Hosts gesperrt hat. Das Programm fragt sie bei jeder Erreichbarkeitsprüfung ab und behält sie {0} Tage nach der letzten Sperre, auch wenn sie dort längst wieder freigegeben sind. Es kommen nur öffentliche Adressen in die Liste, keine von der Ausnahmeliste („Gesperrte Adressen“). Auf den Hosts wird nichts gesperrt oder geändert. Die Aufbewahrung steht unter „Einstellungen → Überwachung und Läufe“."
-msgstr ""
-
-msgid "Sobald fail2ban oder Mailcow auf einem Host eine öffentliche Adresse sperrt, erscheint sie hier. Unten steht, ob sich die Hosts abfragen lassen."
 msgstr ""
 
 msgid "Adresse aus der Liste löschen? Sie kommt wieder hinein, sobald sie erneut gesperrt wird."
@@ -4942,9 +4903,6 @@ msgstr ""
 msgid "fail2ban"
 msgstr ""
 
-msgid "fail2ban – Server Upgrader"
-msgstr ""
-
 msgid "Die Erkennung auf {0} ist gescheitert: {1}"
 msgstr ""
 
@@ -4961,9 +4919,6 @@ msgid "Trage unter „Hosts“ einen Host ein. Danach lässt sich hier erkennen,
 msgstr ""
 
 msgid "Zuletzt erkannt: {0}"
-msgstr ""
-
-msgid "Noch nicht erkannt."
 msgstr ""
 
 msgid "Neu erkennen"
@@ -5062,9 +5017,6 @@ msgstr ""
 msgid "Eigener Schutz"
 msgstr ""
 
-msgid "Mailcow sperrt Angreifer mit seinem eigenen netfilter. Dessen Sperrliste liest die Seite „Angreifer“, wenn beim Host ihre Adresse eingetragen ist."
-msgstr ""
-
 msgid "Die Systemdienste ließen sich nicht lesen: Der Host nutzt kein systemd."
 msgstr ""
 
@@ -5078,9 +5030,6 @@ msgid "Die Erkennung wurde abgebrochen."
 msgstr ""
 
 msgid "fail2ban (Angreiferliste, Listen für Firewalls, Dienst-Erkennung)"
-msgstr ""
-
-msgid "Hier erkennt das Programm, welche Dienste und Docker-Container auf den Hosts laufen und welche davon fail2ban schon schützt. Die Erkennung liest nur: die laufenden Systemdienste, die Docker-Container und die Jails von fail2ban. Administratoren richten fail2ban darunter ein. Die Angreiferliste und die Listen für Firewalls stehen unter „Angreifer“."
 msgstr ""
 
 msgid "Einrichtung"
@@ -5108,9 +5057,6 @@ msgid "Angekreuzte Jails schaltet das Programm in seiner Datei ein. Eigene Jails
 msgstr ""
 
 msgid "Sperrdauer (bantime)"
-msgstr ""
-
-msgid "Leer = Vorgabe von fail2ban. Beispiele: 10m, 1h, 1d, -1 (für immer)."
 msgstr ""
 
 msgid "Beobachtungszeitraum (findtime)"
@@ -5189,9 +5135,6 @@ msgid "fail2ban ist auf dem Host nicht installiert."
 msgstr ""
 
 msgid "Auf dem Host liegt schon eine fremde Datei dieses Namens. Das Programm hat nichts geändert."
-msgstr ""
-
-msgid "Die Sperrdauer ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 10m, 1h, 1d, 1w) oder -1 für immer."
 msgstr ""
 
 msgid "Der Beobachtungszeitraum ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 10m, 1h, 1d)."
@@ -5287,44 +5230,89 @@ msgstr ""
 msgid "Für den Jail „{0}“ findet fail2ban keine Protokolldatei auf dem Host. Nimm den Haken bei diesem Jail weg oder richte die Protokolldatei ein; viele Dienste schreiben nur ins Journal."
 msgstr ""
 
-msgid "Dieser Host reicht Websites an andere Rechner weiter. Der Jail nginx-http-auth schützt nur Seiten mit HTTP-Anmeldung, nicht die Anmeldeseiten der Anwendungen dahinter. Dafür kann das Programm die Zugriffsprotokolle der Websites auswerten und die Adressen der Angreifer in die Sperrliste übernehmen (für Administratoren unter „Einrichtung“)."
-msgstr ""
-
-msgid "Sperrliste aus den Protokollen der Websites"
-msgstr ""
-
-msgid "fail2ban liest die Zugriffsprotokolle aller Websites dieses Reverse Proxys und sucht darin fehlgeschlagene Anmeldungen (Vaultwarden, Nextcloud, n8n, WordPress) und Scans (zum Beispiel nach .env, .git oder Verwaltungsseiten). Die Adressen kommen in die Sperrliste; am Proxy selbst sperrt das nichts. Die Firewalls holen sie von der Seite „Angreifer“ ab: Lege dort unter „Listen für Firewalls“ eine Liste mit dem Haken „Nur Adressen, die gerade gesperrt sind“ an. Nach der Zeit unten gibt fail2ban die Adresse frei, und sie fällt aus der Liste."
-msgstr ""
-
-msgid "Angriffe in den Protokollen aller Websites suchen und die Adressen in die Sperrliste übernehmen"
-msgstr ""
-
-msgid "Zeit in der Sperrliste"
-msgstr ""
-
-msgid "Leer = 24 Stunden. Beispiele: 12h, 1d, 7d. Nicht für immer: Danach darf die Adresse wieder zugreifen."
-msgstr ""
-
 msgid "Gelesene Protokolle:"
 msgstr ""
 
 msgid "Nicht gelesen, weil das Protokollformat nicht mit der Adresse des Clients beginnt: {0}"
 msgstr ""
 
-msgid "Trage die Adressen deiner Firewall und deines eigenen Netzes unter „Ausnahmen“ ein: Sie kommen in der Sperrliste nie vor. Die Werte für Sperrdauer, Beobachtungszeitraum und Fehlversuche weiter unten gelten nicht für diese beiden Jails, nur die Ausnahmen."
-msgstr ""
-
-msgid "Das Protokollformat „{0}“ beginnt nicht mit der Adresse des Clients. Die Sperrliste liest dieses Protokoll nicht."
-msgstr ""
-
-msgid "Das Protokollformat ließ sich nicht lesen. Die Sperrliste setzt voraus, dass jede Zeile mit der Adresse des Clients beginnt."
-msgstr ""
-
-msgid "Das Protokollformat „{0}“ steht in keiner gelesenen Datei. Die Sperrliste setzt voraus, dass jede Zeile mit der Adresse des Clients beginnt."
-msgstr ""
-
 msgid "Für den Jail „{0}“ gibt es keines der Zugriffsprotokolle der Websites. Die Pfade stammen aus der nginx-Konfiguration (Tabelle „Websites auf diesem Host“)."
 msgstr ""
 
-msgid "Die Zeit in der Sperrliste ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 30m, 12h, 1d, 1w), nicht für immer."
+msgid "{0} liest das systemd-Journal statt einer Protokolldatei (fail2ban fand keine Datei)."
+msgstr ""
+
+msgid "Übernommen: fail2ban hat die Konfiguration geprüft und neu geladen. Für {0} gibt es keine Protokolldatei: Der Jail liest das systemd-Journal."
+msgstr ""
+
+msgid "Sicherheit – Server Upgrader"
+msgstr ""
+
+msgid "Adressen, die fail2ban oder Mailcow auf den Hosts gesperrt hat. Das Programm fragt sie bei jeder Erreichbarkeitsprüfung ab und behält sie {0} Tage nach der letzten Sperre, auch wenn sie dort längst wieder freigegeben sind. Es kommen nur öffentliche Adressen in die Liste, keine von den Ausnahmen der Anmelde-Sperre. Auf den Hosts wird nichts gesperrt oder geändert. Die Aufbewahrung steht unter „Einstellungen → Überwachung und Läufe“."
+msgstr ""
+
+msgid "Sobald fail2ban oder Mailcow auf einem Host eine öffentliche Adresse sperrt, erscheint sie hier. Unter „Abfrage der Hosts“ steht, ob sich die Hosts abfragen lassen."
+msgstr ""
+
+msgid "Hier erkennt das Programm, welche Dienste und Docker-Container auf den Hosts laufen und welche davon fail2ban schon schützt. Die Erkennung liest nur: die laufenden Systemdienste, die Docker-Container und die Jails von fail2ban. Administratoren richten fail2ban darunter ein. Die Angreiferliste und die Listen für Firewalls haben eigene Reiter."
+msgstr ""
+
+msgid "Dieser Host reicht Websites an andere Rechner weiter. Der Jail nginx-http-auth schützt nur Seiten mit HTTP-Anmeldung, nicht die Anmeldeseiten der Anwendungen dahinter. Dafür kann das Programm die Zugriffsprotokolle der Websites auswerten und die Adressen der Angreifer in die Angreiferliste übernehmen (für Administratoren unter „Einrichtung“)."
+msgstr ""
+
+msgid "Angriffe in den Protokollen der Websites"
+msgstr ""
+
+msgid "Angriffe in den Protokollen aller Websites suchen und die Adressen in die Angreiferliste übernehmen"
+msgstr ""
+
+msgid "Noch nicht erkannt: {0}"
+msgstr ""
+
+msgid "Für diese Hosts hat das Programm noch nicht abgefragt, was läuft."
+msgstr ""
+
+msgid "Adressen, die bei der Anmeldung immer wieder durch Fehlversuche auffallen, kommen automatisch für {0} Tage auf diese Liste. Jeder weitere Versuch verlängert die Sperre um {0} Tage ab diesem Versuch. Von dort kommt man weder zur Anmeldung noch zur API. Hier lassen sich Einträge löschen und Adressen oder Netze von Hand sperren. Einträge von Hand laufen nicht ab. Die Werte stehen unter „Einstellungen → Anmelde-Sperre“. Das schützt die Anmeldung dieses Programms; was fail2ban auf den Hosts sperrt, steht unter „Angreifer“."
+msgstr ""
+
+msgid "Anmelde-Sperre"
+msgstr ""
+
+msgid "Adressen, die bei der Anmeldung immer wieder durch Fehlversuche auffallen, kommen automatisch auf die Liste unter <a href=\"/ip-blocks\">Verwaltung → Sicherheit → Anmelde-Sperre</a>. Die Zahlen unten bestimmen, wann und wie lange. Sie gelten für neue Sperren und für Verlängerungen, bestehende Einträge behalten ihr Ende."
+msgstr ""
+
+msgid "Anmelde-Sperre: Dauer (Tage)"
+msgstr ""
+
+msgid "Anmelde-Sperre: kurze Sperren bis zur Aufnahme"
+msgstr ""
+
+msgid "Anmelde-Sperre: Zeitfenster (Stunden)"
+msgstr ""
+
+msgid "Mailcow sperrt Angreifer mit seinem eigenen netfilter. Dessen Sperrliste liest der Reiter „Angreifer“, wenn beim Host ihre Adresse eingetragen ist."
+msgstr ""
+
+msgid "Das Protokollformat „{0}“ beginnt nicht mit der Adresse des Clients. Die Auswertung liest dieses Protokoll nicht."
+msgstr ""
+
+msgid "Das Protokollformat ließ sich nicht lesen. Die Auswertung setzt voraus, dass jede Zeile mit der Adresse des Clients beginnt."
+msgstr ""
+
+msgid "Das Protokollformat „{0}“ steht in keiner gelesenen Datei. Die Auswertung setzt voraus, dass jede Zeile mit der Adresse des Clients beginnt."
+msgstr ""
+
+msgid "fail2ban liest die Zugriffsprotokolle aller Websites dieses Reverse Proxys und sucht darin fehlgeschlagene Anmeldungen (Vaultwarden, Nextcloud, n8n, WordPress) und Scans (zum Beispiel nach .env, .git oder Verwaltungsseiten). Die Adressen kommen in die Angreiferliste; am Proxy selbst sperrt das nichts. Die Firewalls holen sie im Reiter „Listen für Firewalls“ ab: Lege dort eine Liste mit dem Haken „Nur Adressen, die gerade gesperrt sind“ an. Nach der Sperrdauer unten gibt fail2ban die Adresse frei, und sie fällt aus der Liste."
+msgstr ""
+
+msgid "Trage die Adressen deiner Firewall und deines eigenen Netzes unter „Ausnahmen“ ein: Sie kommen in der Angreiferliste nie vor. Von den Werten weiter unten gelten für diese beiden Jails die Sperrdauer und die Ausnahmen, nicht Beobachtungszeitraum und Fehlversuche."
+msgstr ""
+
+msgid "Leer = 7 Tage. Beispiele: 1h, 1d, 7d, 30d. Gilt für alle Jails dieser Datei. Nicht für immer: Danach darf die Adresse wieder zugreifen."
+msgstr ""
+
+msgid "Die Sperrdauer ist ungültig. Erlaubt ist eine Zahl mit Einheit (zum Beispiel 1h, 1d, 7d, 1w), nicht für immer."
+msgstr ""
+
+msgid "Adresse, Host, Jail oder Website suchen"
 msgstr ""
